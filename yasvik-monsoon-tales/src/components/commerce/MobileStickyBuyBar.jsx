@@ -1,4 +1,5 @@
-import { Minus, Plus } from 'lucide-react';
+import { MessageCircle, Minus, Plus } from 'lucide-react';
+import { trackWhatsAppClick } from '@/lib/analytics';
 
 export default function MobileStickyBuyBar({
   price,
@@ -7,6 +8,7 @@ export default function MobileStickyBuyBar({
   onIncrement,
   onAddToCart,
   onBuyNow,
+  whatsappOrderHref = null,
   added,
   inStock = true,
   storeOffline = false,
@@ -38,9 +40,19 @@ export default function MobileStickyBuyBar({
           onClick={onAddToCart}
           className={`min-w-0 flex-1 rounded-full bg-deep-forest py-2.5 font-inter text-[10px] font-bold uppercase tracking-wide text-warm-cream ${isPulseActive ? 'premium-haptic-pulse' : ''}`}
         >
-          {added ? 'Added' : 'Add to cart'}
+          {added ? 'Added' : 'Add'}
         </button>
-        {onBuyNow ? (
+        {whatsappOrderHref ? (
+          <a
+            href={whatsappOrderHref}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => trackWhatsAppClick('product_mobile_order')}
+            className="inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-[#25D366] px-3 py-2.5 font-inter text-[10px] font-bold uppercase tracking-wide text-white"
+          >
+            <MessageCircle className="h-3.5 w-3.5" /> WA
+          </a>
+        ) : onBuyNow ? (
           <button
             type="button"
             onClick={onBuyNow}
