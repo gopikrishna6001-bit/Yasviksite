@@ -19,3 +19,26 @@
 
 /favicon.svg
   Cache-Control: public, max-age=604800
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/catalog/llm-prices.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=900
+
+/catalog/llm-prices.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=900
+
+/catalog/llm-prices.csv
+  Content-Type: text/csv; charset=utf-8
+  Cache-Control: public, max-age=900
+
+/robots.txt
+  Cache-Control: public, max-age=3600

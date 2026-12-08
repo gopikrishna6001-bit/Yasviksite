@@ -48,6 +48,8 @@ import { applyProductSeoHead, clearProductSeoHead } from '@/lib/seoHead';
 import { getCategoryDisplayName, getCategoryShopHref } from '@/lib/categoryDisplay';
 import { findCategoryById } from '@/lib/categoryTree';
 import { useAllActiveCategories } from '@/hooks/useStorefrontCategories';
+import { productWhatsAppOrderHref } from '@/lib/whatsappOrder';
+import { trackWhatsAppClick } from '@/lib/analytics';
 import { formatDisplayTitle } from '@/lib/formatDisplayTitle';
 import { isSellableOnline } from '@/lib/productVisibility';
 import { YASVIK_WHATSAPP_NUMBER } from '@/lib/storeLocation';
@@ -362,6 +364,12 @@ export default function ProductDetail() {
     fullDescription && fullDescription !== heroCopy && fullDescription !== traceNote,
   );
   const productWhatsappHref = `https://wa.me/${YASVIK_WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi Yasvik, I have a question about ${getTitle(product)}.`)}`;
+  const productOrderWhatsappHref = productWhatsAppOrderHref({
+    title,
+    size: selectedVariant?.label || selectedVariant?.size || '',
+    qty: quantity,
+    price,
+  });
   const bestFor = compactText(product.best_for);
   const storageNote = compactText(product.storage_note);
   const yasvikMark = compactText(product.yasvik_mark);
@@ -646,16 +654,27 @@ export default function ProductDetail() {
                 <Link to="/shop" className={`mt-3 ${retailClasses.btnPrimary}`}>Back to shop</Link>
               </div>
             ) : (
-              <div className={`mt-5 hidden items-center gap-3 md:flex ${!canOrderOnline ? 'pointer-events-none opacity-50' : ''}`}>
-                <div className="flex items-center overflow-hidden rounded-full border border-soft-border">
-                  <button type="button" onClick={() => setQuantity((q) => Math.max(1, q - 1))} className="flex h-11 w-10 items-center justify-center hover:bg-warm-cream"><Minus className="h-4 w-4" /></button>
-                  <span className="min-w-8 text-center font-inter text-sm font-bold">{quantity}</span>
-                  <button type="button" onClick={() => setQuantity((q) => q + 1)} className="flex h-11 w-10 items-center justify-center hover:bg-warm-cream"><Plus className="h-4 w-4" /></button>
+              <div className={`mt-5 hidden flex-col gap-3 md:flex ${!canOrderOnline ? 'pointer-events-none opacity-50' : ''}`}>
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center overflow-hidden rounded-full border border-soft-border">
+                    <button type="button" onClick={() => setQuantity((q) => Math.max(1, q - 1))} className="flex h-11 w-10 items-center justify-center hover:bg-warm-cream"><Minus className="h-4 w-4" /></button>
+                    <span className="min-w-8 text-center font-inter text-sm font-bold">{quantity}</span>
+                    <button type="button" onClick={() => setQuantity((q) => q + 1)} className="flex h-11 w-10 items-center justify-center hover:bg-warm-cream"><Plus className="h-4 w-4" /></button>
+                  </div>
+                  <button type="button" onClick={handleAddToCart} className={`flex-1 ${retailClasses.btnPrimary} ${isPulseActive ? 'premium-haptic-pulse' : ''}`}>
+                    {added ? 'Added to cart' : 'Add to cart'}
+                  </button>
+                  <button type="button" onClick={handleBuyNow} className={retailClasses.btnOutline}>Buy now</button>
                 </div>
-                <button type="button" onClick={handleAddToCart} className={`flex-1 ${retailClasses.btnPrimary} ${isPulseActive ? 'premium-haptic-pulse' : ''}`}>
-                  {added ? 'Added to cart' : 'Add to cart'}
-                </button>
-                <button type="button" onClick={handleBuyNow} className={retailClasses.btnOutline}>Buy now</button>
+                <a
+                  href={productOrderWhatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => trackWhatsAppClick('product_order')}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 font-inter text-sm font-bold text-white"
+                >
+                  <MessageCircle className="h-4 w-4" /> Order this on WhatsApp
+                </a>
               </div>
             )}
 
@@ -790,6 +809,7 @@ export default function ProductDetail() {
         onIncrement={() => setQuantity((q) => q + 1)}
         onAddToCart={handleAddToCart}
         onBuyNow={handleBuyNow}
+        whatsappOrderHref={canOrderOnline ? productOrderWhatsappHref : null}
         added={added}
         inStock={inStock}
         storeOffline={storeOffline || storeOnly}

@@ -18,9 +18,9 @@ export const FOOTER_SEO_DESCRIPTION =
   'Better Food. Found. Yasvik finds and chooses everyday foods worth bringing home — available in store and across Hyderabad.';
 
 export const HOME_SEO = {
-  title: 'Yasvik | Organic Foods Chanda Nagar',
+  title: 'Yasvik | Best Organic Grocery Chanda Nagar, Hyderabad',
   description:
-    'Organic food shop in Ashok Nagar, Chanda Nagar — cold-pressed oils, millets, rice, pickles, ghee, honey, pooja items and everyday foods. Visit, call, WhatsApp or order online.',
+    'Top local organic grocery in Ashok Nagar, Chanda Nagar — cold-pressed oils, millets, rice, pickles, ghee, honey, pooja items. Visit, WhatsApp +91 78429 38998, or order online with Hyderabad delivery.',
   ogTitle: 'Yasvik | Better Food. Found.',
   ogDescription:
     'Better everyday foods from Yasvik in Ashok Nagar, Chanda Nagar — store visit, WhatsApp and Hyderabad delivery.',

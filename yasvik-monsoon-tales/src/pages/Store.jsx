@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import RetailPageShell from '@/components/retail/RetailPageShell';
@@ -9,6 +10,11 @@ import { useStorefrontCategories } from '@/hooks/useStorefrontCategories';
 import { YASVIK_BRAND } from '@/brand/yasvikManifesto';
 import { STORE_PAGE_SEO } from '@/lib/seoEntity';
 import { resolveStoreLocationSettings } from '@/lib/storeLocationSettings';
+import {
+  buildLocalRankingFaqJsonLd,
+  YASVIK_LOCAL_RANKING_FAQS,
+} from '@/lib/storeLocation';
+import { upsertJsonLd, removeJsonLd } from '@/lib/seoHead';
 import {
   fetchAllAppSettings,
   resolveSettingsMap,
@@ -24,10 +30,7 @@ const VISIT_FAQ = [
     q: 'Can I pick up my online order at the store?',
     a: 'Yes. Choose store pickup at checkout or message us on WhatsApp after placing your order.',
   },
-  {
-    q: 'Does Yasvik deliver across Hyderabad?',
-    a: 'Yes. We offer local delivery across Hyderabad and selected courier shipping for certain orders.',
-  },
+  ...YASVIK_LOCAL_RANKING_FAQS,
 ];
 
 export default function Store() {
@@ -40,6 +43,11 @@ export default function Store() {
   const store = resolveStoreLocationSettings(settingsMap);
   const { data: categories = [] } = useStorefrontCategories();
   const heroCategories = categories.slice(0, 8);
+
+  useEffect(() => {
+    upsertJsonLd('yasvik-store-faq-jsonld', buildLocalRankingFaqJsonLd());
+    return () => removeJsonLd('yasvik-store-faq-jsonld');
+  }, []);
 
   return (
     <RetailPageShell>
