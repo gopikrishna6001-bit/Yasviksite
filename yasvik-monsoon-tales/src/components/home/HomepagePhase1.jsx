@@ -5,6 +5,7 @@ import OptimizedImage from '@/components/ui/OptimizedImage';
 import { getProductPath } from '@/lib/productUrls';
 import { formatDisplayTitle } from '@/lib/formatDisplayTitle';
 import { productPrimaryImageUrl } from '@/lib/mediaUrl';
+import { listSellableVariants } from '@/lib/productVariantUtils';
 import { reviews as reviewsApi } from '@/services/api';
 import {
   YASVIK_GOOGLE_MAPS_URL,
@@ -44,9 +45,12 @@ function productPrice(product) {
 function FavouriteCard({ product }) {
   const { addItem, storeOffline } = useCart();
   const title = productTitle(product);
-  const price = productPrice(product);
-  const pack = product?.unit || product?.weight || product?.pack_size || '';
-  const image = productPrimaryImageUrl(product);
+  const variants = listSellableVariants(product);
+  const preferred = String(product?.preferredVariantLabel || '').trim();
+  const variant = variants.find((row) => row.label === preferred) || variants[0] || null;
+  const price = productPrice({ price: variant?.price ?? product?.price });
+  const pack = variant?.label || product?.unit || product?.weight || product?.pack_size || '';
+  const image = productPrimaryImageUrl(product, variant);
   const why = product?.category_name || product?.category || 'Selected for the Yasvik shelf';
   const shelfLife = String(product?.shelf_life_text || '').trim();
 
@@ -57,11 +61,11 @@ function FavouriteCard({ product }) {
           <OptimizedImage src={image} alt={title} preset="card" className="h-full w-full object-cover" />
         ) : null}
       </Link>
-      <div className="flex flex-1 flex-col p-4">
-        <h3 className="font-cormorant text-xl font-semibold text-deep-forest">
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
+        <h3 className="font-cormorant text-lg font-semibold leading-tight text-deep-forest sm:text-xl">
           <Link to={getProductPath(product)}>{title}</Link>
         </h3>
-        <p className="mt-1 font-inter text-sm text-deep-forest/75">{why}</p>
+        <p className="mt-1 font-inter text-xs text-deep-forest/75 sm:text-sm">{why}</p>
         {pack ? <p className="mt-2 font-inter text-sm text-deep-forest">{pack}</p> : null}
         {price != null ? <p className="mt-1 font-inter text-base font-bold text-deep-forest">₹{price}</p> : null}
         {shelfLife ? <p className="mt-1 font-inter text-xs text-deep-forest/70">{shelfLife}</p> : null}
@@ -72,10 +76,10 @@ function FavouriteCard({ product }) {
             id: product.id,
             title,
             price: price || 0,
-            hero_image: product.hero_image || product.featured_image_url || product.image_url,
+            hero_image: variant?.image_url || product.hero_image || product.featured_image_url || product.image_url,
             unit: pack,
-            sku: product.sku,
-          })}
+            sku: variant?.sku || product.sku,
+          }, variant)}
           className="mt-4 inline-flex min-h-11 items-center justify-center bg-deep-forest px-4 font-inter text-sm font-bold text-warm-cream disabled:opacity-50"
         >
           Add
@@ -95,7 +99,7 @@ function HomeReviews() {
   if (!items.length) return null;
 
   return (
-    <section className="border-t border-soft-border bg-white px-4 py-12 md:px-8">
+    <section className="border-t border-soft-border bg-white px-4 py-12 md:px-8 md:pr-20">
       <div className="mx-auto max-w-[1400px]">
         <h2 className="font-cormorant text-3xl font-semibold text-deep-forest">What customers said</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
@@ -164,7 +168,7 @@ export default function HomepagePhase1({ products = [] }) {
         </div>
       </section>
 
-      <section id="vethiki" className="scroll-mt-28 border-b border-soft-border bg-white px-4 py-12 md:px-8">
+      <section id="vethiki" className="scroll-mt-28 border-b border-soft-border bg-white px-4 py-12 md:px-8 md:pr-20">
         <div className="mx-auto max-w-[1400px]">
           <h2 className="font-cormorant text-3xl font-semibold text-deep-forest md:text-4xl">Vethiki Find of the Month</h2>
           <p className="mt-3 font-cormorant text-2xl text-deep-forest">One find. One month. Only at Yasvik.</p>
@@ -177,12 +181,12 @@ export default function HomepagePhase1({ products = [] }) {
         </div>
       </section>
 
-      <section id="favourites" className="scroll-mt-28 px-4 py-12 md:px-8">
+      <section id="favourites" className="scroll-mt-28 px-4 py-12 md:px-8 md:pr-20">
         <div className="mx-auto max-w-[1400px]">
           <h2 className="font-cormorant text-3xl font-semibold text-deep-forest md:text-4xl">Yasvik favourites</h2>
           <p className="mt-2 font-inter text-base text-deep-forest/80">Start with what families reorder.</p>
           {favourites.length ? (
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
               {favourites.map((product) => <FavouriteCard key={product.id} product={product} />)}
             </div>
           ) : (
@@ -191,7 +195,7 @@ export default function HomepagePhase1({ products = [] }) {
         </div>
       </section>
 
-      <section className="border-y border-soft-border bg-white px-4 py-12 md:px-8">
+      <section className="border-y border-soft-border bg-white px-4 py-12 md:px-8 md:pr-20">
         <div className="mx-auto max-w-[1400px]">
           <h2 className="font-cormorant text-3xl font-semibold text-deep-forest">Shop by need</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -205,7 +209,7 @@ export default function HomepagePhase1({ products = [] }) {
         </div>
       </section>
 
-      <section className="px-4 py-12 md:px-8">
+      <section className="px-4 py-12 md:px-8 md:pr-20">
         <div className="mx-auto max-w-[1400px]">
           <h2 className="font-cormorant text-3xl font-semibold text-deep-forest">Five shelves</h2>
           <div className="mt-6 divide-y divide-soft-border border-y border-soft-border">
@@ -225,7 +229,7 @@ export default function HomepagePhase1({ products = [] }) {
         </div>
       </section>
 
-      <section className="bg-deep-forest px-4 py-12 text-warm-cream md:px-8">
+      <section className="bg-deep-forest px-4 py-12 text-warm-cream md:px-8 md:pr-20">
         <div className="mx-auto grid max-w-[1400px] gap-8 md:grid-cols-2">
           <div>
             <h2 className="font-cormorant text-3xl font-semibold">We don’t sell like every other store</h2>
@@ -245,7 +249,7 @@ export default function HomepagePhase1({ products = [] }) {
         </div>
       </section>
 
-      <section className="px-4 py-12 md:px-8">
+      <section className="px-4 py-12 md:px-8 md:pr-20">
         <div className="mx-auto max-w-[1400px]">
           <h2 className="font-cormorant text-3xl font-semibold text-deep-forest">Visit the store</h2>
           <p className="mt-3 font-inter text-base text-deep-forest">Chanda Nagar is open. Kondapur is opening soon.</p>

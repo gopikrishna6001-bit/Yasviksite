@@ -135,7 +135,7 @@ export default function SiteHeader({ onMenuOpen, onCartOpen, onSearchOpen }) {
                   key={item.path}
                   to={item.path}
                   className={({ isActive }) =>
-                    `rounded-md px-3.5 py-2.5 font-inter text-sm font-bold uppercase tracking-[0.1em] transition-colors ${
+                    `whitespace-nowrap rounded-md px-2.5 py-2.5 font-inter text-sm font-bold transition-colors ${
                       isActive
                         ? 'text-deep-forest underline decoration-deep-forest decoration-2 underline-offset-4'
                         : 'text-deep-forest/65 hover:text-deep-forest'
