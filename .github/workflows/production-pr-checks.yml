@@ -22,6 +22,15 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: yasvik-monsoon-tales/package-lock.json
+      - name: Use public storefront build env when Actions secrets are unset
+        working-directory: .
+        run: |
+          if [ -z "$VITE_SUPABASE_URL" ]; then
+            echo "VITE_SUPABASE_URL=https://cpksnpuavywbmhrzglyh.supabase.co" >> "$GITHUB_ENV"
+          fi
+          if [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
+            echo "VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNwa3NucHVhdnl3Ym1ocnpnbHloIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5MDkwNzIsImV4cCI6MjA5NTQ4NTA3Mn0.wA51JSKiWAkdi_gnL3P82ZanNZ0yok9hEI79i962ZMM" >> "$GITHUB_ENV"
+          fi
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run test:search

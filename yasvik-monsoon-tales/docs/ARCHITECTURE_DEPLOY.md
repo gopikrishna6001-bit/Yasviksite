@@ -57,4 +57,4 @@ Keep the existing challenge on other paths. Do not disable Bot Fight globally.
 
 ## CI
 
-Pull requests into `2026-06-16-wu13` run `.github/workflows/production-pr-checks.yml`. The workflow needs GitHub Actions secrets `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Those values are public storefront keys, but they must not be printed in logs.
+Pull requests into `2026-06-16-wu13` run `.github/workflows/production-pr-checks.yml`. If GitHub Actions secrets `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are unset, CI uses the same public storefront URL and anon key already shipped in the browser bundle. Those values must not be printed in logs.
