@@ -3,7 +3,10 @@ import { useQuery } from '@tanstack/react-query';
 import { Heart } from 'lucide-react';
 import { useCart } from '@/lib/CartContext';
 import { useWishlist } from '@/lib/WishlistContext';
-import { combos as combosApi } from '@/services/api';
+import { fetchShopCatalogueBundles } from '@/services/productRelationsApi';
+import { getDefaultOptionChoice, getComboCartKey } from '@/lib/comboV2Utils';
+import { getParentComboTitle } from '@/lib/comboVisualUtils';
+import { formatNetWeightLabel } from '@/lib/productBundleUtils';
 import {
   HOME_GOOGLE_REVIEWS_SETTING_KEY,
   parseGoogleReviews,
@@ -179,13 +182,14 @@ function HomeReviews({ settings = [] }) {
 }
 
 function HomeCombos() {
-  const { data: combos = [] } = useQuery({
-    queryKey: ['home-combos'],
-    queryFn: () => combosApi.listPublished(8),
+  const { addItem, storeOffline } = useCart();
+  const { data: bundles = [] } = useQuery({
+    queryKey: ['home-catalogue-bundles'],
+    queryFn: () => fetchShopCatalogueBundles({ limit: 8 }),
     staleTime: 5 * 60 * 1000,
   });
-  const boxes = combos.filter((combo) => /discovery|box/i.test(`${combo.title || ''} ${combo.name || ''} ${combo.slug || ''}`));
-  if (!combos.length) {
+  const sellable = bundles.filter((bundle) => bundle?.parent_product?.id && Number(bundle.parent_product.price) > 0);
+  if (!sellable.length) {
     return (
       <section className="px-4 py-8 md:px-8">
         <div className="mx-auto max-w-[1400px]">
@@ -202,14 +206,29 @@ function HomeCombos() {
       <div className="mx-auto max-w-[1400px]">
         <h2 className="font-cormorant text-3xl font-semibold text-deep-forest">Combos and discovery boxes</h2>
         <div className="mt-4 grid gap-3 md:grid-cols-2">
-          {(boxes.length ? boxes : combos).slice(0, 4).map((combo) => {
-            const title = combo.title || combo.name || 'Yasvik combo';
-            const price = Number(combo.combo_price ?? combo.price);
+          {sellable.slice(0, 4).map((bundle) => {
+            const product = bundle.parent_product;
+            const title = getParentComboTitle(product, bundle) || 'Yasvik combo';
+            const price = Number(product.price);
+            const pack = formatNetWeightLabel(product.bundle_net_weight_g || bundle.total_net_weight_g);
+            const choice = getDefaultOptionChoice(bundle);
+            const comboKey = choice ? getComboCartKey(product.id, choice) : null;
             return (
-              <Link key={combo.id} to={getProductPath(combo)} className="border border-soft-border bg-white p-4">
-                <h3 className="font-cormorant text-xl font-semibold text-deep-forest">{title}</h3>
+              <div key={bundle.id} className="border border-soft-border bg-white p-4">
+                <Link to={getProductPath(product)}>
+                  <h3 className="font-cormorant text-xl font-semibold text-deep-forest">{title}</h3>
+                </Link>
+                {pack ? <p className="mt-1 font-inter text-sm text-deep-forest">{pack}</p> : null}
                 {Number.isFinite(price) && price > 0 ? <p className="mt-1 font-inter text-sm font-bold text-deep-forest">₹{price}</p> : null}
-              </Link>
+                <button
+                  type="button"
+                  disabled={storeOffline}
+                  onClick={() => addItem(product, null, 1, comboKey, { bundle, choice })}
+                  className="mt-3 inline-flex min-h-11 items-center bg-deep-forest px-4 font-inter text-sm font-bold text-warm-cream disabled:opacity-50"
+                >
+                  Add bundle
+                </button>
+              </div>
             );
           })}
         </div>

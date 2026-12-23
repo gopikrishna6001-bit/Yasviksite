@@ -194,24 +194,24 @@ export default function SideDrawerNav({ open, onClose }) {
                   ))}
                 </div>
               ) : null}
-            </div>
 
-            {legal.length > 0 ? (
-              <div className="shrink-0 border-t border-soft-border px-5 py-4">
-                <div className="flex flex-wrap gap-x-4 gap-y-2">
-                  {legal.map((item) => (
-                    <Link
-                      key={item.key}
-                      to={item.path}
-                      onClick={onClose}
-                      className="font-inter text-xs font-medium text-deep-forest/55 transition-colors hover:text-deep-forest"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
+              {legal.length > 0 ? (
+                <div className="border-t border-soft-border px-5 py-4">
+                  <div className="flex flex-wrap gap-x-4 gap-y-2">
+                    {legal.map((item) => (
+                      <Link
+                        key={item.key}
+                        to={item.path}
+                        onClick={onClose}
+                        className="font-inter text-xs font-medium text-deep-forest/55 transition-colors hover:text-deep-forest"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ) : null}
+              ) : null}
+            </div>
           </motion.nav>
         </>
       )}

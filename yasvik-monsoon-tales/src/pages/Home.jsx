@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import HomepagePhase1 from '@/components/home/HomepagePhase1';
 import { fetchStableHomeFavourites } from '@/lib/homeBestSellers';
-import { useStorefrontCategories } from '@/hooks/useStorefrontCategories';
+import { useAllActiveCategories } from '@/hooks/useStorefrontCategories';
 import { isEditorialStorefrontPublicEnabled } from '@/lib/editorialStorefront';
 import {
   fetchAllAppSettings,
@@ -24,7 +24,7 @@ function LegacyHome() {
     queryFn: fetchAllAppSettings,
     staleTime: 10 * 60 * 1000,
   });
-  const { data: categories = [] } = useStorefrontCategories();
+  const { data: categories = [] } = useAllActiveCategories();
   const { data: favourites = [] } = useQuery({
     queryKey: ['home-favourites', resolveSettingsMap(settings).home_best_sellers],
     queryFn: () => fetchStableHomeFavourites({ settings, limit: 12 }),
