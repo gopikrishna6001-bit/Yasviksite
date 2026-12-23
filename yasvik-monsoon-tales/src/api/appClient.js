@@ -623,8 +623,8 @@ function mapFromDb(name, payload = {}) {
     out.name = out.name || out.title || '';
   }
   if (name === 'Combo') {
-    out.title = out.title || out.name || '';
-    out.name = out.name || out.title || '';
+    out.title = out.title || payload?.name || out.name || '';
+    out.name = out.name || out.title || payload?.name || '';
     out.hero_image = out.hero_image || out.featured_image_url || '';
     out.featured_image_url = out.featured_image_url || out.hero_image || '';
     out.original_price = out.original_price ?? out.regular_price ?? null;

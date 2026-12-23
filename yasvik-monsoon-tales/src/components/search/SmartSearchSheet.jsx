@@ -394,7 +394,7 @@ export default function SmartSearchSheet({ open, onClose }) {
                           label={p.title}
                           meta={[getProductTeluguName(p), `₹${p.price}${p.unit ? ` · ${p.unit}` : ''}`].filter(Boolean).join(' · ')}
                           image={p.hero_image}
-                          tag={p.short_description?.slice(0, 30)}
+                          tag={p.short_description}
                           onClose={handleClose}
                         />
                       ))}

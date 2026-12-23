@@ -162,7 +162,7 @@ function HomeReviews({ settings = [] }) {
   if (!items.length) return null;
 
   return (
-    <section className="border-t border-soft-border bg-white px-4 py-8 md:px-8">
+    <section className="border-t border-soft-border bg-white px-4 py-8 pb-24 md:px-8">
       <div className="mx-auto max-w-[1400px]">
         <h2 className="font-cormorant text-3xl font-semibold text-deep-forest">What customers said</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-3">
