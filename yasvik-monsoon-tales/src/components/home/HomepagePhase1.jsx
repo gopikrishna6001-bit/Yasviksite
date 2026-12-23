@@ -124,7 +124,7 @@ export default function HomepagePhase1({ products = [] }) {
 
   return (
     <div className="bg-warm-cream text-deep-forest">
-      <section className="relative isolate min-h-[min(78svh,640px)] overflow-hidden bg-raw-oatmeal md:min-h-[min(72vh,620px)]">
+      <section className="relative isolate -mr-16 min-h-[min(78svh,640px)] overflow-hidden bg-raw-oatmeal md:mr-0 md:min-h-[min(72vh,620px)]">
         <img
           src={HERO_MOBILE}
           alt="Yasvik ghee, oil, pickle and honey on a wooden shelf"
