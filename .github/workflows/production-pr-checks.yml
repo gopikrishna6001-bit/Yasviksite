@@ -1,0 +1,31 @@
+name: Production PR checks
+
+on:
+  pull_request:
+    branches:
+      - 2026-06-16-wu13
+
+jobs:
+  storefront:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: yasvik-monsoon-tales
+    env:
+      CI: true
+      VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: yasvik-monsoon-tales/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:search
+      - run: npm run test:catalog-cache
+      - run: npm run build
+      - run: npm run validate:seo
+      - run: npm run verify:pages-assets

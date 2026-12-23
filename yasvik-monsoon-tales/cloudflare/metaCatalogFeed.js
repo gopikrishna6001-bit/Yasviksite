@@ -17,6 +17,7 @@ const PRODUCT_SELECT = [
   'currency',
   'stock_quantity',
   'is_published',
+  'sell_online',
   'featured_image_url',
   'quick_variants',
   'seo_title',
@@ -33,7 +34,7 @@ function isAuthorized(request, env) {
 async function fetchPublishedProducts(env) {
   const products = await supabaseFetch(
     env,
-    `products?select=${PRODUCT_SELECT}&is_published=eq.true&order=sort_order.asc.nullslast,name.asc&limit=1000`,
+    `products?select=${PRODUCT_SELECT}&is_published=eq.true&sell_online=eq.true&order=sort_order.asc.nullslast,name.asc&limit=1000`,
   );
 
   if (!Array.isArray(products) || products.length === 0) return [];
