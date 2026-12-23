@@ -23,7 +23,7 @@ The committed `wrangler.toml` names `yasvik-git` and includes `pages_build_outpu
 | Build output | `dist` |
 | Build env | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` |
 
-Test only on `yasvik-git.pages.dev` and its preview URLs. Do not attach `www.yasvik.com` until the owner approves cutover. Production-branch deployments on `yasvik-git` stay paused until the build fix is on `2026-06-16-wu13`.
+Test only on `yasvik-git.pages.dev` and its preview URLs. Do not attach `www.yasvik.com` until the owner approves cutover. `media.yasvik.com` hotlink protection allows `www.yasvik.com` and requests with no referrer, and rejects `*.pages.dev` referrers. The storefront sends `referrer` `no-referrer` so preview images can load without changing that zone rule.
 
 ### Cutover and rollback
 
