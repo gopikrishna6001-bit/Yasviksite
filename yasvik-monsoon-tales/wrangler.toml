@@ -1,4 +1,4 @@
-# Pages-only config — use with: npm run deploy:pages
-# Keeps Worker settings in wrangler.toml separate.
-name = "yasvik"
+# Git Pages project yasvik-git reads this file as its deploy config.
+# Direct Upload to project yasvik still swaps in wrangler.pages.toml.
+name = "yasvik-git"
 pages_build_output_dir = "dist"

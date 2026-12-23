@@ -31,7 +31,8 @@ if (process.env.VITE_SUPABASE_URL && process.env.VITE_SUPABASE_ANON_KEY) {
 }
 
 const envFile = process.env.GITHUB_ENV;
-if (!envFile) {
+const pagesEnvFile = process.env.CF_PAGES ? '.env.production' : '';
+if (!envFile && !pagesEnvFile) {
   console.error('[ci-build-env] GITHUB_ENV is not set.');
   process.exit(1);
 }
@@ -61,6 +62,9 @@ if (!url || keys.size !== 1) {
 
 const key = [...keys][0];
 mask(key);
-if (!process.env.VITE_SUPABASE_URL) fs.appendFileSync(envFile, `VITE_SUPABASE_URL=${url}\n`);
-if (!process.env.VITE_SUPABASE_ANON_KEY) fs.appendFileSync(envFile, `VITE_SUPABASE_ANON_KEY=${key}\n`);
+const lines = [];
+if (!process.env.VITE_SUPABASE_URL) lines.push(`VITE_SUPABASE_URL=${url}`);
+if (!process.env.VITE_SUPABASE_ANON_KEY) lines.push(`VITE_SUPABASE_ANON_KEY=${key}`);
+if (envFile) fs.appendFileSync(envFile, `${lines.join('\n')}\n`);
+if (pagesEnvFile) fs.writeFileSync(pagesEnvFile, `${lines.join('\n')}\n`);
 console.log('[ci-build-env] Loaded public storefront build env.');
