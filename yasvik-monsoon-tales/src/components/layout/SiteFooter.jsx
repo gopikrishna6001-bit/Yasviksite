@@ -111,7 +111,7 @@ export default function SiteFooter() {
   };
 
   return (
-    <footer className="border-t border-deep-forest/15 bg-deep-forest text-warm-cream">
+    <footer className="border-t border-deep-forest/15 bg-deep-forest pb-[var(--yasvik-mobile-bottom-inset,0px)] text-warm-cream md:pb-0">
       <div className="mx-auto max-w-[1400px] px-4 py-10 md:px-8 md:py-14">
         {/* Brand block — centered on mobile */}
         <div className="flex flex-col items-center text-center md:items-start md:text-left lg:hidden">

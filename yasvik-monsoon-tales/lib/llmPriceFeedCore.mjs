@@ -82,7 +82,7 @@ export function buildLlmPriceCatalog(products = [], options = {}) {
   const rows = [];
 
   for (const product of products) {
-    if (!product || product.is_published === false) continue;
+    if (!product || product.is_published === false || product.sell_online === false) continue;
     const packs = getPackVariants(product);
     if (!packs.length) {
       const fallback = money(product.price ?? product.discount_price);

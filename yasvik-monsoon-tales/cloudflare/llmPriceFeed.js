@@ -17,6 +17,7 @@ const PRODUCT_SELECT = [
   'currency',
   'stock_quantity',
   'is_published',
+  'sell_online',
   'quick_variants',
   'category_id',
 ].join(',');
@@ -41,7 +42,7 @@ async function supabaseFetch(env, path) {
 async function fetchPublishedProducts(env) {
   return supabaseFetch(
     env,
-    `products?select=${PRODUCT_SELECT}&is_published=eq.true&order=sort_order.asc.nullslast,name.asc&limit=1000`,
+    `products?select=${PRODUCT_SELECT}&is_published=eq.true&sell_online=eq.true&order=sort_order.asc.nullslast,name.asc&limit=1000`,
   );
 }
 

@@ -1,5 +1,6 @@
 const STORAGE_KEY = 'yasvik_catalog_cache_v1';
-const MAX_AGE_MS = 30 * 60 * 1000;
+export const CATALOG_CACHE_MAX_AGE_MS = 5 * 60 * 1000;
+const MAX_AGE_MS = CATALOG_CACHE_MAX_AGE_MS;
 
 function canUseStorage() {
   return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined';

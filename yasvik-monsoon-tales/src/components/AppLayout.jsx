@@ -55,7 +55,7 @@ export default function AppLayout() {
       <SiteHeader onMenuOpen={openMenu} onCartOpen={openCart} onSearchOpen={openSearch} />
 
       <main
-        className="flex-1 pt-[var(--yasvik-site-header-h,5.75rem)] pb-[var(--yasvik-mobile-bottom-inset,0px)] md:pb-0"
+        className="flex-1 pt-[var(--yasvik-site-header-h,5.75rem)] pb-[var(--yasvik-mobile-bottom-inset,0px)] pr-16 md:pb-0 md:pr-0"
       >
         <AnimatePresence mode="wait">
           <PageTransition key={location.pathname}>

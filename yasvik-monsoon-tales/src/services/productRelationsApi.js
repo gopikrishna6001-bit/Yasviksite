@@ -17,10 +17,16 @@ async function fetchProductsByIds(ids = []) {
 }
 
 /** Includes drafts; attaches title/hero aliases + product_images via appClient. */
-async function fetchCatalogueProductsByIds(ids = []) {
+async function fetchCatalogueProductsByIds(ids = [], { storefrontOnly = true } = {}) {
   const unique = [...new Set(ids.filter(Boolean))];
   if (!unique.length) return [];
-  const rows = await appClient.entities.Product.filter({ id: unique }, 'sort_order', unique.length);
+  // Anon RLS can read published catalogue rows. Querying an unpublished id makes
+  // Postgres evaluate private.has_admin_role(), and anon has no USAGE on schema
+  // private, so the whole batch returns 401.
+  const filters = storefrontOnly
+    ? { id: unique, is_published: true, sell_online: true }
+    : { id: unique };
+  const rows = await appClient.entities.Product.filter(filters, 'sort_order', unique.length);
   return orderProductsByIds(rows || [], unique);
 }
 
@@ -182,11 +188,11 @@ export async function fetchActiveBundlesWithProducts({ location = null, limit = 
   const productIds = [...new Set((items || []).map((row) => row.product_id).filter(Boolean))];
   // Always hydrate via appClient so hero/title aliases and product_images attach
   // (raw supabase rows omit hero_image and gallery → blank mosaics/cart thumbs).
-  const products = await fetchCatalogueProductsByIds(productIds);
+  const products = await fetchCatalogueProductsByIds(productIds, { storefrontOnly: true });
   const productsById = new Map(products.map((row) => [row.id, row]));
 
   const parentIds = [...new Set(bundles.map((b) => b.parent_product_id).filter(Boolean))];
-  const parents = parentIds.length ? await fetchCatalogueProductsByIds(parentIds) : [];
+  const parents = parentIds.length ? await fetchCatalogueProductsByIds(parentIds, { storefrontOnly: true }) : [];
   const parentsById = new Map(parents.map((row) => [row.id, row]));
 
   const hydrated = bundles.map((bundle) => {
@@ -207,7 +213,7 @@ export async function fetchActiveBundlesWithProducts({ location = null, limit = 
     };
   });
 
-  return attachComboV2ToBundles(hydrated, fetchCatalogueProductsByIds);
+  return attachComboV2ToBundles(hydrated, (ids) => fetchCatalogueProductsByIds(ids, { storefrontOnly: true }));
 }
 
 async function hydrateBundleItems(bundle, { includeDraftComponents = false } = {}) {
@@ -227,7 +233,7 @@ async function hydrateBundleItems(bundle, { includeDraftComponents = false } = {
   let products = [];
   if (productIds.length) {
     // Always attach linked components (incl. drafts) with images for mosaics / What’s Inside.
-    products = await fetchCatalogueProductsByIds(productIds);
+    products = await fetchCatalogueProductsByIds(productIds, { storefrontOnly: !includeDraftComponents });
   }
 
   const hydrated = {
@@ -236,7 +242,10 @@ async function hydrateBundleItems(bundle, { includeDraftComponents = false } = {
     products,
   };
 
-  const [withV2] = await attachComboV2ToBundles([hydrated], fetchCatalogueProductsByIds);
+  const [withV2] = await attachComboV2ToBundles(
+    [hydrated],
+    (ids) => fetchCatalogueProductsByIds(ids, { storefrontOnly: !includeDraftComponents }),
+  );
   return withV2 || hydrated;
 }
 
@@ -300,7 +309,7 @@ export async function fetchBundlesContainingProduct(productId, { limit = 6 } = {
 
     let parentProduct = null;
     if (bundle.parent_product_id) {
-      const parents = await fetchCatalogueProductsByIds([bundle.parent_product_id]);
+      const parents = await fetchCatalogueProductsByIds([bundle.parent_product_id], { storefrontOnly: true });
       parentProduct = parents[0] || null;
     }
 

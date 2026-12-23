@@ -1,11 +1,16 @@
+import { useLocation } from 'react-router-dom';
 import { useCart } from '@/lib/CartContext';
 import { cartWhatsAppHref, whatsappHref } from '@/lib/whatsappOrder';
 import { trackWhatsAppClick } from '@/lib/analytics';
 
-const DEFAULT_MESSAGE = 'Hi Yasvik! I want to order natural foods from Chanda Nagar. Please help me.';
+const DEFAULT_MESSAGE = 'Hi Yasvik! I want to order natural foods from Yasvik. Please help me.';
+const HIDE_PREFIXES = ['/checkout', '/product/', '/admin'];
 
 export default function WhatsAppButton() {
+  const location = useLocation();
   const { items, totalPrice, totalItems } = useCart();
+  if (HIDE_PREFIXES.some((prefix) => location.pathname.startsWith(prefix))) return null;
+
   const href = totalItems > 0
     ? cartWhatsAppHref(items, totalPrice)
     : whatsappHref(DEFAULT_MESSAGE);
@@ -16,8 +21,8 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackWhatsAppClick(totalItems > 0 ? 'floating_cart_order' : 'floating_button')}
-      className="fixed right-4 z-[45] flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#25D366] shadow-[0_10px_28px_rgba(37,101,55,.35)] transition-transform hover:scale-105 active:scale-95 md:right-5"
-      style={{ bottom: 'calc(env(safe-area-inset-bottom) + 5.75rem)' }}
+      className="fixed right-3 z-[45] flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#25D366] shadow-[0_10px_28px_rgba(37,101,55,.35)] transition-transform hover:scale-105 active:scale-95 md:right-5"
+      style={{ bottom: 'calc(var(--yasvik-mobile-bottom-inset, 0px) + 0.75rem)' }}
       aria-label={totalItems > 0 ? 'Order cart on WhatsApp' : 'Order on WhatsApp'}
       title={totalItems > 0 ? 'Order cart on WhatsApp' : 'Order on WhatsApp'}
     >

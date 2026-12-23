@@ -16,7 +16,7 @@ binding = "BROWSER"
 crons = ["30 2 * * *"]
 
 [vars]
-APP_ENV = "development"
+APP_ENV = "production"
 SUPABASE_URL = "https://cpksnpuavywbmhrzglyh.supabase.co"
 MEDIA_PUBLIC_BASE = "https://media.yasvik.com"
 

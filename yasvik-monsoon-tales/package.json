@@ -11,6 +11,8 @@
     "validate:seo": "node scripts/validate_seo_build.mjs",
     "lint": "eslint . --quiet",
     "test:homepage-categories": "node --test scripts/test-homepage-category-merchandising.mjs",
+    "test:search": "node --test scripts/test-product-search.mjs",
+    "test:catalog-cache": "node --test scripts/test-catalog-cache.mjs",
     "test:catalogue-pdf": "node --test scripts/test-catalogue-pdf.mjs",
     "test:tax-engine": "node --test scripts/test-tax-engine.mjs",
     "test:purchase-gst": "node --test scripts/test-purchase-gst.mjs",

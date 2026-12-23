@@ -54,9 +54,10 @@ async function fetchProducts(supabaseUrl, anonKey) {
     'currency',
     'stock_quantity',
     'is_published',
+    'sell_online',
     'quick_variants',
   ].join(',');
-  const url = `${supabaseUrl}/rest/v1/products?select=${select}&is_published=eq.true&order=name.asc&limit=1000`;
+  const url = `${supabaseUrl}/rest/v1/products?select=${select}&is_published=eq.true&sell_online=eq.true&order=name.asc&limit=1000`;
   const res = await fetch(url, {
     headers: {
       apikey: anonKey,

@@ -34,7 +34,7 @@ function CartBundleContents({ item }) {
 
   const { data: bundle } = useQuery({
     queryKey: ['cart-bundle-contents', item.productId],
-    queryFn: () => fetchBundleForProduct(item.productId, { includeDraftComponents: true }),
+    queryFn: () => fetchBundleForProduct(item.productId, { includeDraftComponents: false }),
     enabled: Boolean(needsFetch),
     staleTime: 5 * 60 * 1000,
   });

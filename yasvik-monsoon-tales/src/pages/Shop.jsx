@@ -42,6 +42,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { readCachedCatalog, writeCachedCatalog } from '@/lib/catalogCache';
+import { rankSellableProducts } from '@/lib/productSearch';
 import { Filter, MessageCircle } from 'lucide-react';
 
 /** Shop shell — wider than marketing pages so filters + grid use the viewport; padding matches header. */
@@ -389,6 +390,8 @@ export default function Shop() {
     placeholderData: keepPreviousData,
     initialData: () => readCachedCatalog(resolvedCategoryId ? `shop:${resolvedCategoryId}` : 'shop:all'),
     initialDataUpdatedAt: 0,
+    refetchOnMount: 'always',
+    refetchOnWindowFocus: true,
   });
 
   const { data: catalogueBundles = [], isLoading: catalogueBundlesLoading } = useQuery({
@@ -437,17 +440,13 @@ export default function Shop() {
 
   const regions = [...new Set(products.map(getRegionLabel).filter(Boolean))].slice(0, 12);
   const categoryImageMap = useMemo(() => buildCategoryProductImageMap(products), [products]);
-  const filtered = sortProducts(
-    products
-      .filter((p) => !SHOW_REGION_FILTER || !activeRegion || getRegionLabel(p) === activeRegion)
-      .filter((p) => {
-        if (!search.trim()) return true;
-        const haystack = `${p.title || p.name || ''} ${p.short_description || ''} ${p.description || ''}`.toLowerCase();
-        return haystack.includes(search.toLowerCase());
-      }),
-    sort,
-    allCategories,
-  );
+  const regionFiltered = products.filter((p) => !SHOW_REGION_FILTER || !activeRegion || getRegionLabel(p) === activeRegion);
+  const searched = search.trim()
+    ? rankSellableProducts(regionFiltered, search, { limit: regionFiltered.length })
+    : regionFiltered;
+  const filtered = search.trim()
+    ? searched
+    : sortProducts(searched, sort, allCategories);
 
   const useGroupedAisleView = !routeSlug && !queryCategory && !search.trim() && sort === 'category' && allCategories.length > 0;
 
