@@ -8,7 +8,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://cpksnpuavywbmhrzglyh.supabase.co" />
     <link rel="preconnect" href="https://cpksnpuavywbmhrzglyh.supabase.co" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap&v=20260727" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap&v=20260727" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap&v=20260727" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap&v=20260727" /></noscript>
     <link rel="manifest" href="/manifest.json" id="yasvik-pwa-manifest" />
     <link rel="apple-touch-icon" href="/media/brand/logo-symbol.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -177,7 +179,7 @@
         </p>
       </div>
     </noscript>
-    <div id="root"></div>
+    <div id="root" style="min-height:100vh;background:#FAF7EF"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

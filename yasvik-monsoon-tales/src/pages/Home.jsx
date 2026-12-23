@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { lazy, Suspense, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { products as productsApi } from '@/services/api';
 import HomeHeroSection from '@/components/home/HomeHeroSection';
@@ -10,7 +10,6 @@ import FeaturedJourneysCarousel from '@/components/home/FeaturedJourneysCarousel
 import FeaturedBundlesSection from '@/components/home/FeaturedBundlesSection';
 import LocalStoreBlock from '@/components/home/LocalStoreBlock';
 import HomeTrustTrio from '@/components/home/HomeTrustTrio';
-import EditorialHomepage from '@/components/editorial/EditorialHomepage';
 import { fetchHomeBestSellerProducts } from '@/lib/homeBestSellers';
 import { safeMedia } from '@/lib/mediaUrl';
 import { safeHeroMedia } from '@/lib/heroMediaUtils';
@@ -21,6 +20,13 @@ import {
   resolveSettingsMap,
   SETTINGS_QUERY_KEYS,
 } from '@/services/settingsService';
+
+const EditorialHomepage = lazy(() => import('@/components/editorial/EditorialHomepage'));
+
+function cachedEditorialPublic() {
+  const raw = String(getCachedSetting('editorial_storefront_public', 'false') ?? 'false').trim().toLowerCase();
+  return raw === 'true' || raw === '1' || raw === 'yes';
+}
 
 const DEFAULT_HERO_DESKTOP = 'https://media.yasvik.com/media-assets/heroes/home-hero-hero-banner.png';
 const DEFAULT_HERO_MOBILE = 'https://media.yasvik.com/media-assets/heroes/home-hero-hero-banner-2.png';
@@ -103,22 +109,19 @@ function LegacyHome() {
  * (published Stories only). Flag remains false until launch gates pass + owner activation.
  */
 export default function Home() {
-  const { data: editorialPublic = false, isLoading } = useQuery({
+  const { data: editorialPublic = cachedEditorialPublic() } = useQuery({
     queryKey: ['editorial-storefront-public'],
     queryFn: isEditorialStorefrontPublicEnabled,
     staleTime: 60 * 1000,
+    placeholderData: cachedEditorialPublic(),
   });
 
-  if (isLoading) {
-    return (
-      <div className="flex min-h-[40vh] items-center justify-center bg-warm-cream font-inter text-sm text-deep-forest/50">
-        Loading…
-      </div>
-    );
-  }
-
   if (editorialPublic) {
-    return <EditorialHomepage includeDraftStories={false} showChrome={false} />;
+    return (
+      <Suspense fallback={<LegacyHome />}>
+        <EditorialHomepage includeDraftStories={false} showChrome={false} />
+      </Suspense>
+    );
   }
 
   return <LegacyHome />;
