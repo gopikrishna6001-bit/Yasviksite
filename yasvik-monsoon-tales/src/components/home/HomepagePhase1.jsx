@@ -1,6 +1,15 @@
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
+import { Heart } from 'lucide-react';
 import { useCart } from '@/lib/CartContext';
+import { useWishlist } from '@/lib/WishlistContext';
+import { combos as combosApi } from '@/services/api';
+import {
+  HOME_GOOGLE_REVIEWS_SETTING_KEY,
+  parseGoogleReviews,
+} from '@/lib/homeGoogleReviews';
+import { resolveSetting } from '@/services/settingsService';
+import { YASVIK_SUPPORT_PHONE_DISPLAY } from '@/lib/storeLocation';
 import OptimizedImage from '@/components/ui/OptimizedImage';
 import { getProductPath } from '@/lib/productUrls';
 import { formatDisplayTitle } from '@/lib/formatDisplayTitle';
@@ -25,6 +34,41 @@ const NEEDS = [
   { label: 'Festival and gifting', href: '/shop/dry-fruits-nuts-seeds', note: 'Dry fruits and sweets for sharing.' },
 ];
 
+const JOURNEYS = [
+  {
+    label: 'Everyday Pantry',
+    note: 'Rice, pulses, flours, honey, ghee, jaggery, and spices.',
+    links: [
+      { label: 'Rice', href: '/shop/heritage-rice' },
+      { label: 'Pulses', href: '/shop/dals-and-pulses' },
+      { label: 'Millets', href: '/shop/millets-millet-foods' },
+      { label: 'Honey', href: '/shop/honey' },
+      { label: 'Ghee', href: '/shop/ghee' },
+      { label: 'Jaggery', href: '/shop/jaggery' },
+      { label: 'Spices', href: '/shop/spices-powders-podis' },
+    ],
+  },
+  {
+    label: 'Discover India / Vethiki Finds',
+    note: 'Snacks, pickles, sweets, and dry fruits already on the Yasvik shelf.',
+    links: [
+      { label: 'Snacks', href: '/shop/homemade-snacks-sweets' },
+      { label: 'Pickles', href: '/shop/homemade-pickles' },
+      { label: 'Dry fruits', href: '/shop/dry-fruits-nuts-seeds' },
+    ],
+  },
+];
+
+const COLLECTIONS = [
+  { label: 'Vethiki Finds', href: '/shop/dry-fruits-nuts-seeds' },
+  { label: 'Rice & Grains', href: '/shop/heritage-rice' },
+  { label: 'Spices / Podis', href: '/shop/spices-powders-podis' },
+  { label: 'Snacks', href: '/shop/homemade-snacks-sweets' },
+  { label: 'Pickles', href: '/shop/homemade-pickles' },
+  { label: 'Pantry Essentials', href: '/shop/dals-and-pulses' },
+  { label: 'Discovery Boxes', href: '/shop/combos' },
+];
+
 const SHELVES = [
   { label: 'Podis & Pickles', links: [{ label: 'Podis', href: '/shop/spices-powders-podis' }, { label: 'Pickles', href: '/shop/homemade-pickles' }] },
   { label: 'Fresh Telugu Snacks', links: [{ label: 'Snacks and sweets', href: '/shop/homemade-snacks-sweets' }] },
@@ -44,28 +88,39 @@ function productPrice(product) {
 
 function FavouriteCard({ product }) {
   const { addItem, storeOffline } = useCart();
+  const { toggle, isWishlisted } = useWishlist();
   const title = productTitle(product);
   const variants = listSellableVariants(product);
-  const preferred = String(product?.preferredVariantLabel || '').trim();
-  const variant = variants.find((row) => row.label === preferred) || variants[0] || null;
+  const variant = variants[0] || null;
+  const wishlisted = isWishlisted(product.id);
   const price = productPrice({ price: variant?.price ?? product?.price });
   const pack = variant?.label || product?.unit || product?.weight || product?.pack_size || '';
   const image = productPrimaryImageUrl(product, variant);
-  const why = product?.category_name || product?.category || 'Selected for the Yasvik shelf';
+  const why = String(product?.category_name || product?.category || '').trim();
   const shelfLife = String(product?.shelf_life_text || '').trim();
 
   return (
     <article className="flex h-full flex-col border border-soft-border bg-white">
-      <Link to={getProductPath(product)} className="block aspect-square overflow-hidden bg-raw-oatmeal">
-        {image ? (
-          <OptimizedImage src={image} alt={title} preset="card" className="h-full w-full object-cover" />
-        ) : null}
-      </Link>
+      <div className="relative">
+        <Link to={getProductPath(product)} className="block aspect-square overflow-hidden bg-raw-oatmeal">
+          {image ? (
+            <OptimizedImage src={image} alt={title} preset="card" className="h-full w-full object-cover" />
+          ) : null}
+        </Link>
+        <button
+          type="button"
+          aria-label={wishlisted ? `Remove ${title} from wishlist` : `Save ${title} to wishlist`}
+          onClick={() => toggle(product.id)}
+          className="absolute right-2 top-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-deep-forest"
+        >
+          <Heart className={`h-4 w-4 ${wishlisted ? 'fill-current' : ''}`} strokeWidth={1.7} />
+        </button>
+      </div>
       <div className="flex flex-1 flex-col p-3 sm:p-4">
-        <h3 className="font-cormorant text-lg font-semibold leading-tight text-deep-forest sm:text-xl">
+        <h3 className="min-h-[2.6rem] font-cormorant text-lg font-semibold leading-tight text-deep-forest sm:text-xl">
           <Link to={getProductPath(product)}>{title}</Link>
         </h3>
-        <p className="mt-1 font-inter text-xs text-deep-forest/75 sm:text-sm">{why}</p>
+        {why ? <p className="mt-1 font-inter text-xs text-deep-forest/75 sm:text-sm">{why}</p> : null}
         {pack ? <p className="mt-2 font-inter text-sm text-deep-forest">{pack}</p> : null}
         {price != null ? <p className="mt-1 font-inter text-base font-bold text-deep-forest">₹{price}</p> : null}
         {shelfLife ? <p className="mt-1 font-inter text-xs text-deep-forest/70">{shelfLife}</p> : null}
@@ -80,7 +135,7 @@ function FavouriteCard({ product }) {
             unit: pack,
             sku: variant?.sku || product.sku,
           }, variant)}
-          className="mt-4 inline-flex min-h-11 items-center justify-center bg-deep-forest px-4 font-inter text-sm font-bold text-warm-cream disabled:opacity-50"
+          className="mt-auto inline-flex min-h-11 items-center justify-center bg-deep-forest px-4 font-inter text-sm font-bold text-warm-cream disabled:opacity-50"
         >
           Add
         </button>
@@ -89,26 +144,32 @@ function FavouriteCard({ product }) {
   );
 }
 
-function HomeReviews() {
+function HomeReviews({ settings = [] }) {
   const { data: reviews = [] } = useQuery({
     queryKey: ['home-testimonials'],
     queryFn: () => reviewsApi.filter({ is_approved: true }, '-created_date', 6),
     staleTime: 5 * 60 * 1000,
   });
-  const items = reviews.filter((review) => review.review_text || review.title).slice(0, 3);
+  const approved = reviews.filter((review) => review.review_text || review.title).slice(0, 3);
+  const googleReviews = parseGoogleReviews(resolveSetting(settings, HOME_GOOGLE_REVIEWS_SETTING_KEY, [])).slice(0, 3);
+  const items = approved.length
+    ? approved.map((review) => ({
+      id: review.id,
+      text: review.review_text || review.title,
+      name: review.display_name || review.author_name || '',
+    }))
+    : googleReviews.map((review) => ({ id: review.id, text: review.text, name: review.name }));
   if (!items.length) return null;
 
   return (
-    <section className="border-t border-soft-border bg-white px-4 py-12 md:px-8 md:pr-20">
+    <section className="border-t border-soft-border bg-white px-4 py-8 md:px-8">
       <div className="mx-auto max-w-[1400px]">
         <h2 className="font-cormorant text-3xl font-semibold text-deep-forest">What customers said</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
           {items.map((review) => (
             <blockquote key={review.id} className="border border-soft-border bg-warm-cream p-5">
-              <p className="font-inter text-sm leading-6 text-deep-forest">{review.review_text || review.title}</p>
-              <footer className="mt-3 font-inter text-xs font-bold text-deep-forest">
-                {review.display_name || review.author_name || 'Yasvik customer'}
-              </footer>
+              <p className="font-inter text-sm leading-6 text-deep-forest">{review.text}</p>
+              {review.name ? <footer className="mt-3 font-inter text-xs font-bold text-deep-forest">{review.name}</footer> : null}
             </blockquote>
           ))}
         </div>
@@ -117,14 +178,55 @@ function HomeReviews() {
   );
 }
 
-export default function HomepagePhase1({ products = [] }) {
+function HomeCombos() {
+  const { data: combos = [] } = useQuery({
+    queryKey: ['home-combos'],
+    queryFn: () => combosApi.listPublished(8),
+    staleTime: 5 * 60 * 1000,
+  });
+  const boxes = combos.filter((combo) => /discovery|box/i.test(`${combo.title || ''} ${combo.name || ''} ${combo.slug || ''}`));
+  if (!combos.length) {
+    return (
+      <section className="px-4 py-8 md:px-8">
+        <div className="mx-auto max-w-[1400px]">
+          <h2 className="font-cormorant text-3xl font-semibold text-deep-forest">Discovery box</h2>
+          <p className="mt-2 font-inter text-sm text-deep-forest/80">Ask on WhatsApp if a first-order box is available. Contents and price are confirmed only when a real box is listed.</p>
+          <a href={whatsappHref('Hi Yasvik, I want to ask if a discovery or first-order box is available.')} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-11 items-center bg-deep-forest px-5 font-inter text-sm font-bold text-warm-cream">Ask on WhatsApp</a>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="px-4 py-8 md:px-8">
+      <div className="mx-auto max-w-[1400px]">
+        <h2 className="font-cormorant text-3xl font-semibold text-deep-forest">Combos and discovery boxes</h2>
+        <div className="mt-4 grid gap-3 md:grid-cols-2">
+          {(boxes.length ? boxes : combos).slice(0, 4).map((combo) => {
+            const title = combo.title || combo.name || 'Yasvik combo';
+            const price = Number(combo.price);
+            return (
+              <Link key={combo.id} to={getProductPath(combo)} className="border border-soft-border bg-white p-4">
+                <h3 className="font-cormorant text-xl font-semibold text-deep-forest">{title}</h3>
+                {Number.isFinite(price) && price > 0 ? <p className="mt-1 font-inter text-sm font-bold text-deep-forest">₹{price}</p> : null}
+              </Link>
+            );
+          })}
+        </div>
+        <Link to="/shop/combos" className="mt-4 inline-flex font-inter text-sm font-bold text-deep-forest underline underline-offset-4">See all combos</Link>
+      </div>
+    </section>
+  );
+}
+
+export default function HomepagePhase1({ products = [], settings = [] }) {
   const favourites = products.filter((product) => product?.id).slice(0, 12);
   const orderHref = whatsappHref('Hi Yasvik, I want to order. Please help me choose.');
   const findHref = whatsappHref('Hi Yasvik, I want to ask about the Vethiki Find of the Month and whether a tasting or pre-booking is possible.');
 
   return (
     <div className="bg-warm-cream text-deep-forest">
-      <section className="relative isolate -mr-16 min-h-[min(78svh,640px)] overflow-hidden bg-raw-oatmeal md:mr-0 md:min-h-[min(72vh,620px)]">
+      <section className="relative isolate min-h-[min(78svh,640px)] overflow-hidden bg-raw-oatmeal md:min-h-[min(72vh,620px)]">
         <img
           src={HERO_MOBILE}
           alt="Yasvik ghee, oil, pickle and honey on a wooden shelf"
@@ -168,7 +270,7 @@ export default function HomepagePhase1({ products = [] }) {
         </div>
       </section>
 
-      <section id="vethiki" className="scroll-mt-28 border-b border-soft-border bg-white px-4 py-12 md:px-8 md:pr-20">
+      <section id="vethiki" className="scroll-mt-28 border-b border-soft-border bg-white px-4 py-8 md:px-8">
         <div className="mx-auto max-w-[1400px]">
           <h2 className="font-cormorant text-3xl font-semibold text-deep-forest md:text-4xl">Vethiki Find of the Month</h2>
           <p className="mt-3 font-cormorant text-2xl text-deep-forest">One find. One month. Only at Yasvik.</p>
@@ -181,7 +283,7 @@ export default function HomepagePhase1({ products = [] }) {
         </div>
       </section>
 
-      <section id="favourites" className="scroll-mt-28 px-4 py-12 md:px-8 md:pr-20">
+      <section id="favourites" className="scroll-mt-28 px-4 py-8 md:px-8">
         <div className="mx-auto max-w-[1400px]">
           <h2 className="font-cormorant text-3xl font-semibold text-deep-forest md:text-4xl">Yasvik favourites</h2>
           <p className="mt-2 font-inter text-base text-deep-forest/80">Start with what families reorder.</p>
@@ -195,10 +297,44 @@ export default function HomepagePhase1({ products = [] }) {
         </div>
       </section>
 
-      <section className="border-y border-soft-border bg-white px-4 py-12 md:px-8 md:pr-20">
+      <section className="border-y border-soft-border bg-white px-4 py-8 md:px-8">
+        <div className="mx-auto max-w-[1400px]">
+          <h2 className="font-cormorant text-3xl font-semibold text-deep-forest">Two ways to shop</h2>
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
+            {JOURNEYS.map((journey) => (
+              <div key={journey.label} className="border border-soft-border bg-warm-cream p-4">
+                <h3 className="font-cormorant text-2xl font-semibold text-deep-forest">{journey.label}</h3>
+                <p className="mt-1 font-inter text-sm text-deep-forest/75">{journey.note}</p>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  {journey.links.map((link) => (
+                    <Link key={link.href} to={link.href} className="font-inter text-sm font-bold text-deep-forest underline underline-offset-4">{link.label}</Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="collections" className="px-4 py-8 md:px-8">
+        <div className="mx-auto max-w-[1400px]">
+          <h2 className="font-cormorant text-3xl font-semibold text-deep-forest">Collections</h2>
+          <div className="mt-4 flex flex-wrap gap-3">
+            {COLLECTIONS.map((collection) => (
+              <Link key={collection.label} to={collection.href} className="border border-soft-border bg-white px-4 py-3 font-inter text-sm font-bold text-deep-forest">
+                {collection.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <HomeCombos />
+
+      <section className="border-y border-soft-border bg-white px-4 py-8 md:px-8">
         <div className="mx-auto max-w-[1400px]">
           <h2 className="font-cormorant text-3xl font-semibold text-deep-forest">Shop by need</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
             {NEEDS.map((need) => (
               <Link key={need.label} to={need.href} className="border border-soft-border bg-warm-cream p-5">
                 <h3 className="font-cormorant text-2xl font-semibold text-deep-forest">{need.label}</h3>
@@ -209,12 +345,12 @@ export default function HomepagePhase1({ products = [] }) {
         </div>
       </section>
 
-      <section className="px-4 py-12 md:px-8 md:pr-20">
+      <section className="px-4 py-8 md:px-8">
         <div className="mx-auto max-w-[1400px]">
           <h2 className="font-cormorant text-3xl font-semibold text-deep-forest">Five shelves</h2>
-          <div className="mt-6 divide-y divide-soft-border border-y border-soft-border">
+          <div className="mt-4 divide-y divide-soft-border border-y border-soft-border">
             {SHELVES.map((shelf) => (
-              <div key={shelf.label} className="flex flex-col gap-3 py-5 md:flex-row md:items-center md:justify-between">
+              <div key={shelf.label} className="flex flex-col gap-2 py-3 md:flex-row md:items-center md:justify-between">
                 <h3 className="font-cormorant text-2xl font-semibold text-deep-forest">{shelf.label}</h3>
                 <div className="flex flex-wrap gap-3">
                   {shelf.links.map((link) => (
@@ -229,7 +365,7 @@ export default function HomepagePhase1({ products = [] }) {
         </div>
       </section>
 
-      <section className="bg-deep-forest px-4 py-12 text-warm-cream md:px-8 md:pr-20">
+      <section className="bg-deep-forest px-4 py-8 text-warm-cream md:px-8">
         <div className="mx-auto grid max-w-[1400px] gap-8 md:grid-cols-2">
           <div>
             <h2 className="font-cormorant text-3xl font-semibold">We don’t sell like every other store</h2>
@@ -249,23 +385,24 @@ export default function HomepagePhase1({ products = [] }) {
         </div>
       </section>
 
-      <section className="px-4 py-12 md:px-8 md:pr-20">
+      <section className="px-4 py-8 md:px-8">
         <div className="mx-auto max-w-[1400px]">
           <h2 className="font-cormorant text-3xl font-semibold text-deep-forest">Visit the store</h2>
           <p className="mt-3 font-inter text-base text-deep-forest">Chanda Nagar is open. Kondapur is opening soon.</p>
           <address className="mt-3 not-italic font-inter text-sm leading-6 text-deep-forest/80">
             {YASVIK_STORE_ADDRESS_LINES.map((line) => <span key={line} className="block">{line}</span>)}
           </address>
+          <p className="mt-2 font-inter text-sm font-bold text-deep-forest">{YASVIK_SUPPORT_PHONE_DISPLAY}</p>
           <div className="mt-4 flex flex-wrap gap-4 font-inter text-sm font-bold">
             <a href={YASVIK_GOOGLE_MAPS_URL} target="_blank" rel="noreferrer" className="underline underline-offset-4">Open map</a>
-            <a href={`tel:${YASVIK_SUPPORT_PHONE_TEL}`} className="underline underline-offset-4">Call</a>
+            <a href={`tel:${YASVIK_SUPPORT_PHONE_TEL}`} className="underline underline-offset-4">Call {YASVIK_SUPPORT_PHONE_DISPLAY}</a>
             <a href={`https://wa.me/${YASVIK_WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" className="underline underline-offset-4">WhatsApp</a>
             <Link to="/store" className="underline underline-offset-4">Store details</Link>
           </div>
         </div>
       </section>
 
-      <HomeReviews />
+      <HomeReviews settings={settings} />
     </div>
   );
 }

@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
-import { Minus, Plus, Star } from 'lucide-react';
+import { Heart, Minus, Plus, Star } from 'lucide-react';
+import { useWishlist } from '@/lib/WishlistContext';
 import { useCart } from '@/lib/CartContext';
 import { usePremiumHapticPulse } from '@/hooks/usePremiumHapticPulse';
 import YasvikLogo from '@/components/brand/YasvikLogo';
@@ -71,6 +72,8 @@ export default function ProductCard({ product, preferredVariantLabel, index = 0,
   const isCommerce = variant === 'homepage' || variant === 'shop' || isBestseller;
   const isShop = variant === 'shop';
   const { items, addItem, updateQty, storeOffline } = useCart();
+  const { toggle, isWishlisted } = useWishlist();
+  const wishlisted = isWishlisted(product?.id);
   const [isHovering, setIsHovering] = useState(false);
   const [selectedVariantLabel, setSelectedVariantLabel] = useState('');
   const { isPulseActive, triggerPulse } = usePremiumHapticPulse();
@@ -230,6 +233,18 @@ export default function ProductCard({ product, preferredVariantLabel, index = 0,
       onPointerLeave={() => setIsHovering(false)}
     >
       <div className={imageWrapClass}>
+        <button
+          type="button"
+          aria-label={wishlisted ? `Remove ${title} from wishlist` : `Save ${title} to wishlist`}
+          onClick={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            toggle(product.id);
+          }}
+          className="absolute right-2 top-2 z-[2] inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-deep-forest"
+        >
+          <Heart className={`h-4 w-4 ${wishlisted ? 'fill-current' : ''}`} strokeWidth={1.7} />
+        </button>
         {onQuickView ? (
           <button type="button" onClick={handlePreview} className="absolute inset-0 z-[1]" aria-label={`Preview ${title}`} />
         ) : (

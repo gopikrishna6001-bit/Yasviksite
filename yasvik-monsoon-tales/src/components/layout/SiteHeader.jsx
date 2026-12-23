@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, Phone, Search, ShoppingBag } from 'lucide-react';
+import { Heart, Menu, Phone, Search, ShoppingBag } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { useCart } from '@/lib/CartContext';
@@ -114,9 +114,14 @@ export default function SiteHeader({ onMenuOpen, onCartOpen, onSearchOpen }) {
               imageStyle={logoImageStyle(mobileLogoMaxHeight, { fixedHeight: true })}
             />
           </Link>
-          <HeaderIconButton type="button" onClick={onSearchOpen} aria-label="Search">
-            <Search className="h-6 w-6" strokeWidth={1.75} />
-          </HeaderIconButton>
+          <div className="flex items-center">
+            <Link to="/wishlist" aria-label="Wishlist" className="inline-flex h-11 w-11 items-center justify-center rounded-full text-deep-forest">
+              <Heart className="h-5 w-5" strokeWidth={1.75} />
+            </Link>
+            <HeaderIconButton type="button" onClick={onSearchOpen} aria-label="Search">
+              <Search className="h-6 w-6" strokeWidth={1.75} />
+            </HeaderIconButton>
+          </div>
         </div>
 
         {/* Desktop */}
@@ -176,6 +181,13 @@ export default function SiteHeader({ onMenuOpen, onCartOpen, onSearchOpen }) {
               <Phone className="h-4 w-4" aria-hidden="true" />
               Call
             </a>
+            <Link
+              to="/wishlist"
+              aria-label="Wishlist"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-deep-forest hover:bg-deep-forest/5"
+            >
+              <Heart className="h-5 w-5" strokeWidth={1.75} />
+            </Link>
             <button
               type="button"
               onClick={onCartOpen}

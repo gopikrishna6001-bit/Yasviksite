@@ -140,18 +140,16 @@ function ResultRow({ to, label, meta, image, tag, roundImage, onClose }) {
     <Link
       to={to}
       onClick={onClose}
-      className="flex items-center gap-3.5 px-5 py-3 hover:bg-rain-mist/60 active:bg-rain-mist transition-colors"
+      className="flex w-full min-w-0 items-start gap-3 px-4 py-3 hover:bg-rain-mist/60 active:bg-rain-mist transition-colors"
     >
-      <div className={`w-11 h-11 flex-shrink-0 overflow-hidden bg-temple-stone/15 ${roundImage ? 'rounded-full' : 'rounded-xl'}`}>
-        {image && <img src={image} alt={label} className="w-full h-full object-cover" />}
+      <div className={`mt-0.5 h-11 w-11 flex-shrink-0 overflow-hidden bg-temple-stone/15 ${roundImage ? 'rounded-full' : 'rounded-xl'}`}>
+        {image && <img src={image} alt="" className="h-full w-full object-cover" />}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate font-cormorant text-lg font-semibold leading-tight text-deep-forest">{label}</p>
-        {meta && <p className="mt-0.5 truncate font-inter text-[11px] text-deep-forest/45">{meta}</p>}
+        <p className="break-words font-cormorant text-lg font-semibold leading-tight text-deep-forest">{label}</p>
+        {meta && <p className="mt-0.5 break-words font-inter text-[11px] text-deep-forest/70">{meta}</p>}
+        {tag && <p className="mt-0.5 break-words font-inter text-[11px] text-deep-forest/60">{tag}</p>}
       </div>
-      {tag && (
-        <span className="flex-shrink-0 font-inter text-[9px] font-bold uppercase tracking-[0.14em] text-sun-dried-clay">{tag}</span>
-      )}
     </Link>
   );
 }
@@ -303,7 +301,7 @@ export default function SmartSearchSheet({ open, onClose }) {
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 32, stiffness: 260 }}
-            className="relative z-10 flex max-h-[92vh] flex-col rounded-t-3xl bg-warm-cream shadow-2xl"
+            className="relative z-10 flex max-h-[92vh] w-full max-w-full flex-col overflow-hidden rounded-t-3xl bg-warm-cream shadow-2xl"
           >
             {/* Drag handle */}
             <div className="flex justify-center pt-3 pb-0.5 flex-shrink-0">

@@ -1,8 +1,8 @@
 import { lazy, Suspense } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { products as productsApi } from '@/services/api';
 import HomepagePhase1 from '@/components/home/HomepagePhase1';
-import { fetchHomeBestSellerProducts } from '@/lib/homeBestSellers';
+import { fetchStableHomeFavourites } from '@/lib/homeBestSellers';
+import { useStorefrontCategories } from '@/hooks/useStorefrontCategories';
 import { isEditorialStorefrontPublicEnabled } from '@/lib/editorialStorefront';
 import {
   fetchAllAppSettings,
@@ -19,24 +19,25 @@ function cachedEditorialPublic() {
 }
 
 function LegacyHome() {
-  const { data: settings = [] } = useQuery({
+  const { data: settings = [], isFetched: settingsFetched } = useQuery({
     queryKey: SETTINGS_QUERY_KEYS.home,
     queryFn: fetchAllAppSettings,
     staleTime: 10 * 60 * 1000,
   });
-  const { data: bestSellers = [] } = useQuery({
-    queryKey: ['home-best-sellers', resolveSettingsMap(settings).home_best_sellers],
-    queryFn: () => fetchHomeBestSellerProducts({ settings }),
-    staleTime: 3 * 60 * 1000,
+  const { data: categories = [] } = useStorefrontCategories();
+  const { data: favourites = [] } = useQuery({
+    queryKey: ['home-favourites', resolveSettingsMap(settings).home_best_sellers],
+    queryFn: () => fetchStableHomeFavourites({ settings, limit: 12 }),
+    enabled: settingsFetched,
+    staleTime: 10 * 60 * 1000,
   });
-  const { data: products = [] } = useQuery({
-    queryKey: ['home-diaspora-products'],
-    queryFn: () => productsApi.listPublished('sort_order', 24),
-    staleTime: 3 * 60 * 1000,
-  });
-  const favourites = (bestSellers.filter(Boolean).length ? bestSellers : products).filter(Boolean);
+  const categoryNameById = new Map(categories.map((category) => [category.id, category.name || category.emotional_title]));
+  const namedFavourites = favourites.filter(Boolean).map((product) => ({
+    ...product,
+    category_name: product.category_name || categoryNameById.get(product.category_id) || '',
+  }));
 
-  return <HomepagePhase1 products={favourites} />;
+  return <HomepagePhase1 products={namedFavourites} settings={settings} />;
 }
 
 /**

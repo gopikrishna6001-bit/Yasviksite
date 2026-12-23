@@ -89,7 +89,7 @@ export function getDrawerNavSections({ pageSettings = [], isAuthenticated = fals
 
   const shopExtras = visible.filter((item) => item.group === 'shop' && item.key !== 'shop_all');
   const account = visible.filter((item) => item.group === 'account');
-  const legal = visible.filter((item) => item.group === 'help' && item.key !== 'contact');
+  const legal = visible.filter((item) => item.group === 'help' && item.key !== 'contact' && item.key !== 'store');
 
   return { primary, shopExtras, account, legal };
 }

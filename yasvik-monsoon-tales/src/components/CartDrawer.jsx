@@ -316,11 +316,19 @@ export default function CartDrawer({ open, onClose }) {
                     <span>Total</span>
                     <span>₹{totalPrice}</span>
                   </div>
-                  <p className="font-inter text-[10px] text-deep-forest/45">
-                    {totalPrice < MIN_DELIVERY_ORDER_RS
-                      ? `Add ₹${Math.ceil(MIN_DELIVERY_ORDER_RS - totalPrice)} more for home delivery · or pick up free at our store`
-                      : 'Delivery extra · standard Porter / Rapido / courier charges'}
-                  </p>
+                  <div>
+                    <div className="h-1.5 overflow-hidden bg-raw-oatmeal">
+                      <div
+                        className="h-full bg-deep-forest"
+                        style={{ width: `${Math.min(100, Math.round((Number(totalPrice) / MIN_DELIVERY_ORDER_RS) * 100))}%` }}
+                      />
+                    </div>
+                    <p className="mt-1 font-inter text-[10px] text-deep-forest/70">
+                      {totalPrice < MIN_DELIVERY_ORDER_RS
+                        ? `Add ₹${Math.ceil(MIN_DELIVERY_ORDER_RS - totalPrice)} more for home delivery · or pick up free at our store`
+                        : 'Home delivery is available. Delivery charges are extra.'}
+                    </p>
+                  </div>
                 </div>
                 {storeOffline && (
                   <p className="rounded-xl border border-deep-forest/20 bg-warm-cream px-3 py-2 font-inter text-xs font-semibold text-deep-forest/75">

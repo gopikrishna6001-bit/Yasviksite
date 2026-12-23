@@ -7,7 +7,12 @@ import { RETAIL } from '@/brand/retailTheme';
 import { appClient } from '@/api/appClient';
 import { resolveStoreLocationSettings } from '@/lib/storeLocationSettings';
 import { fetchAllAppSettings, resolveSettingsMap, SETTINGS_QUERY_KEYS } from '@/services/settingsService';
-import { YASVIK_WHATSAPP_NUMBER } from '@/lib/storeLocation';
+import {
+  YASVIK_STORE_ADDRESS_LINES,
+  YASVIK_SUPPORT_PHONE_DISPLAY,
+  YASVIK_SUPPORT_PHONE_TEL,
+  YASVIK_WHATSAPP_NUMBER,
+} from '@/lib/storeLocation';
 import { FOOTER_SEO_DESCRIPTION } from '@/lib/seoEntity';
 
 const FOOTER_COLUMNS = [
@@ -123,7 +128,20 @@ export default function SiteFooter() {
           </p>
         </div>
 
-        <div className="mt-8 grid gap-0 md:mt-0 md:grid-cols-2 md:gap-10 lg:grid-cols-[1.15fr_1fr_1fr_1fr] lg:gap-8">
+        <div className="mt-6 border border-warm-cream/10 p-4">
+          <p className="font-inter text-sm font-bold text-warm-cream">Visit or call</p>
+          <address className="mt-2 not-italic font-inter text-sm leading-6 text-warm-cream/80">
+            {YASVIK_STORE_ADDRESS_LINES.map((line) => <span key={line} className="block">{line}</span>)}
+          </address>
+          <div className="mt-3 flex flex-wrap gap-4 font-inter text-sm font-bold">
+            <a href={`tel:${store.phoneTel || YASVIK_SUPPORT_PHONE_TEL}`} className="underline underline-offset-4">{store.phoneDisplay || YASVIK_SUPPORT_PHONE_DISPLAY}</a>
+            <a href={`https://wa.me/${YASVIK_WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" className="underline underline-offset-4">WhatsApp</a>
+            <Link to="/store" className="underline underline-offset-4">Store and map</Link>
+            <Link to="/profile#orders" className="underline underline-offset-4">Orders</Link>
+          </div>
+        </div>
+
+        <div className="mt-6 grid gap-0 md:mt-6 md:grid-cols-2 md:gap-10 lg:grid-cols-[1.15fr_1fr_1fr_1fr] lg:gap-8">
           {/* Desktop brand column */}
           <div className="hidden lg:block">
             <Link to="/" aria-label="Yasvik Home">

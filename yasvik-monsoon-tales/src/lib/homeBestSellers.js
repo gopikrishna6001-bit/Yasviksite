@@ -126,6 +126,59 @@ export async function fetchHomeBestSellerProducts({ settings = null, featuredLim
   return productsApi.listFeatured(featuredLimit);
 }
 
+function sortStableProducts(products = []) {
+  return [...products].sort((a, b) => (
+    (Number(a?.sort_order) || 0) - (Number(b?.sort_order) || 0)
+    || String(a?.id || '').localeCompare(String(b?.id || ''))
+  ));
+}
+
+/**
+ * Homepage favourites stay fixed between loads.
+ * Use the owner-curated home_best_sellers list when it has products.
+ * Otherwise fill from featured products, then published products, by sort order and id.
+ * Live sales ranking is not used here because it changes as orders arrive.
+ * Pack and price always follow the shop default variant.
+ */
+export async function fetchStableHomeFavourites({ settings = null, limit = 12 } = {}) {
+  const rows = settings || await fetchAllAppSettings();
+  const picks = getBestSellerPicksFromSettings(rows);
+  const selected = [];
+  const seen = new Set();
+
+  if (picks.length > 0) {
+    const ids = [...new Set(picks.map((pick) => pick.product_id))];
+    const products = await fetchPublishedProductsByIds(ids, Math.max(ids.length, limit));
+    const byId = new Map(products.map((product) => [product.id, product]));
+    picks.forEach((pick) => {
+      const product = byId.get(pick.product_id);
+      if (!product || seen.has(product.id) || selected.length >= limit) return;
+      seen.add(product.id);
+      selected.push(product);
+    });
+  }
+
+  if (selected.length < limit) {
+    const featured = sortStableProducts(await productsApi.listFeatured(limit * 2));
+    featured.forEach((product) => {
+      if (!product?.id || seen.has(product.id) || selected.length >= limit) return;
+      seen.add(product.id);
+      selected.push(product);
+    });
+  }
+
+  if (selected.length < limit) {
+    const published = sortStableProducts(await productsApi.listPublished('sort_order', 48));
+    published.forEach((product) => {
+      if (!product?.id || seen.has(product.id) || selected.length >= limit) return;
+      seen.add(product.id);
+      selected.push(product);
+    });
+  }
+
+  return selected.slice(0, limit);
+}
+
 export function variantOptionsForProduct(product = {}) {
   return listSellableVariants(product);
 }
