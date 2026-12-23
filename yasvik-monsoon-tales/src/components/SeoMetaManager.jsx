@@ -9,7 +9,7 @@ import {
 } from '@/services/settingsService';
 import { BRAND_LOGO_HORIZONTAL, BRAND_LOGO_SYMBOL } from '@/lib/brandAssets';
 import { optimizeMediaUrl } from '@/lib/mediaUrl';
-import { buildLocalBusinessJsonLd } from '@/lib/storeLocation';
+import { buildLocalBusinessJsonLd, buildLocalRankingFaqJsonLd } from '@/lib/storeLocation';
 import {
   BRAND_KEYWORDS,
   ENTITY_DESCRIPTION,
@@ -277,6 +277,7 @@ export default function SeoMetaManager() {
         logo: absoluteOgImageUrl,
       });
       upsertJsonLd('yasvik-store-jsonld', storeSchema);
+      upsertJsonLd('yasvik-local-faq-jsonld', buildLocalRankingFaqJsonLd());
     } else if (pathname === '/store' || pathname.startsWith('/contact')) {
       removeJsonLd('yasvik-website-jsonld');
       upsertJsonLd('yasvik-org-jsonld', {
@@ -291,10 +292,12 @@ export default function SeoMetaManager() {
         logo: absoluteOgImageUrl,
       });
       upsertJsonLd('yasvik-store-jsonld', storeSchema);
+      upsertJsonLd('yasvik-local-faq-jsonld', buildLocalRankingFaqJsonLd());
     } else {
       removeJsonLd('yasvik-store-jsonld');
       removeJsonLd('yasvik-website-jsonld');
       removeJsonLd('yasvik-org-jsonld');
+      removeJsonLd('yasvik-local-faq-jsonld');
     }
   }, [pathname, search, settings]);
 

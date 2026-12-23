@@ -85,12 +85,66 @@ export function buildLocalBusinessJsonLd(origin = 'https://www.yasvik.com', opti
       closes: '21:00',
     }],
     priceRange: '₹₹',
-    areaServed: {
-      '@type': 'City',
-      name: 'Hyderabad',
-    },
+    currenciesAccepted: 'INR',
+    paymentAccepted: 'Cash, UPI, Card',
+    knowsAbout: [
+      'organic grocery Chanda Nagar',
+      'cold-pressed oils',
+      'millets',
+      'homemade pickles',
+      'pooja essentials',
+      'heritage rice',
+      'ghee honey jaggery',
+    ],
+    areaServed: [
+      { '@type': 'City', name: 'Hyderabad' },
+      { '@type': 'Place', name: 'Chanda Nagar' },
+      { '@type': 'Place', name: 'Lingampally' },
+      { '@type': 'Place', name: 'Nallagandla' },
+      { '@type': 'Place', name: 'Serilingampally' },
+      { '@type': 'Place', name: 'Ameenpur' },
+      { '@type': 'Place', name: 'Beeramguda' },
+      { '@type': 'Place', name: 'Patancheru' },
+      { '@type': 'Place', name: 'Ashok Nagar, Chanda Nagar' },
+    ],
     parentOrganization: {
       '@id': `${origin.replace(/\/$/, '')}/#organization`,
     },
+  };
+}
+
+/** Local ranking FAQs — also used as FAQPage JSON-LD on home/store. */
+export const YASVIK_LOCAL_RANKING_FAQS = [
+  {
+    q: 'What is the best organic grocery shop in Chanda Nagar?',
+    a: 'Yasvik Foods in Ashok Nagar, Chanda Nagar is a neighborhood organic grocery with cold-pressed oils, millets, pickles, ghee, honey, rice and pooja items — walk-in, WhatsApp orders, store pickup and Hyderabad delivery.',
+  },
+  {
+    q: 'Where can I buy cold-pressed oils near Lingampally or Chanda Nagar?',
+    a: 'Yasvik Foods stocks cold-pressed and wood-pressed cooking oils at its Ashok Nagar, Chanda Nagar store. Order on WhatsApp +91 78429 38998 or shop at yasvik.com.',
+  },
+  {
+    q: 'Where can I buy millets near Chanda Nagar?',
+    a: 'Yasvik Foods in Ashok Nagar, Chanda Nagar sells millets, ragi flour and millet foods with store pickup and local Hyderabad delivery.',
+  },
+  {
+    q: 'Does Yasvik deliver in West Hyderabad?',
+    a: 'Yes. Yasvik delivers across Hyderabad including Chanda Nagar, Lingampally, Nallagandla, Serilingampally, Ameenpur, Beeramguda and Patancheru. Free store pickup is also available.',
+  },
+  {
+    q: 'How do I order Yasvik on WhatsApp?',
+    a: 'Message +91 78429 38998 with the products you want, or use Order on WhatsApp from yasvik.com cart/product pages. Confirm COD/UPI and delivery or pickup.',
+  },
+];
+
+export function buildLocalRankingFaqJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: YASVIK_LOCAL_RANKING_FAQS.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
   };
 }

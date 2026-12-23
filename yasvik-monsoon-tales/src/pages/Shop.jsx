@@ -41,6 +41,7 @@ import { LEGACY_ROOT_SLUG_MAP, normalizeCategorySlug } from '@/lib/storefrontCat
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { readCachedCatalog, writeCachedCatalog } from '@/lib/catalogCache';
 import { Filter, MessageCircle } from 'lucide-react';
 
 /** Shop shell — wider than marketing pages so filters + grid use the viewport; padding matches header. */
@@ -376,13 +377,18 @@ export default function Shop() {
     refetch,
   } = useQuery({
     queryKey: ['shop-products', resolvedCategoryId],
-    queryFn: () =>
-      resolvedCategoryId
-        ? productsApi.listByCategory(resolvedCategoryId, 200)
-        : productsApi.listPublished('sort_order', 500),
+    queryFn: async () => {
+      const rows = resolvedCategoryId
+        ? await productsApi.listByCategory(resolvedCategoryId, 200)
+        : await productsApi.listPublished('sort_order', 500);
+      writeCachedCatalog(resolvedCategoryId ? `shop:${resolvedCategoryId}` : 'shop:all', rows);
+      return rows;
+    },
     staleTime: 3 * 60 * 1000,
     enabled: !showBundles,
     placeholderData: keepPreviousData,
+    initialData: () => readCachedCatalog(resolvedCategoryId ? `shop:${resolvedCategoryId}` : 'shop:all'),
+    initialDataUpdatedAt: 0,
   });
 
   const { data: catalogueBundles = [], isLoading: catalogueBundlesLoading } = useQuery({
@@ -443,21 +449,22 @@ export default function Shop() {
     allCategories,
   );
 
-  const useGroupedAisleView = !routeSlug && !queryCategory && !search.trim() && sort === 'category';
+  const useGroupedAisleView = !routeSlug && !queryCategory && !search.trim() && sort === 'category' && allCategories.length > 0;
+
+  const visibleProducts = filtered.slice(0, visibleCount);
+  const hasMoreProducts = visibleCount < filtered.length;
 
   const shopAisleSections = useMemo(
     () => (useGroupedAisleView
-      ? groupProductsByShopAisle(filtered, allCategories)
+      ? groupProductsByShopAisle(visibleProducts, allCategories)
       : []),
-    [useGroupedAisleView, filtered, allCategories],
+    [useGroupedAisleView, visibleProducts, allCategories],
   );
 
   useEffect(() => {
     setVisibleCount(SHOP_PAGE_SIZE);
   }, [routeSlug, queryCategory, search, sort, activeRegion]);
 
-  const visibleProducts = filtered.slice(0, visibleCount);
-  const hasMoreProducts = visibleCount < filtered.length;
   const showMidCombos = !showBundles && !search.trim()
     && !routeSlug && !queryCategory
     && shopMidComboBundles.length > 0;
@@ -917,6 +924,17 @@ export default function Shop() {
                     ) : null}
                   </div>
                 ))}
+                {hasMoreProducts ? (
+                  <div className="mt-8 flex justify-center">
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount((count) => count + SHOP_PAGE_SIZE)}
+                      className="rounded-full border border-soft-border bg-white px-6 py-3 font-inter text-sm font-bold text-deep-forest transition-colors hover:border-deep-forest/30"
+                    >
+                      Load more products ({filtered.length - visibleCount} remaining)
+                    </button>
+                  </div>
+                ) : null}
               </div>
             ) : (
               <>

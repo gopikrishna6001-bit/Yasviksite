@@ -1,7 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
+import { supabase } from '@/api/supabaseClient';
 import { categories as categoriesApi, products as productsApi } from '@/services/api';
 import { categoryHasTaggedProducts } from '@/lib/categoryTree';
 import { filterStorefrontRootCategories } from '@/lib/storefrontCategories';
+import { readCachedCatalog, writeCachedCatalog } from '@/lib/catalogCache';
 import {
   listHomepageFeaturedCategories,
   listHomepageHeroCategories,
@@ -14,7 +16,22 @@ export const HOMEPAGE_CATEGORIES_QUERY_KEY = ['categories', 'homepage', 'merchan
 const STOREFRONT_CATEGORIES_LIMIT = 80;
 
 async function fetchActiveCategories() {
-  return categoriesApi.listActive(STOREFRONT_CATEGORIES_LIMIT);
+  const rows = await categoriesApi.listActive(STOREFRONT_CATEGORIES_LIMIT);
+  writeCachedCatalog('categories:active', rows);
+  return rows;
+}
+
+async function fetchPublishedCategoryRefs() {
+  const { data, error } = await supabase
+    .from('products')
+    .select('id, category_id')
+    .eq('is_published', true)
+    .eq('sell_online', true)
+    .limit(500);
+  if (error) {
+    return productsApi.filter({ is_published: true, sell_online: true }, 'sort_order', 500);
+  }
+  return data || [];
 }
 
 export function useStorefrontCategories() {
@@ -23,12 +40,16 @@ export function useStorefrontCategories() {
     queryFn: async () => {
       const [rows, productRows] = await Promise.all([
         fetchActiveCategories(),
-        productsApi.filter({ is_published: true, sell_online: true }, 'sort_order', 500),
+        fetchPublishedCategoryRefs(),
       ]);
       const roots = filterStorefrontRootCategories(rows);
-      return roots.filter((cat) => categoryHasTaggedProducts(cat.id, rows, productRows));
+      const visible = roots.filter((cat) => categoryHasTaggedProducts(cat.id, rows, productRows));
+      writeCachedCatalog('categories:storefront', visible);
+      return visible;
     },
     staleTime: 5 * 60 * 1000,
+    initialData: () => readCachedCatalog('categories:storefront'),
+    initialDataUpdatedAt: 0,
   });
 }
 
@@ -55,7 +76,9 @@ export function useHomepageCategoryMerchandising() {
 export function useAllActiveCategories() {
   return useQuery({
     queryKey: ['categories', 'active', 'all'],
-    queryFn: () => categoriesApi.listActive(STOREFRONT_CATEGORIES_LIMIT),
+    queryFn: fetchActiveCategories,
     staleTime: 5 * 60 * 1000,
+    initialData: () => readCachedCatalog('categories:active'),
+    initialDataUpdatedAt: 0,
   });
 }

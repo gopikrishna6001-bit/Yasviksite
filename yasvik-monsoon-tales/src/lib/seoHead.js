@@ -42,6 +42,10 @@ export function upsertJsonLd(id, payload) {
   document.head.appendChild(script);
 }
 
+export function removeJsonLd(id) {
+  document.getElementById(id)?.remove();
+}
+
 export function applyProductSeoHead({ seo, canonicalUrl, price, inStock, product, reviewStats, categoryMeta = null, faqJsonLd = null }) {
   const seoImage = seo.image;
 

@@ -3,6 +3,7 @@ import { ChevronRight } from 'lucide-react';
 import { getCategoryShopHref } from '@/lib/categoryDisplay';
 import { useCategoryDisplayImages } from '@/hooks/useCategoryDisplayImages';
 import { useHomepageCategoryMerchandising } from '@/hooks/useStorefrontCategories';
+import OptimizedImage from '@/components/ui/OptimizedImage';
 import {
   homepageCtaLabel,
   homepageDisplayDescription,
@@ -31,11 +32,11 @@ function CategoryTile({ category, size = 'hero' }) {
         }`}
       >
         {imageUrl ? (
-          <img
+          <OptimizedImage
             src={imageUrl}
             alt=""
+            preset="category"
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            loading="lazy"
           />
         ) : (
           <div className="flex h-full min-h-[6rem] items-center justify-center bg-gradient-to-br from-warm-cream to-soft-border/40 px-3 text-center font-cormorant text-lg text-deep-forest/40">

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { lazy, Suspense, useEffect } from 'react';
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider, useQuery } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
@@ -29,70 +29,70 @@ import Home from './pages/Home';
 import EditorialHomepage from './components/editorial/EditorialHomepage';
 
 import Shop from './pages/Shop';
-import JourneyDetail from './pages/JourneyDetail';
-import Stories from './pages/Stories';
-import StoryDetail from './pages/StoryDetail';
 import ProductDetail from './pages/ProductDetail';
-import BundleDetail from './pages/BundleDetail';
-import People from './pages/People';
-import PersonDetail from './pages/PersonDetail';
 import Contact from './pages/Contact';
 import Store from './pages/Store';
-import PosScan from './pages/PosScan';
-import Privacy from './pages/Privacy';
-import Terms from './pages/Terms';
-import DeliveryPolicy from './pages/DeliveryPolicy';
-import Wishlist from './pages/Wishlist';
-import FarmingCycle from './pages/FarmingCycle';
-import OurRoots from './pages/OurRoots';
-import AdminSEO from './pages/admin/AdminSEO';
-import AdminSettings from './pages/admin/AdminSettings';
-import AdminIllustrations from './pages/admin/AdminIllustrations';
-import AdminCombos from './pages/admin/AdminCombos';
-import AdminLabelGenerator from './pages/admin/AdminLabelGenerator';
 import CheckoutSummary from './pages/CheckoutSummary';
-import Profile from './pages/Profile';
 
+const JourneyDetail = lazy(() => import('./pages/JourneyDetail'));
+const Stories = lazy(() => import('./pages/Stories'));
+const StoryDetail = lazy(() => import('./pages/StoryDetail'));
+const BundleDetail = lazy(() => import('./pages/BundleDetail'));
+const People = lazy(() => import('./pages/People'));
+const PersonDetail = lazy(() => import('./pages/PersonDetail'));
+const PosScan = lazy(() => import('./pages/PosScan'));
+const Privacy = lazy(() => import('./pages/Privacy'));
+const Terms = lazy(() => import('./pages/Terms'));
+const DeliveryPolicy = lazy(() => import('./pages/DeliveryPolicy'));
+const Wishlist = lazy(() => import('./pages/Wishlist'));
+const FarmingCycle = lazy(() => import('./pages/FarmingCycle'));
+const OurRoots = lazy(() => import('./pages/OurRoots'));
+const Profile = lazy(() => import('./pages/Profile'));
+const Catalogue = lazy(() => import('./pages/Catalogue'));
+const OrderTracking = lazy(() => import('./pages/OrderTracking'));
+const PublicInvoice = lazy(() => import('./pages/PublicInvoice'));
+const Login = lazy(() => import('./pages/Login'));
+const Register = lazy(() => import('./pages/Register'));
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
+const ResetPassword = lazy(() => import('./pages/ResetPassword'));
+const AdminLogin = lazy(() => import('./pages/AdminLogin'));
+const AdminLayout = lazy(() => import('./components/admin/AdminLayout'));
+const AdminPathGuard = lazy(() => import('./components/admin/AdminPathGuard'));
+const AdminOverview = lazy(() => import('./pages/admin/AdminOverview'));
+const AdminProducts = lazy(() => import('./pages/admin/AdminProducts.jsx'));
+const AdminJourneys = lazy(() => import('./pages/admin/AdminJourneys'));
+const AdminStories = lazy(() => import('./pages/admin/AdminStories'));
+const AdminPeople = lazy(() => import('./pages/admin/AdminPeople'));
+const AdminCategories = lazy(() => import('./pages/admin/AdminCategories'));
+const AdminMedia = lazy(() => import('./pages/admin/AdminMedia'));
+const AdminOrders = lazy(() => import('./pages/admin/AdminOrders'));
+const AdminPOS = lazy(() => import('./pages/admin/AdminPOS'));
+const AdminPricingStrategy = lazy(() => import('./pages/admin/AdminPricingStrategy'));
+const AdminPackaging = lazy(() => import('./pages/admin/AdminPackaging'));
+const AdminOperations = lazy(() => import('./pages/admin/AdminOperations'));
+const AdminCoupons = lazy(() => import('./pages/admin/AdminCoupons'));
+const AdminCustomers = lazy(() => import('./pages/admin/AdminCustomers'));
+const AdminCustomerDetail = lazy(() => import('./pages/admin/AdminCustomerDetail'));
+const AdminRetention = lazy(() => import('./pages/admin/AdminRetention'));
+const AdminBonus = lazy(() => import('./pages/admin/AdminBonus'));
+const AdminCampaigns = lazy(() => import('./pages/admin/AdminCampaigns'));
+const AdminInventory = lazy(() => import('./pages/admin/AdminInventory'));
+const AdminDelivery = lazy(() => import('./pages/admin/AdminDelivery'));
+const AdminPageVisibility = lazy(() => import('./pages/admin/AdminPageVisibility'));
+const AdminStaff = lazy(() => import('./pages/admin/AdminStaff'));
+const AdminCatalogues = lazy(() => import('./pages/admin/AdminCatalogues'));
+const AdminCatalogueManager = lazy(() => import('./pages/admin/AdminCatalogueManager'));
+const AdminMerchandisingReview = lazy(() => import('./pages/admin/AdminMerchandisingReview'));
+const AdminSEO = lazy(() => import('./pages/admin/AdminSEO'));
+const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'));
+const AdminIllustrations = lazy(() => import('./pages/admin/AdminIllustrations'));
+const AdminCombos = lazy(() => import('./pages/admin/AdminCombos'));
+const AdminLabelGenerator = lazy(() => import('./pages/admin/AdminLabelGenerator'));
+const AdminStorefrontPreviewEditorial = lazy(() => import('./pages/admin/AdminStorefrontPreviewEditorial'));
+const AdminStorefrontStories = lazy(() => import('./pages/admin/AdminStorefrontStories'));
+const AdminEditorialStorefront = lazy(() => import('./pages/admin/AdminEditorialStorefront'));
 
-import AdminLayout from './components/admin/AdminLayout';
-import AdminOverview from './pages/admin/AdminOverview';
-import AdminProducts from './pages/admin/AdminProducts.jsx';
-import AdminJourneys from './pages/admin/AdminJourneys';
-import AdminStories from './pages/admin/AdminStories';
-import AdminPeople from './pages/admin/AdminPeople';
-import AdminCategories from './pages/admin/AdminCategories';
-import AdminMedia from './pages/admin/AdminMedia';
-import AdminOrders from './pages/admin/AdminOrders';
-import AdminPOS from './pages/admin/AdminPOS';
-import AdminPricingStrategy from './pages/admin/AdminPricingStrategy';
-import AdminPackaging from './pages/admin/AdminPackaging';
-import AdminOperations from './pages/admin/AdminOperations';
-import AdminCoupons from './pages/admin/AdminCoupons';
-import AdminCustomers from './pages/admin/AdminCustomers';
-import AdminCustomerDetail from './pages/admin/AdminCustomerDetail';
-import AdminRetention from './pages/admin/AdminRetention';
-import AdminBonus from './pages/admin/AdminBonus';
-import AdminCampaigns from './pages/admin/AdminCampaigns';
-import AdminInventory from './pages/admin/AdminInventory';
-import AdminDelivery from './pages/admin/AdminDelivery';
-import AdminPageVisibility from './pages/admin/AdminPageVisibility';
-import AdminStaff from './pages/admin/AdminStaff';
-import AdminCatalogues from './pages/admin/AdminCatalogues';
-import AdminCatalogueManager from './pages/admin/AdminCatalogueManager';
-import AdminMerchandisingReview from './pages/admin/AdminMerchandisingReview';
-import AdminStorefrontPreviewEditorial from './pages/admin/AdminStorefrontPreviewEditorial';
-import AdminStorefrontStories from './pages/admin/AdminStorefrontStories';
-import AdminEditorialStorefront from './pages/admin/AdminEditorialStorefront';
-import Catalogue from './pages/Catalogue';
-import OrderTracking from './pages/OrderTracking';
-import PublicInvoice from './pages/PublicInvoice';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import ForgotPassword from './pages/ForgotPassword';
-import ResetPassword from './pages/ResetPassword';
 import ProtectedRoute from './components/ProtectedRoute';
-import AdminPathGuard from './components/admin/AdminPathGuard';
-import AdminLogin from './pages/AdminLogin';
 import SeoMetaManager from './components/SeoMetaManager';
 import GoogleAnalytics from './components/GoogleAnalytics';
 import ThemeVariables from './components/ThemeVariables';
@@ -152,8 +152,8 @@ const AuthenticatedApp = () => {
   const heroLogoWidth = Math.min(Math.max(Number(resolveSetting(appSettings, 'brand_logo_splash_width', getCachedSetting('brand_logo_splash_width', 220))), 160), 360);
   const heroLogoHeight = Math.min(Math.max(Number(resolveSetting(appSettings, 'brand_logo_splash_height', getCachedSetting('brand_logo_splash_height', 78))), 48), 120);
 
-  const skipSplashForPath = /^\/(privacy|terms|delivery-policy|contact)?$/.test(location.pathname);
-  const showSplash = (isLoadingPublicSettings || isLoadingAuth) && !skipSplashForPath;
+  const isPrivateGate = /^\/(admin|admin-login|login|register|forgot-password|reset-password|profile|checkout)(\/|$)/.test(location.pathname);
+  const showSplash = isPrivateGate && (isLoadingPublicSettings || isLoadingAuth);
 
   if (showSplash) {
     return (
@@ -180,6 +180,7 @@ const AuthenticatedApp = () => {
   }
 
   return (
+    <Suspense fallback={<div className="min-h-[40vh] bg-warm-cream" />}>
     <Routes>
       {/* Auth pages */}
       <Route path="/login" element={<Login />} />
@@ -289,6 +290,7 @@ const AuthenticatedApp = () => {
 
       <Route path="*" element={<PageNotFound />} />
     </Routes>
+    </Suspense>
   );
 };
 

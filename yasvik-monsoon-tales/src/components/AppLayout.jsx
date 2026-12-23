@@ -5,6 +5,7 @@ import SideDrawerNav from './SideDrawerNav';
 import SmartSearchSheet from './search/SmartSearchSheet';
 import CartDrawer from './CartDrawer';
 import FloatingCart from './FloatingCart';
+import WhatsAppButton from './WhatsAppButton';
 import PageTransition from './PageTransition';
 import SiteHeader from './layout/SiteHeader';
 import SiteFooter from './layout/SiteFooter';
@@ -82,6 +83,7 @@ export default function AppLayout() {
           <BottomNav onCartOpen={openCart} />
         </div>
       )}
+      {!location.pathname.startsWith('/admin') && <WhatsAppButton />}
     </div>
   );
 }

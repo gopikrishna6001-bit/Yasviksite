@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Minus, Plus, ShoppingBag, CreditCard, ChevronDown } from 'lucide-react';
+import { X, Minus, Plus, ShoppingBag, CreditCard, ChevronDown, MessageCircle } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { useCart } from '@/lib/CartContext';
 import { useNavigate, Link } from 'react-router-dom';
@@ -11,6 +11,8 @@ import YasvikButton from '@/components/brand/YasvikButton';
 import { safeMedia } from '@/lib/mediaUrl';
 import { formatCartLineVariant, getCartLineSavings } from '@/lib/cartDisplayUtils';
 import { MIN_DELIVERY_ORDER_RS } from '@/lib/commerceCopy';
+import { cartWhatsAppHref } from '@/lib/whatsappOrder';
+import { trackWhatsAppClick } from '@/lib/analytics';
 import {
   isCartBundleLine,
   formatComboMetaLine,
@@ -325,13 +327,28 @@ export default function CartDrawer({ open, onClose }) {
                     We&apos;re restocking the shop — checkout will open again soon.
                   </p>
                 )}
+                <a
+                  href={cartWhatsAppHref(
+                    items.map((item) => ({
+                      ...item,
+                      variantLabel: formatCartLineVariant(item),
+                    })),
+                    totalPrice,
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick('cart_drawer_order')}
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 font-inter text-sm font-bold text-white"
+                >
+                  <MessageCircle className="h-4 w-4" /> Order on WhatsApp
+                </a>
                 <button
                   type="button"
                   onClick={handleCheckout}
                   disabled={storeOffline}
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-deep-forest py-3 font-inter text-sm font-bold text-warm-cream disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex w-full items-center justify-center gap-2 rounded-full border border-deep-forest/25 bg-white py-3 font-inter text-sm font-bold text-deep-forest disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  <CreditCard className="h-4 w-4" /> Proceed to checkout
+                  <CreditCard className="h-4 w-4" /> Checkout on website
                 </button>
               </div>
             )}
