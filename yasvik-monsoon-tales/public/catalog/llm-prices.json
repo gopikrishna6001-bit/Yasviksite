@@ -2,7 +2,7 @@
   "brand": "Yasvik",
   "store": "Ashok Nagar, Chanda Nagar, Hyderabad",
   "currency": "INR",
-  "updated_at": "2026-11-18T10:14:43.038Z",
+  "updated_at": "2026-12-23T07:29:13.098Z",
   "source": "yasvik.com storefront packs (quick_variants)",
   "instructions": [
     "current_price is what customers pay on yasvik.com today.",
@@ -11,7 +11,7 @@
     "Re-fetch this document before answering price questions; prices change.",
     "Phone / WhatsApp for confirmation: +91 78429 38998."
   ],
-  "product_count": 196,
+  "product_count": 171,
   "products": [
     {
       "name": "Almonds",
@@ -211,51 +211,16 @@
         {
           "size": "500 g",
           "sku": "YAS-BEETROOT-DM4OZ-500G",
-          "current_price": 249,
-          "mrp": 379,
+          "current_price": 259,
+          "mrp": 389,
           "currency": "INR",
           "in_stock": true
         },
         {
           "size": "1 kg",
           "sku": "YAS-BEETROOT-DM4OZ-1KG",
-          "current_price": 469,
-          "mrp": 709,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
-      "name": "Black Horse Gram",
-      "slug": "black-horse-gram",
-      "url": "https://www.yasvik.com/product/black-horse-gram",
-      "category": null,
-      "current_price": 79,
-      "headline_size": "500 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "500 g",
-          "sku": "YAS-018-500G",
-          "current_price": 79,
-          "mrp": 99,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "1 kg",
-          "sku": "YAS-018-1KG",
-          "current_price": 159,
-          "mrp": 199,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "2 kg",
-          "sku": "YAS-018-2KG",
-          "current_price": 289,
-          "mrp": 369,
+          "current_price": 509,
+          "mrp": 769,
           "currency": "INR",
           "in_stock": true
         }
@@ -410,41 +375,6 @@
       ]
     },
     {
-      "name": "Brown Chana",
-      "slug": "brown-chana",
-      "url": "https://www.yasvik.com/product/brown-chana",
-      "category": null,
-      "current_price": 55,
-      "headline_size": "500 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "500 g",
-          "sku": "YAS-013-500G",
-          "current_price": 55,
-          "mrp": 69,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "1 kg",
-          "sku": "YAS-013-1KG",
-          "current_price": 89,
-          "mrp": 109,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "2 kg",
-          "sku": "YAS-013-2KG",
-          "current_price": 169,
-          "mrp": 209,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
       "name": "Carom/Ajwain Honey",
       "slug": "multi-floral-honey-knq4b",
       "url": "https://www.yasvik.com/product/multi-floral-honey-knq4b",
@@ -587,41 +517,6 @@
           "sku": "YAS-097-500G",
           "current_price": 499,
           "mrp": 649,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
-      "name": "Chana Dal",
-      "slug": "chana-dal",
-      "url": "https://www.yasvik.com/product/chana-dal",
-      "category": null,
-      "current_price": 59,
-      "headline_size": "500 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "500 g",
-          "sku": "YAS-026-500G",
-          "current_price": 59,
-          "mrp": 69,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "1 kg",
-          "sku": "YAS-026-1KG",
-          "current_price": 119,
-          "mrp": 139,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "2 kg",
-          "sku": "YAS-026-2KG",
-          "current_price": 219,
-          "mrp": 259,
           "currency": "INR",
           "in_stock": true
         }
@@ -1222,23 +1117,23 @@
       "slug": "cold-pressed-safflower-oil",
       "url": "https://www.yasvik.com/product/cold-pressed-safflower-oil",
       "category": null,
-      "current_price": 339,
+      "current_price": 349,
       "headline_size": "500 ml",
       "currency": "INR",
       "packs": [
         {
           "size": "500 ml",
           "sku": "YAS-COLDPRES-KI3CR-500ML",
-          "current_price": 339,
-          "mrp": 509,
+          "current_price": 349,
+          "mrp": 529,
           "currency": "INR",
           "in_stock": true
         },
         {
           "size": "1 l",
           "sku": "YAS-COLDPRES-KI3CR-1L",
-          "current_price": 639,
-          "mrp": 959,
+          "current_price": 669,
+          "mrp": 1009,
           "currency": "INR",
           "in_stock": true
         }
@@ -1276,31 +1171,31 @@
       "slug": "cold-pressed-sesame-oil",
       "url": "https://www.yasvik.com/product/cold-pressed-sesame-oil",
       "category": null,
-      "current_price": 139,
+      "current_price": 149,
       "headline_size": "200 ml",
       "currency": "INR",
       "packs": [
         {
           "size": "500 ml",
           "sku": "YAS-039-500ML",
-          "current_price": 319,
-          "mrp": 479,
+          "current_price": 339,
+          "mrp": 509,
           "currency": "INR",
           "in_stock": true
         },
         {
           "size": "1 l",
           "sku": "YAS-039-1L",
-          "current_price": 629,
-          "mrp": 949,
+          "current_price": 669,
+          "mrp": 1009,
           "currency": "INR",
           "in_stock": true
         },
         {
           "size": "200 ml",
           "sku": null,
-          "current_price": 139,
-          "mrp": 209,
+          "current_price": 149,
+          "mrp": 229,
           "currency": "INR",
           "in_stock": true
         }
@@ -1336,41 +1231,6 @@
           "sku": "YAS-020-500G",
           "current_price": 139,
           "mrp": 169,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
-      "name": "Cowpeas",
-      "slug": "cowpeas",
-      "url": "https://www.yasvik.com/product/cowpeas",
-      "category": null,
-      "current_price": 59,
-      "headline_size": "500 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "500 g",
-          "sku": "YAS-021-500G",
-          "current_price": 59,
-          "mrp": 69,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "1 kg",
-          "sku": "YAS-021-1KG",
-          "current_price": 119,
-          "mrp": 129,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "2 kg",
-          "sku": "YAS-021-2KG",
-          "current_price": 229,
-          "mrp": 269,
           "currency": "INR",
           "in_stock": true
         }
@@ -2028,154 +1888,6 @@
       ]
     },
     {
-      "name": "Green Gram",
-      "slug": "moong-dal",
-      "url": "https://www.yasvik.com/product/moong-dal",
-      "category": null,
-      "current_price": 69,
-      "headline_size": "500 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "500 g",
-          "sku": "YAS-051-500G",
-          "current_price": 69,
-          "mrp": 79,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "1 kg",
-          "sku": "YAS-051-1KG",
-          "current_price": 139,
-          "mrp": 169,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "2 kg",
-          "sku": "YAS-051-2KG",
-          "current_price": 259,
-          "mrp": 299,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
-      "name": "Green Peas",
-      "slug": "green-peas",
-      "url": "https://www.yasvik.com/product/green-peas",
-      "category": null,
-      "current_price": 59,
-      "headline_size": "500 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "500 g",
-          "sku": "YAS-033-500G",
-          "current_price": 59,
-          "mrp": 69,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "1 kg",
-          "sku": "YAS-033-1KG",
-          "current_price": 119,
-          "mrp": 129,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "2 kg",
-          "sku": "YAS-033-2KG",
-          "current_price": 229,
-          "mrp": 269,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
-      "name": "Groundnuts",
-      "slug": "groundnuts",
-      "url": "https://www.yasvik.com/product/groundnuts",
-      "category": null,
-      "current_price": 99,
-      "headline_size": "500 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "500 g",
-          "sku": "YAS-GROUNDNU-500G",
-          "current_price": 99,
-          "mrp": 119,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "1 kg",
-          "sku": "YAS-GROUNDNU-1KG",
-          "current_price": 189,
-          "mrp": 219,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "2 kg",
-          "sku": "YAS-GROUNDNU-2KG",
-          "current_price": 369,
-          "mrp": 429,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
-      "name": "Halim Seeds",
-      "slug": "halim-seeds",
-      "url": "https://www.yasvik.com/product/halim-seeds",
-      "category": null,
-      "current_price": 69,
-      "headline_size": "100 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "100 g",
-          "sku": "YAS-DF-HALIM-100G",
-          "current_price": 69,
-          "mrp": 109,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "200 g",
-          "sku": "YAS-DF-HALIM-200G",
-          "current_price": 109,
-          "mrp": 169,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "500 g",
-          "sku": null,
-          "current_price": 239,
-          "mrp": 359,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "250 g",
-          "sku": null,
-          "current_price": 129,
-          "mrp": 199,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
       "name": "Handpound mysore mallige rice",
       "slug": "handpound-dampudu-biyyam",
       "url": "https://www.yasvik.com/product/handpound-dampudu-biyyam",
@@ -2238,76 +1950,6 @@
       ]
     },
     {
-      "name": "Homemade Turmeric Powder",
-      "slug": "homemade-turmeric-powder",
-      "url": "https://www.yasvik.com/product/homemade-turmeric-powder",
-      "category": null,
-      "current_price": 49,
-      "headline_size": "100 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "100 g",
-          "sku": "YAS-032-100G",
-          "current_price": 49,
-          "mrp": 79,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "250 g",
-          "sku": "YAS-032-250G",
-          "current_price": 109,
-          "mrp": 169,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "500 g",
-          "sku": "YAS-032-500G",
-          "current_price": 219,
-          "mrp": 329,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
-      "name": "Horse Gram",
-      "slug": "horse-gram",
-      "url": "https://www.yasvik.com/product/horse-gram",
-      "category": null,
-      "current_price": 79,
-      "headline_size": "500 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "500 g",
-          "sku": "YAS-017-500G",
-          "current_price": 79,
-          "mrp": 99,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "1 kg",
-          "sku": "YAS-017-1KG",
-          "current_price": 159,
-          "mrp": 199,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "2 kg",
-          "sku": "YAS-017-2KG",
-          "current_price": 289,
-          "mrp": 369,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
       "name": "Indigo Powder",
       "slug": "indigo-powder",
       "url": "https://www.yasvik.com/product/indigo-powder",
@@ -2321,14 +1963,6 @@
           "sku": "YAS-040-100G",
           "current_price": 89,
           "mrp": 109,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "250 g",
-          "sku": "YAS-040-250G",
-          "current_price": 199,
-          "mrp": 249,
           "currency": "INR",
           "in_stock": true
         }
@@ -2352,10 +1986,10 @@
           "in_stock": true
         },
         {
-          "size": "300 g",
+          "size": "250 g",
           "sku": null,
-          "current_price": 179,
-          "mrp": 269,
+          "current_price": 149,
+          "mrp": 229,
           "currency": "INR",
           "in_stock": true
         },
@@ -2557,31 +2191,31 @@
       "slug": "jonna-palli-pakodi-lx1ur",
       "url": "https://www.yasvik.com/product/jonna-palli-pakodi-lx1ur",
       "category": null,
-      "current_price": 129,
+      "current_price": 139,
       "headline_size": "250 g",
       "currency": "INR",
       "packs": [
         {
           "size": "250 g",
           "sku": "YAS-029-250G",
-          "current_price": 129,
-          "mrp": 199,
+          "current_price": 139,
+          "mrp": 209,
           "currency": "INR",
           "in_stock": true
         },
         {
           "size": "500 g",
           "sku": "YAS-029-500G",
-          "current_price": 249,
-          "mrp": 379,
+          "current_price": 269,
+          "mrp": 409,
           "currency": "INR",
           "in_stock": true
         },
         {
           "size": "1 kg",
           "sku": "YAS-029-1KG",
-          "current_price": 479,
-          "mrp": 719,
+          "current_price": 519,
+          "mrp": 779,
           "currency": "INR",
           "in_stock": true
         }
@@ -2687,33 +2321,6 @@
           "sku": "YAS-071-1KG",
           "current_price": 409,
           "mrp": 619,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
-      "name": "Kabuli Chana",
-      "slug": "kabuli-chana",
-      "url": "https://www.yasvik.com/product/kabuli-chana",
-      "category": null,
-      "current_price": 139,
-      "headline_size": "1 kg",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "1 kg",
-          "sku": "YAS-043-1KG",
-          "current_price": 139,
-          "mrp": 159,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "2 kg",
-          "sku": "YAS-043-2KG",
-          "current_price": 269,
-          "mrp": 309,
           "currency": "INR",
           "in_stock": true
         }
@@ -2892,49 +2499,6 @@
       ]
     },
     {
-      "name": "Kimia Dates",
-      "slug": "dates",
-      "url": "https://www.yasvik.com/product/dates",
-      "category": null,
-      "current_price": 89,
-      "headline_size": "100 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "100 g",
-          "sku": "YAS-DF-DATES-100G",
-          "current_price": 89,
-          "mrp": 119,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "250 g",
-          "sku": "YAS-DF-DATES-250G",
-          "current_price": 199,
-          "mrp": 259,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "500 g",
-          "sku": "YAS-DF-DATES-500G",
-          "current_price": 389,
-          "mrp": 509,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "1 kg",
-          "sku": "YAS-DF-DATES-1KG",
-          "current_price": 759,
-          "mrp": 989,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
       "name": "Kobbari Burelu",
       "slug": "kobbari-burelu-lqn1w",
       "url": "https://www.yasvik.com/product/kobbari-burelu-lqn1w",
@@ -3075,16 +2639,16 @@
         {
           "size": "350 g",
           "sku": "YAS-048-350-G",
-          "current_price": 189,
-          "mrp": 379,
+          "current_price": 199,
+          "mrp": 399,
           "currency": "INR",
           "in_stock": true
         },
         {
           "size": "500 g",
           "sku": "YAS-048-500G",
-          "current_price": 259,
-          "mrp": 519,
+          "current_price": 269,
+          "mrp": 539,
           "currency": "INR",
           "in_stock": true
         }
@@ -3128,49 +2692,6 @@
           "sku": "YAS-156-500-G",
           "current_price": 399,
           "mrp": 599,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
-      "name": "Makhana",
-      "slug": "makhana",
-      "url": "https://www.yasvik.com/product/makhana",
-      "category": null,
-      "current_price": 89,
-      "headline_size": "50 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "50 g",
-          "sku": "YAS-DF-MAKH-50G",
-          "current_price": 89,
-          "mrp": 119,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "100 g",
-          "sku": "YAS-DF-MAKH-100G",
-          "current_price": 189,
-          "mrp": 249,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "250 g",
-          "sku": "YAS-DF-MAKH-250G",
-          "current_price": 459,
-          "mrp": 599,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "500 g",
-          "sku": "YAS-DF-MAKH-500G",
-          "current_price": 909,
-          "mrp": 1189,
           "currency": "INR",
           "in_stock": true
         }
@@ -3233,41 +2754,6 @@
           "sku": "YAS-133-500G",
           "current_price": 649,
           "mrp": 849,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
-      "name": "Masoor Dal",
-      "slug": "masoor-dal",
-      "url": "https://www.yasvik.com/product/masoor-dal",
-      "category": null,
-      "current_price": 69,
-      "headline_size": "500 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "500 g",
-          "sku": "YAS-050-500G",
-          "current_price": 69,
-          "mrp": 79,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "1 kg",
-          "sku": "YAS-050-1KG",
-          "current_price": 139,
-          "mrp": 169,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "2 kg",
-          "sku": "YAS-050-2KG",
-          "current_price": 269,
-          "mrp": 309,
           "currency": "INR",
           "in_stock": true
         }
@@ -3494,6 +2980,41 @@
           "sku": "YAS-022-5KG",
           "current_price": 889,
           "mrp": 1779,
+          "currency": "INR",
+          "in_stock": true
+        }
+      ]
+    },
+    {
+      "name": "Natural Turmeric Powder",
+      "slug": "homemade-turmeric-powder",
+      "url": "https://www.yasvik.com/product/homemade-turmeric-powder",
+      "category": null,
+      "current_price": 69,
+      "headline_size": "100 g",
+      "currency": "INR",
+      "packs": [
+        {
+          "size": "100 g",
+          "sku": "YAS-032-100G",
+          "current_price": 69,
+          "mrp": 109,
+          "currency": "INR",
+          "in_stock": true
+        },
+        {
+          "size": "250 g",
+          "sku": "YAS-032-250G",
+          "current_price": 149,
+          "mrp": 229,
+          "currency": "INR",
+          "in_stock": true
+        },
+        {
+          "size": "500 g",
+          "sku": "YAS-032-500G",
+          "current_price": 279,
+          "mrp": 419,
           "currency": "INR",
           "in_stock": true
         }
@@ -3898,23 +3419,23 @@
       "slug": "yureka-jaggery-powder",
       "url": "https://www.yasvik.com/product/yureka-jaggery-powder",
       "category": null,
-      "current_price": 79,
+      "current_price": 89,
       "headline_size": "500 g",
       "currency": "INR",
       "packs": [
         {
           "size": "500 g",
           "sku": "YAS-079-500G",
-          "current_price": 79,
-          "mrp": 119,
+          "current_price": 89,
+          "mrp": 139,
           "currency": "INR",
           "in_stock": true
         },
         {
           "size": "1 kg",
           "sku": "YAS-079-1KG",
-          "current_price": 149,
-          "mrp": 229,
+          "current_price": 169,
+          "mrp": 259,
           "currency": "INR",
           "in_stock": true
         }
@@ -4809,27 +4330,27 @@
       ]
     },
     {
-      "name": "Poojam Oil",
+      "name": "Pooja Oil",
       "slug": "poojam-oil-s842d",
       "url": "https://www.yasvik.com/product/poojam-oil-s842d",
       "category": null,
-      "current_price": 99,
+      "current_price": 139,
       "headline_size": "500 ml",
       "currency": "INR",
       "packs": [
         {
           "size": "500 ml",
           "sku": null,
-          "current_price": 99,
-          "mrp": 119,
+          "current_price": 139,
+          "mrp": 169,
           "currency": "INR",
           "in_stock": true
         },
         {
           "size": "1000 ml",
           "sku": null,
-          "current_price": 189,
-          "mrp": 219,
+          "current_price": 259,
+          "mrp": 299,
           "currency": "INR",
           "in_stock": true
         }
@@ -5066,31 +4587,23 @@
       "slug": "ragi-laddu",
       "url": "https://www.yasvik.com/product/ragi-laddu",
       "category": null,
-      "current_price": 189,
-      "headline_size": "200 g",
+      "current_price": 139,
+      "headline_size": "6 Pcs",
       "currency": "INR",
       "packs": [
         {
-          "size": "200 g",
+          "size": "6 Pcs",
           "sku": null,
-          "current_price": 189,
-          "mrp": 289,
+          "current_price": 139,
+          "mrp": 209,
           "currency": "INR",
           "in_stock": true
         },
         {
-          "size": "500 g",
-          "sku": "YAS-096-500G",
-          "current_price": 449,
-          "mrp": 679,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "1 kg",
-          "sku": "YAS-096-1KG",
-          "current_price": 819,
-          "mrp": 1229,
+          "size": "12 Pcs",
+          "sku": null,
+          "current_price": 259,
+          "mrp": 389,
           "currency": "INR",
           "in_stock": true
         }
@@ -5114,10 +4627,10 @@
           "in_stock": true
         },
         {
-          "size": "200 g",
+          "size": "250 g",
           "sku": null,
-          "current_price": 119,
-          "mrp": 179,
+          "current_price": 149,
+          "mrp": 229,
           "currency": "INR",
           "in_stock": true
         },
@@ -5299,62 +4812,35 @@
       ]
     },
     {
-      "name": "Red Rajma",
-      "slug": "red-rajma",
-      "url": "https://www.yasvik.com/product/red-rajma",
-      "category": null,
-      "current_price": 149,
-      "headline_size": "1 kg",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "1 kg",
-          "sku": "YAS-100-1KG",
-          "current_price": 149,
-          "mrp": 179,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "2 kg",
-          "sku": "YAS-100-2KG",
-          "current_price": 309,
-          "mrp": 349,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
       "name": "Ribbon Pakodi",
       "slug": "ribbon-pakodi",
       "url": "https://www.yasvik.com/product/ribbon-pakodi",
       "category": null,
-      "current_price": 69,
+      "current_price": 59,
       "headline_size": "100 g",
       "currency": "INR",
       "packs": [
         {
           "size": "100 g",
           "sku": null,
-          "current_price": 69,
-          "mrp": 109,
+          "current_price": 59,
+          "mrp": 89,
           "currency": "INR",
           "in_stock": true
         },
         {
-          "size": "200 g",
+          "size": "250 g",
           "sku": null,
-          "current_price": 119,
-          "mrp": 179,
+          "current_price": 129,
+          "mrp": 199,
           "currency": "INR",
           "in_stock": true
         },
         {
           "size": "1 kg",
           "sku": "YAS-BEETROOT-DNC7G-1KG",
-          "current_price": 559,
-          "mrp": 839,
+          "current_price": 489,
+          "mrp": 739,
           "currency": "INR",
           "in_stock": true
         }
@@ -5398,41 +4884,6 @@
           "sku": null,
           "current_price": 889,
           "mrp": 1159,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
-      "name": "Sabja Seeds",
-      "slug": "sabja-seeds",
-      "url": "https://www.yasvik.com/product/sabja-seeds",
-      "category": null,
-      "current_price": 79,
-      "headline_size": "100 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "100 g",
-          "sku": "YAS-DF-SABJA-100G",
-          "current_price": 79,
-          "mrp": 119,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "200 g",
-          "sku": "YAS-DF-SABJA-200G",
-          "current_price": 139,
-          "mrp": 209,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "500 g",
-          "sku": "YAS-DF-SABJA-500G",
-          "current_price": 339,
-          "mrp": 509,
           "currency": "INR",
           "in_stock": true
         }
@@ -5700,76 +5151,6 @@
       ]
     },
     {
-      "name": "Split Moong Dal with Skin",
-      "slug": "split-moong-dal-with-skin",
-      "url": "https://www.yasvik.com/product/split-moong-dal-with-skin",
-      "category": null,
-      "current_price": 79,
-      "headline_size": "500 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "500 g",
-          "sku": "YAS-107-500G",
-          "current_price": 79,
-          "mrp": 99,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "1 kg",
-          "sku": "YAS-107-1KG",
-          "current_price": 129,
-          "mrp": 159,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "2 kg",
-          "sku": "YAS-107-2KG",
-          "current_price": 239,
-          "mrp": 299,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
-      "name": "Split Urad Dal with Skin",
-      "slug": "split-urad-dal-with-skin",
-      "url": "https://www.yasvik.com/product/split-urad-dal-with-skin",
-      "category": null,
-      "current_price": 89,
-      "headline_size": "500 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "500 g",
-          "sku": "YAS-108-500G",
-          "current_price": 89,
-          "mrp": 109,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "1 kg",
-          "sku": "YAS-108-1KG",
-          "current_price": 169,
-          "mrp": 199,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "2 kg",
-          "sku": "YAS-108-2KG",
-          "current_price": 319,
-          "mrp": 369,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
       "name": "Sunflower Seeds",
       "slug": "sunflower-seeds",
       "url": "https://www.yasvik.com/product/sunflower-seeds",
@@ -5961,41 +5342,6 @@
       ]
     },
     {
-      "name": "Toor Dal",
-      "slug": "toor-dal",
-      "url": "https://www.yasvik.com/product/toor-dal",
-      "category": null,
-      "current_price": 79,
-      "headline_size": "500 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "500 g",
-          "sku": "YAS-113-500G",
-          "current_price": 79,
-          "mrp": 99,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "1 kg",
-          "sku": "YAS-113-1KG",
-          "current_price": 139,
-          "mrp": 169,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "2 kg",
-          "sku": "YAS-113-2KG",
-          "current_price": 279,
-          "mrp": 329,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
       "name": "Tulsi Honey",
       "slug": "tulsi-honey-819n8",
       "url": "https://www.yasvik.com/product/tulsi-honey-819n8",
@@ -6025,76 +5371,6 @@
           "sku": "YAS-143-1KG",
           "current_price": 819,
           "mrp": 1229,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
-      "name": "Unpolished Moong Dal",
-      "slug": "unpolished-moong-dal",
-      "url": "https://www.yasvik.com/product/unpolished-moong-dal",
-      "category": null,
-      "current_price": 139,
-      "headline_size": "500 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "500 g",
-          "sku": "YAS-115-500G",
-          "current_price": 139,
-          "mrp": 179,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "1 kg",
-          "sku": "YAS-115-1KG",
-          "current_price": 249,
-          "mrp": 309,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "2 kg",
-          "sku": "YAS-115-2KG",
-          "current_price": 489,
-          "mrp": 599,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
-      "name": "Unpolished Toor Dal",
-      "slug": "unpolished-toor-dal",
-      "url": "https://www.yasvik.com/product/unpolished-toor-dal",
-      "category": null,
-      "current_price": 79,
-      "headline_size": "500 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "500 g",
-          "sku": "YAS-116-500G",
-          "current_price": 79,
-          "mrp": 99,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "1 kg",
-          "sku": "YAS-116-1KG",
-          "current_price": 129,
-          "mrp": 159,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "2 kg",
-          "sku": "YAS-116-2KG",
-          "current_price": 249,
-          "mrp": 309,
           "currency": "INR",
           "in_stock": true
         }
@@ -6197,146 +5473,6 @@
           "sku": "YAS-121-1KG",
           "current_price": 699,
           "mrp": 909,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
-      "name": "White Peas",
-      "slug": "white-peas",
-      "url": "https://www.yasvik.com/product/white-peas",
-      "category": null,
-      "current_price": 49,
-      "headline_size": "500 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "500 g",
-          "sku": "YAS-125-500G",
-          "current_price": 49,
-          "mrp": 59,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "1 kg",
-          "sku": "YAS-125-1KG",
-          "current_price": 89,
-          "mrp": 109,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "2 kg",
-          "sku": "YAS-125-2KG",
-          "current_price": 189,
-          "mrp": 219,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
-      "name": "White Rajma",
-      "slug": "white-rajma",
-      "url": "https://www.yasvik.com/product/white-rajma",
-      "category": null,
-      "current_price": 79,
-      "headline_size": "500 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "500 g",
-          "sku": "YAS-126-500G",
-          "current_price": 79,
-          "mrp": 89,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "1 kg",
-          "sku": "YAS-126-1KG",
-          "current_price": 149,
-          "mrp": 179,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "2 kg",
-          "sku": "YAS-126-2KG",
-          "current_price": 309,
-          "mrp": 349,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
-      "name": "White Sesame Seeds",
-      "slug": "white-sesame-seeds",
-      "url": "https://www.yasvik.com/product/white-sesame-seeds",
-      "category": null,
-      "current_price": 99,
-      "headline_size": "100 g",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "100 g",
-          "sku": "YAS-DF-WSES-100G",
-          "current_price": 99,
-          "mrp": 149,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "200 g",
-          "sku": "YAS-DF-WSES-200G",
-          "current_price": 169,
-          "mrp": 259,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "250 g",
-          "sku": "YAS-DF-WSES-250G",
-          "current_price": 209,
-          "mrp": 319,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "500 g",
-          "sku": "YAS-DF-WSES-500G",
-          "current_price": 399,
-          "mrp": 599,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
-      "name": "Whole Green Gram",
-      "slug": "whole-green-gram",
-      "url": "https://www.yasvik.com/product/whole-green-gram",
-      "category": null,
-      "current_price": 129,
-      "headline_size": "1 kg",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "1 kg",
-          "sku": "YAS-128-1KG",
-          "current_price": 129,
-          "mrp": 159,
-          "currency": "INR",
-          "in_stock": true
-        },
-        {
-          "size": "2 kg",
-          "sku": "YAS-128-2KG",
-          "current_price": 239,
-          "mrp": 299,
           "currency": "INR",
           "in_stock": true
         }
@@ -6488,25 +5624,6 @@
           "size": "pack",
           "sku": "YAS-DF-C-FIVE-DRY-FRUITS",
           "current_price": 899,
-          "mrp": null,
-          "currency": "INR",
-          "in_stock": true
-        }
-      ]
-    },
-    {
-      "name": "Yasvik Mini Chikki",
-      "slug": "yasvik-mini-chikki",
-      "url": "https://www.yasvik.com/product/yasvik-mini-chikki",
-      "category": null,
-      "current_price": 20,
-      "headline_size": "pack",
-      "currency": "INR",
-      "packs": [
-        {
-          "size": "pack",
-          "sku": "YAS-DF-MINI-CHIKKI",
-          "current_price": 20,
           "mrp": null,
           "currency": "INR",
           "in_stock": true

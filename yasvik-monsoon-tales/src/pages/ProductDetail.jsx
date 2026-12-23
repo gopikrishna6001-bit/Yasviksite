@@ -157,7 +157,7 @@ export default function ProductDetail() {
   };
   const { data: productBundle = null, isLoading: bundleLoading } = useQuery({
     queryKey: ['product-bundle', product?.id],
-    queryFn: () => fetchBundleForProduct(product.id, { includeDraftComponents: true }),
+    queryFn: () => fetchBundleForProduct(product.id, { includeDraftComponents: false }),
     enabled: isBundleParent,
     staleTime: 60 * 1000,
   });

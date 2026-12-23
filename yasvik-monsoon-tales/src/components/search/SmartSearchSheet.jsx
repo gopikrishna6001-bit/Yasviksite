@@ -11,12 +11,13 @@ import { X, Search, Clock, Grid3X3 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { appClient } from '@/api/appClient';
-import { filterOnlineProducts } from '@/lib/productVisibility';
 import { getCategoryDisplayName, getCategoryShopHref } from '@/lib/categoryDisplay';
 import { useStorefrontCategories } from '@/hooks/useStorefrontCategories';
 import { getProductTeluguName } from '@/lib/teluguProductNames';
 import { useDebounce } from '@/hooks/useDebounce';
 import { resolveIntentTerms } from '@/lib/searchIntentMap';
+import { rankSellableProducts } from '@/lib/productSearch';
+import { products as productsApi } from '@/services/api';
 
 // ─── Mood chips — evocative, not generic ────────────────────────────────────
 const MOOD_CHIPS = [
@@ -175,7 +176,7 @@ export default function SmartSearchSheet({ open, onClose }) {
   // Prefetch real titles for suggestion chips
   const { data: allProducts = [] } = useQuery({
     queryKey: ['ss-all-products'],
-    queryFn: async () => filterOnlineProducts(await appClient.entities.Product.filter({ is_published: true, sell_online: true }, '-created_date', 50)),
+    queryFn: async () => productsApi.listPublished('sort_order', 500),
     staleTime: 5 * 60 * 1000,
   });
   const { data: allStories = [] } = useQuery({
@@ -244,13 +245,13 @@ export default function SmartSearchSheet({ open, onClose }) {
   // Live results
   const { data: products = [] } = useQuery({
     queryKey: ['ss-products', debouncedQuery],
-    queryFn: async () => filterOnlineProducts(await appClient.entities.Product.filter({ is_published: true, sell_online: true }, '-created_date', 30)),
+    queryFn: async () => productsApi.listPublished('sort_order', 500),
     enabled,
-    select: d => d.filter(p =>
-      matchesAnyToken(p.title) ||
-      matchesAnyToken(p.short_description) ||
-      (p.tags || []).some((t) => matchesAnyToken(t))
-    ).slice(0, 4),
+    select: (rows) => {
+      const direct = rankSellableProducts(rows, debouncedQuery, { limit: 8 });
+      if (direct.length) return direct;
+      return rankSellableProducts(rows, intentTerms.join(' '), { limit: 8 });
+    },
   });
   const { data: stories = [] } = useQuery({
     queryKey: ['ss-stories', debouncedQuery],

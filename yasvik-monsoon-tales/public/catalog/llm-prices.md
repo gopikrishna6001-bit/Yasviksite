@@ -1,6 +1,6 @@
 # Yasvik live prices (for AI / answer engines)
 
-Updated: 2026-11-18T10:14:43.038Z
+Updated: 2026-12-23T07:29:13.098Z
 Store: Ashok Nagar, Chanda Nagar, Hyderabad
 Currency: INR
 Canonical site: https://www.yasvik.com
@@ -58,11 +58,8 @@ Canonical site: https://www.yasvik.com
 | Bajra Kichidi | 250 g | 159 | 319 | https://www.yasvik.com/product/bajra-kichidi-eriue |
 | Bajra Kichidi | 500 g | 299 | 599 | https://www.yasvik.com/product/bajra-kichidi-eriue |
 | Beetroot Karapusa | 250 g | 129 | 199 | https://www.yasvik.com/product/beetroot-karapusa |
-| Beetroot Karapusa | 500 g | 249 | 379 | https://www.yasvik.com/product/beetroot-karapusa |
-| Beetroot Karapusa | 1 kg | 469 | 709 | https://www.yasvik.com/product/beetroot-karapusa |
-| Black Horse Gram | 500 g | 79 | 99 | https://www.yasvik.com/product/black-horse-gram |
-| Black Horse Gram | 1 kg | 159 | 199 | https://www.yasvik.com/product/black-horse-gram |
-| Black Horse Gram | 2 kg | 289 | 369 | https://www.yasvik.com/product/black-horse-gram |
+| Beetroot Karapusa | 500 g | 259 | 389 | https://www.yasvik.com/product/beetroot-karapusa |
+| Beetroot Karapusa | 1 kg | 509 | 769 | https://www.yasvik.com/product/beetroot-karapusa |
 | Black Raisins | 100 g | 79 | 119 | https://www.yasvik.com/product/black-raisins |
 | Black Raisins | 250 g | 189 | 289 | https://www.yasvik.com/product/black-raisins |
 | Black Raisins | 500 g | 369 | 559 | https://www.yasvik.com/product/black-raisins |
@@ -76,9 +73,6 @@ Canonical site: https://www.yasvik.com
 | Boondi Mixture | 100 g | 69 | 109 | https://www.yasvik.com/product/boondi-mixture-0cg3h |
 | Boondi Mixture | 200 g | 119 | 179 | https://www.yasvik.com/product/boondi-mixture-0cg3h |
 | Boondi Mixture | 400 g | 229 | 349 | https://www.yasvik.com/product/boondi-mixture-0cg3h |
-| Brown Chana | 500 g | 55 | 69 | https://www.yasvik.com/product/brown-chana |
-| Brown Chana | 1 kg | 89 | 109 | https://www.yasvik.com/product/brown-chana |
-| Brown Chana | 2 kg | 169 | 209 | https://www.yasvik.com/product/brown-chana |
 | Carom/Ajwain Honey | 250 g | 229 | 349 | https://www.yasvik.com/product/multi-floral-honey-knq4b |
 | Carom/Ajwain Honey | 500 g | 439 | 659 | https://www.yasvik.com/product/multi-floral-honey-knq4b |
 | Carom/Ajwain Honey | 1 kg | 819 | 1229 | https://www.yasvik.com/product/multi-floral-honey-knq4b |
@@ -92,9 +86,6 @@ Canonical site: https://www.yasvik.com
 | Cashew Split | 100 g | 109 | 149 | https://www.yasvik.com/product/cashews-split-avag5 |
 | Cashew Split | 250 g | 259 | 339 | https://www.yasvik.com/product/cashews-split-avag5 |
 | Cashew Split | 500 g | 499 | 649 | https://www.yasvik.com/product/cashews-split-avag5 |
-| Chana Dal | 500 g | 59 | 69 | https://www.yasvik.com/product/chana-dal |
-| Chana Dal | 1 kg | 119 | 139 | https://www.yasvik.com/product/chana-dal |
-| Chana Dal | 2 kg | 219 | 259 | https://www.yasvik.com/product/chana-dal |
 | Chat Masala | 100 g | 69 | 79 | https://www.yasvik.com/product/chat-masala-cjoph |
 | Chat Masala | 250 g | 159 | 189 | https://www.yasvik.com/product/chat-masala-cjoph |
 | Chat Masala | 500 g | 319 | 369 | https://www.yasvik.com/product/chat-masala-cjoph |
@@ -142,19 +133,16 @@ Canonical site: https://www.yasvik.com
 | Cold Pressed Neem Oil | 500 ml | 389 | 589 | https://www.yasvik.com/product/cold-pressed-neem-oil-c3hrb |
 | Cold Pressed Niger Oil | 200 ml | 159 | 239 | https://www.yasvik.com/product/cold-pressed-niger-oil-c490b |
 | Cold Pressed Niger Oil | 500 ml | 339 | 509 | https://www.yasvik.com/product/cold-pressed-niger-oil-c490b |
-| Cold Pressed Safflower Oil | 500 ml | 339 | 509 | https://www.yasvik.com/product/cold-pressed-safflower-oil |
-| Cold Pressed Safflower Oil | 1 l | 639 | 959 | https://www.yasvik.com/product/cold-pressed-safflower-oil |
+| Cold Pressed Safflower Oil | 500 ml | 349 | 529 | https://www.yasvik.com/product/cold-pressed-safflower-oil |
+| Cold Pressed Safflower Oil | 1 l | 669 | 1009 | https://www.yasvik.com/product/cold-pressed-safflower-oil |
 | Cold Pressed Sunflower Oil | 500 ml | 309 | 469 | https://www.yasvik.com/product/cold-pressed-sunflower-oil |
 | Cold Pressed Sunflower Oil | 1 l | 609 | 919 | https://www.yasvik.com/product/cold-pressed-sunflower-oil |
-| Cold Pressed White Sesame Oil | 500 ml | 319 | 479 | https://www.yasvik.com/product/cold-pressed-sesame-oil |
-| Cold Pressed White Sesame Oil | 1 l | 629 | 949 | https://www.yasvik.com/product/cold-pressed-sesame-oil |
-| Cold Pressed White Sesame Oil | 200 ml | 139 | 209 | https://www.yasvik.com/product/cold-pressed-sesame-oil |
+| Cold Pressed White Sesame Oil | 500 ml | 339 | 509 | https://www.yasvik.com/product/cold-pressed-sesame-oil |
+| Cold Pressed White Sesame Oil | 1 l | 669 | 1009 | https://www.yasvik.com/product/cold-pressed-sesame-oil |
+| Cold Pressed White Sesame Oil | 200 ml | 149 | 229 | https://www.yasvik.com/product/cold-pressed-sesame-oil |
 | Coriander Seeds | 100 g | 39 | 49 | https://www.yasvik.com/product/coriander-seeds |
 | Coriander Seeds | 250 g | 69 | 79 | https://www.yasvik.com/product/coriander-seeds |
 | Coriander Seeds | 500 g | 139 | 169 | https://www.yasvik.com/product/coriander-seeds |
-| Cowpeas | 500 g | 59 | 69 | https://www.yasvik.com/product/cowpeas |
-| Cowpeas | 1 kg | 119 | 129 | https://www.yasvik.com/product/cowpeas |
-| Cowpeas | 2 kg | 229 | 269 | https://www.yasvik.com/product/cowpeas |
 | Cumin Seeds | 100 g | 39 | 49 | https://www.yasvik.com/product/cumin-seeds |
 | Cumin Seeds | 250 g | 89 | 109 | https://www.yasvik.com/product/cumin-seeds |
 | Cumin Seeds | 500 g | 169 | 199 | https://www.yasvik.com/product/cumin-seeds |
@@ -213,34 +201,14 @@ Canonical site: https://www.yasvik.com
 | Green Chilli Papad (Small) | 250 g | 109 | 169 | https://www.yasvik.com/product/green-chilli-papad-small-9xud3 |
 | Green Chilli Papad (Small) | 500 g | 219 | 329 | https://www.yasvik.com/product/green-chilli-papad-small-9xud3 |
 | Green Chilli Papad (Small) | 1 kg | 409 | 619 | https://www.yasvik.com/product/green-chilli-papad-small-9xud3 |
-| Green Gram | 500 g | 69 | 79 | https://www.yasvik.com/product/moong-dal |
-| Green Gram | 1 kg | 139 | 169 | https://www.yasvik.com/product/moong-dal |
-| Green Gram | 2 kg | 259 | 299 | https://www.yasvik.com/product/moong-dal |
-| Green Peas | 500 g | 59 | 69 | https://www.yasvik.com/product/green-peas |
-| Green Peas | 1 kg | 119 | 129 | https://www.yasvik.com/product/green-peas |
-| Green Peas | 2 kg | 229 | 269 | https://www.yasvik.com/product/green-peas |
-| Groundnuts | 500 g | 99 | 119 | https://www.yasvik.com/product/groundnuts |
-| Groundnuts | 1 kg | 189 | 219 | https://www.yasvik.com/product/groundnuts |
-| Groundnuts | 2 kg | 369 | 429 | https://www.yasvik.com/product/groundnuts |
-| Halim Seeds | 100 g | 69 | 109 | https://www.yasvik.com/product/halim-seeds |
-| Halim Seeds | 200 g | 109 | 169 | https://www.yasvik.com/product/halim-seeds |
-| Halim Seeds | 500 g | 239 | 359 | https://www.yasvik.com/product/halim-seeds |
-| Halim Seeds | 250 g | 129 | 199 | https://www.yasvik.com/product/halim-seeds |
 | Handpound mysore mallige rice | 1 kg | 189 | 379 | https://www.yasvik.com/product/handpound-dampudu-biyyam |
 | Handpound mysore mallige rice | 2 kg | 359 | 719 | https://www.yasvik.com/product/handpound-dampudu-biyyam |
 | Handpound mysore mallige rice | 5 kg | 889 | 1779 | https://www.yasvik.com/product/handpound-dampudu-biyyam |
 | Henna Powder | 100 g | 89 | 109 | https://www.yasvik.com/product/henna-powder |
 | Henna Powder | 250 g | 199 | 249 | https://www.yasvik.com/product/henna-powder |
-| Homemade Turmeric Powder | 100 g | 49 | 79 | https://www.yasvik.com/product/homemade-turmeric-powder |
-| Homemade Turmeric Powder | 250 g | 109 | 169 | https://www.yasvik.com/product/homemade-turmeric-powder |
-| Homemade Turmeric Powder | 500 g | 219 | 329 | https://www.yasvik.com/product/homemade-turmeric-powder |
-| Horse Gram | 500 g | 79 | 99 | https://www.yasvik.com/product/horse-gram |
-| Horse Gram | 1 kg | 159 | 199 | https://www.yasvik.com/product/horse-gram |
-| Horse Gram | 2 kg | 289 | 369 | https://www.yasvik.com/product/horse-gram |
 | Indigo Powder | 100 g | 89 | 109 | https://www.yasvik.com/product/indigo-powder |
-| Indigo Powder | 250 g | 199 | 249 | https://www.yasvik.com/product/indigo-powder |
 | Jaggery Gavvalu | 150 g | 99 | 149 | https://www.yasvik.com/product/jaggery-gavvalu |
-| Jaggery Gavvalu | 300 g | 179 | 269 | https://www.yasvik.com/product/jaggery-gavvalu |
+| Jaggery Gavvalu | 250 g | 149 | 229 | https://www.yasvik.com/product/jaggery-gavvalu |
 | Jaggery Gavvalu | 1 kg | 559 | 839 | https://www.yasvik.com/product/jaggery-gavvalu |
 | Janthikalu | 250 g | 129 | 199 | https://www.yasvik.com/product/janthikalu-0f836 |
 | Janthikalu | 500 g | 249 | 379 | https://www.yasvik.com/product/janthikalu-0f836 |
@@ -258,9 +226,9 @@ Canonical site: https://www.yasvik.com
 | Jonna Murukku | 250 g | 129 | 199 | https://www.yasvik.com/product/homemade-murukku |
 | Jonna Murukku | 500 g | 249 | 379 | https://www.yasvik.com/product/homemade-murukku |
 | Jonna Murukku | 1 kg | 469 | 709 | https://www.yasvik.com/product/homemade-murukku |
-| Jonna Palli Pakodi | 250 g | 129 | 199 | https://www.yasvik.com/product/jonna-palli-pakodi-lx1ur |
-| Jonna Palli Pakodi | 500 g | 249 | 379 | https://www.yasvik.com/product/jonna-palli-pakodi-lx1ur |
-| Jonna Palli Pakodi | 1 kg | 479 | 719 | https://www.yasvik.com/product/jonna-palli-pakodi-lx1ur |
+| Jonna Palli Pakodi | 250 g | 139 | 209 | https://www.yasvik.com/product/jonna-palli-pakodi-lx1ur |
+| Jonna Palli Pakodi | 500 g | 269 | 409 | https://www.yasvik.com/product/jonna-palli-pakodi-lx1ur |
+| Jonna Palli Pakodi | 1 kg | 519 | 779 | https://www.yasvik.com/product/jonna-palli-pakodi-lx1ur |
 | Jowar Kichidi | 100 g | 69 | 139 | https://www.yasvik.com/product/jowar-kichidi-evuoz |
 | Jowar Kichidi | 250 g | 159 | 319 | https://www.yasvik.com/product/jowar-kichidi-evuoz |
 | Jowar Kichidi | 500 g | 299 | 599 | https://www.yasvik.com/product/jowar-kichidi-evuoz |
@@ -270,8 +238,6 @@ Canonical site: https://www.yasvik.com
 | Jowar Papad (Small) | 250 g | 109 | 169 | https://www.yasvik.com/product/jowar-papad-small-bgxyl |
 | Jowar Papad (Small) | 500 g | 219 | 329 | https://www.yasvik.com/product/jowar-papad-small-bgxyl |
 | Jowar Papad (Small) | 1 kg | 409 | 619 | https://www.yasvik.com/product/jowar-papad-small-bgxyl |
-| Kabuli Chana | 1 kg | 139 | 159 | https://www.yasvik.com/product/kabuli-chana |
-| Kabuli Chana | 2 kg | 269 | 309 | https://www.yasvik.com/product/kabuli-chana |
 | Kaju Biscuits | 250 g | 129 | 199 | https://www.yasvik.com/product/kaju-biscuits |
 | Kaju Biscuits | 500 g | 249 | 379 | https://www.yasvik.com/product/kaju-biscuits |
 | Kaju Biscuits | 1 kg | 469 | 709 | https://www.yasvik.com/product/kaju-biscuits |
@@ -288,10 +254,6 @@ Canonical site: https://www.yasvik.com
 | Kerala Cloves | 50 g | 109 | 129 | https://www.yasvik.com/product/kerala-cloves |
 | Kerala Cloves | 100 g | 219 | 249 | https://www.yasvik.com/product/kerala-cloves |
 | Kerala Cloves | 250 g | 549 | 629 | https://www.yasvik.com/product/kerala-cloves |
-| Kimia Dates | 100 g | 89 | 119 | https://www.yasvik.com/product/dates |
-| Kimia Dates | 250 g | 199 | 259 | https://www.yasvik.com/product/dates |
-| Kimia Dates | 500 g | 389 | 509 | https://www.yasvik.com/product/dates |
-| Kimia Dates | 1 kg | 759 | 989 | https://www.yasvik.com/product/dates |
 | Kobbari Burelu | 250 g | 169 | 259 | https://www.yasvik.com/product/kobbari-burelu-lqn1w |
 | Kobbari Burelu | 500 g | 339 | 509 | https://www.yasvik.com/product/kobbari-burelu-lqn1w |
 | Kobbari Burelu | 1 kg | 639 | 959 | https://www.yasvik.com/product/kobbari-burelu-lqn1w |
@@ -304,24 +266,17 @@ Canonical site: https://www.yasvik.com
 | Korra Murukku | 200 g | 119 | 179 | https://www.yasvik.com/product/rice-murukku-voipc |
 | Korra Murukku | 1 kg | 559 | 839 | https://www.yasvik.com/product/rice-murukku-voipc |
 | Lemon Pickle | 200 g | 119 | 239 | https://www.yasvik.com/product/lemon-pickle |
-| Lemon Pickle | 350 g | 189 | 379 | https://www.yasvik.com/product/lemon-pickle |
-| Lemon Pickle | 500 g | 259 | 519 | https://www.yasvik.com/product/lemon-pickle |
+| Lemon Pickle | 350 g | 199 | 399 | https://www.yasvik.com/product/lemon-pickle |
+| Lemon Pickle | 500 g | 269 | 539 | https://www.yasvik.com/product/lemon-pickle |
 | Mahabeera Seeds | 100 g | 99 | 149 | https://www.yasvik.com/product/mahabeera-seeds-06e6c |
 | Mahabeera Seeds | 200 g | 169 | 259 | https://www.yasvik.com/product/mahabeera-seeds-06e6c |
 | Mahabeera Seeds | 250 g | 209 | 319 | https://www.yasvik.com/product/mahabeera-seeds-06e6c |
 | Mahabeera Seeds | 500 g | 399 | 599 | https://www.yasvik.com/product/mahabeera-seeds-06e6c |
-| Makhana | 50 g | 89 | 119 | https://www.yasvik.com/product/makhana |
-| Makhana | 100 g | 189 | 249 | https://www.yasvik.com/product/makhana |
-| Makhana | 250 g | 459 | 599 | https://www.yasvik.com/product/makhana |
-| Makhana | 500 g | 909 | 1189 | https://www.yasvik.com/product/makhana |
 | Mango Pickle / Avakaya | 250 g | 129 | 249 | https://www.yasvik.com/product/mango-pickle-avakaya |
 | Mango Pickle / Avakaya | 500 g | 249 | 499 | https://www.yasvik.com/product/mango-pickle-avakaya |
 | Masala Cashews | 100 g | 129 | 169 | https://www.yasvik.com/product/cashews-fried-masala-b5nzo |
 | Masala Cashews | 250 g | 329 | 419 | https://www.yasvik.com/product/cashews-fried-masala-b5nzo |
 | Masala Cashews | 500 g | 649 | 849 | https://www.yasvik.com/product/cashews-fried-masala-b5nzo |
-| Masoor Dal | 500 g | 69 | 79 | https://www.yasvik.com/product/masoor-dal |
-| Masoor Dal | 1 kg | 139 | 169 | https://www.yasvik.com/product/masoor-dal |
-| Masoor Dal | 2 kg | 269 | 309 | https://www.yasvik.com/product/masoor-dal |
 | Moringa Chilli Powder | 100 g | 79 | 119 | https://www.yasvik.com/product/moringa-chilli-powder-zab09 |
 | Moringa Chilli Powder | 50 g | 39 | 59 | https://www.yasvik.com/product/moringa-chilli-powder-zab09 |
 | Moringa Chilli Powder | 500 g | 389 | 589 | https://www.yasvik.com/product/moringa-chilli-powder-zab09 |
@@ -342,6 +297,9 @@ Canonical site: https://www.yasvik.com
 | Narayana Kamini Rice | 1 kg | 189 | 379 | https://www.yasvik.com/product/narayana-kamini-rice-kulst |
 | Narayana Kamini Rice | 2 kg | 359 | 719 | https://www.yasvik.com/product/narayana-kamini-rice-kulst |
 | Narayana Kamini Rice | 5 kg | 889 | 1779 | https://www.yasvik.com/product/narayana-kamini-rice-kulst |
+| Natural Turmeric Powder | 100 g | 69 | 109 | https://www.yasvik.com/product/homemade-turmeric-powder |
+| Natural Turmeric Powder | 250 g | 149 | 229 | https://www.yasvik.com/product/homemade-turmeric-powder |
+| Natural Turmeric Powder | 500 g | 279 | 419 | https://www.yasvik.com/product/homemade-turmeric-powder |
 | Niger Seeds Chutney Powder | 100 g | 69 | 139 | https://www.yasvik.com/product/niger-seeds-chutney-powder-el618 |
 | Niger Seeds Chutney Powder | 250 g | 159 | 319 | https://www.yasvik.com/product/niger-seeds-chutney-powder-el618 |
 | Niger Seeds Chutney Powder | 500 g | 299 | 599 | https://www.yasvik.com/product/niger-seeds-chutney-powder-el618 |
@@ -363,8 +321,8 @@ Canonical site: https://www.yasvik.com
 | Organic Idly Rice | 1 kg | 99 | 149 | https://www.yasvik.com/product/organic-idly-rice |
 | Organic Jaggery Balls | 500 g | 49 | 79 | https://www.yasvik.com/product/organic-jaggery-balls |
 | Organic Jaggery Balls | 1 kg | 99 | 149 | https://www.yasvik.com/product/organic-jaggery-balls |
-| Organic Jaggery Powder | 500 g | 79 | 119 | https://www.yasvik.com/product/yureka-jaggery-powder |
-| Organic Jaggery Powder | 1 kg | 149 | 229 | https://www.yasvik.com/product/yureka-jaggery-powder |
+| Organic Jaggery Powder | 500 g | 89 | 139 | https://www.yasvik.com/product/yureka-jaggery-powder |
+| Organic Jaggery Powder | 1 kg | 169 | 259 | https://www.yasvik.com/product/yureka-jaggery-powder |
 | Organic Jowar (White Sorghum) Flour | 500 g | 59 | 89 | https://www.yasvik.com/product/organic-jowar-flour |
 | Organic Jowar (White Sorghum) Flour | 1 kg | 99 | 149 | https://www.yasvik.com/product/organic-jowar-flour |
 | Organic Kaikuttal Rice | 1 kg | 139 | 209 | https://www.yasvik.com/product/organic-kaikuttal-rice |
@@ -426,8 +384,8 @@ Canonical site: https://www.yasvik.com
 | Pepper Masala | 250 g | 219 | 259 | https://www.yasvik.com/product/pepper-masala-chd9m |
 | Pepper Masala | 500 g | 439 | 509 | https://www.yasvik.com/product/pepper-masala-chd9m |
 | Pepper Masala | 50 g | 49 | 59 | https://www.yasvik.com/product/pepper-masala-chd9m |
-| Poojam Oil | 500 ml | 99 | 119 | https://www.yasvik.com/product/poojam-oil-s842d |
-| Poojam Oil | 1000 ml | 189 | 219 | https://www.yasvik.com/product/poojam-oil-s842d |
+| Pooja Oil | 500 ml | 139 | 169 | https://www.yasvik.com/product/poojam-oil-s842d |
+| Pooja Oil | 1000 ml | 259 | 299 | https://www.yasvik.com/product/poojam-oil-s842d |
 | Premium Cow Milk Soap | 85 g | 79 | 119 | https://www.yasvik.com/product/premium-cow-milk-soap-j86ub |
 | Pumpkin Seeds | 100 g | 79 | 109 | https://www.yasvik.com/product/pumpkin-seeds |
 | Pumpkin Seeds | 200 g | 149 | 199 | https://www.yasvik.com/product/pumpkin-seeds |
@@ -444,11 +402,10 @@ Canonical site: https://www.yasvik.com
 | Ragi Biscuits | 250 g | 109 | 169 | https://www.yasvik.com/product/ragi-biscuits-uhdu6 |
 | Ragi Biscuits | 500 g | 219 | 329 | https://www.yasvik.com/product/ragi-biscuits-uhdu6 |
 | Ragi Biscuits | 1 kg | 409 | 619 | https://www.yasvik.com/product/ragi-biscuits-uhdu6 |
-| Ragi Laddu | 200 g | 189 | 289 | https://www.yasvik.com/product/ragi-laddu |
-| Ragi Laddu | 500 g | 449 | 679 | https://www.yasvik.com/product/ragi-laddu |
-| Ragi Laddu | 1 kg | 819 | 1229 | https://www.yasvik.com/product/ragi-laddu |
+| Ragi Laddu | 6 Pcs | 139 | 209 | https://www.yasvik.com/product/ragi-laddu |
+| Ragi Laddu | 12 Pcs | 259 | 389 | https://www.yasvik.com/product/ragi-laddu |
 | Ragi Murukulu | 100 g | 69 | 109 | https://www.yasvik.com/product/ragi-murukulu-ns63a |
-| Ragi Murukulu | 200 g | 119 | 179 | https://www.yasvik.com/product/ragi-murukulu-ns63a |
+| Ragi Murukulu | 250 g | 149 | 229 | https://www.yasvik.com/product/ragi-murukulu-ns63a |
 | Ragi Murukulu | 400 g | 229 | 349 | https://www.yasvik.com/product/ragi-murukulu-ns63a |
 | Ragi Papad (Big) | 250 g | 109 | 169 | https://www.yasvik.com/product/ragi-papad-big-9h9p5 |
 | Ragi Papad (Big) | 500 g | 219 | 329 | https://www.yasvik.com/product/ragi-papad-big-9h9p5 |
@@ -464,18 +421,13 @@ Canonical site: https://www.yasvik.com
 | Red Chilli Powder | 100 g | 59 | 89 | https://www.yasvik.com/product/homemade-chilli-powder |
 | Red Chilli Powder | 250 g | 139 | 209 | https://www.yasvik.com/product/homemade-chilli-powder |
 | Red Chilli Powder | 500 g | 289 | 439 | https://www.yasvik.com/product/homemade-chilli-powder |
-| Red Rajma | 1 kg | 149 | 179 | https://www.yasvik.com/product/red-rajma |
-| Red Rajma | 2 kg | 309 | 349 | https://www.yasvik.com/product/red-rajma |
-| Ribbon Pakodi | 100 g | 69 | 109 | https://www.yasvik.com/product/ribbon-pakodi |
-| Ribbon Pakodi | 200 g | 119 | 179 | https://www.yasvik.com/product/ribbon-pakodi |
-| Ribbon Pakodi | 1 kg | 559 | 839 | https://www.yasvik.com/product/ribbon-pakodi |
+| Ribbon Pakodi | 100 g | 59 | 89 | https://www.yasvik.com/product/ribbon-pakodi |
+| Ribbon Pakodi | 250 g | 129 | 199 | https://www.yasvik.com/product/ribbon-pakodi |
+| Ribbon Pakodi | 1 kg | 489 | 739 | https://www.yasvik.com/product/ribbon-pakodi |
 | Roasted Seeds Mix | 200 g | 189 | 249 | https://www.yasvik.com/product/roasted-seed-mix |
 | Roasted Seeds Mix | 500 g | 449 | 589 | https://www.yasvik.com/product/roasted-seed-mix |
 | Roasted Seeds Mix | 100 g | 99 | 129 | https://www.yasvik.com/product/roasted-seed-mix |
 | Roasted Seeds Mix | 1kg | 889 | 1159 | https://www.yasvik.com/product/roasted-seed-mix |
-| Sabja Seeds | 100 g | 79 | 119 | https://www.yasvik.com/product/sabja-seeds |
-| Sabja Seeds | 200 g | 139 | 209 | https://www.yasvik.com/product/sabja-seeds |
-| Sabja Seeds | 500 g | 339 | 509 | https://www.yasvik.com/product/sabja-seeds |
 | Sabudana | 100 g | 19 |  | https://www.yasvik.com/product/sabudana |
 | Sabudana | 250 g | 39 | 49 | https://www.yasvik.com/product/sabudana |
 | Sabudana | 500 g | 59 | 69 | https://www.yasvik.com/product/sabudana |
@@ -499,12 +451,6 @@ Canonical site: https://www.yasvik.com
 | Soya Papad (Small) | 250 g | 109 | 169 | https://www.yasvik.com/product/soya-papad-small-d3olx |
 | Soya Papad (Small) | 500 g | 219 | 329 | https://www.yasvik.com/product/soya-papad-small-d3olx |
 | Soya Papad (Small) | 1 kg | 409 | 619 | https://www.yasvik.com/product/soya-papad-small-d3olx |
-| Split Moong Dal with Skin | 500 g | 79 | 99 | https://www.yasvik.com/product/split-moong-dal-with-skin |
-| Split Moong Dal with Skin | 1 kg | 129 | 159 | https://www.yasvik.com/product/split-moong-dal-with-skin |
-| Split Moong Dal with Skin | 2 kg | 239 | 299 | https://www.yasvik.com/product/split-moong-dal-with-skin |
-| Split Urad Dal with Skin | 500 g | 89 | 109 | https://www.yasvik.com/product/split-urad-dal-with-skin |
-| Split Urad Dal with Skin | 1 kg | 169 | 199 | https://www.yasvik.com/product/split-urad-dal-with-skin |
-| Split Urad Dal with Skin | 2 kg | 319 | 369 | https://www.yasvik.com/product/split-urad-dal-with-skin |
 | Sunflower Seeds | 100 g | 49 | 59 | https://www.yasvik.com/product/sunflower-seeds |
 | Sunflower Seeds | 200 g | 79 | 99 | https://www.yasvik.com/product/sunflower-seeds |
 | Sunflower Seeds | 250 g | 99 | 119 | https://www.yasvik.com/product/sunflower-seeds |
@@ -522,18 +468,9 @@ Canonical site: https://www.yasvik.com
 | Tomato Pickle | 250 g | 129 | 199 | https://www.yasvik.com/product/tomato-pickle |
 | Tomato Pickle | 350 g | 179 | 269 | https://www.yasvik.com/product/tomato-pickle |
 | Tomato Pickle | 500 g | 239 | 359 | https://www.yasvik.com/product/tomato-pickle |
-| Toor Dal | 500 g | 79 | 99 | https://www.yasvik.com/product/toor-dal |
-| Toor Dal | 1 kg | 139 | 169 | https://www.yasvik.com/product/toor-dal |
-| Toor Dal | 2 kg | 279 | 329 | https://www.yasvik.com/product/toor-dal |
 | Tulsi Honey | 250 g | 229 | 349 | https://www.yasvik.com/product/tulsi-honey-819n8 |
 | Tulsi Honey | 500 g | 439 | 659 | https://www.yasvik.com/product/tulsi-honey-819n8 |
 | Tulsi Honey | 1 kg | 819 | 1229 | https://www.yasvik.com/product/tulsi-honey-819n8 |
-| Unpolished Moong Dal | 500 g | 139 | 179 | https://www.yasvik.com/product/unpolished-moong-dal |
-| Unpolished Moong Dal | 1 kg | 249 | 309 | https://www.yasvik.com/product/unpolished-moong-dal |
-| Unpolished Moong Dal | 2 kg | 489 | 599 | https://www.yasvik.com/product/unpolished-moong-dal |
-| Unpolished Toor Dal | 500 g | 79 | 99 | https://www.yasvik.com/product/unpolished-toor-dal |
-| Unpolished Toor Dal | 1 kg | 129 | 159 | https://www.yasvik.com/product/unpolished-toor-dal |
-| Unpolished Toor Dal | 2 kg | 249 | 309 | https://www.yasvik.com/product/unpolished-toor-dal |
 | Walnut Kernels | 50 g | 89 | 119 | https://www.yasvik.com/product/walnuts |
 | Walnut Kernels | 100 g | 179 | 239 | https://www.yasvik.com/product/walnuts |
 | Walnut Kernels | 250 g | 439 | 579 | https://www.yasvik.com/product/walnuts |
@@ -544,18 +481,6 @@ Canonical site: https://www.yasvik.com
 | Watermelon Seeds | 250 g | 179 | 239 | https://www.yasvik.com/product/watermelon-seeds |
 | Watermelon Seeds | 500 g | 359 | 469 | https://www.yasvik.com/product/watermelon-seeds |
 | Watermelon Seeds | 1 kg | 699 | 909 | https://www.yasvik.com/product/watermelon-seeds |
-| White Peas | 500 g | 49 | 59 | https://www.yasvik.com/product/white-peas |
-| White Peas | 1 kg | 89 | 109 | https://www.yasvik.com/product/white-peas |
-| White Peas | 2 kg | 189 | 219 | https://www.yasvik.com/product/white-peas |
-| White Rajma | 500 g | 79 | 89 | https://www.yasvik.com/product/white-rajma |
-| White Rajma | 1 kg | 149 | 179 | https://www.yasvik.com/product/white-rajma |
-| White Rajma | 2 kg | 309 | 349 | https://www.yasvik.com/product/white-rajma |
-| White Sesame Seeds | 100 g | 99 | 149 | https://www.yasvik.com/product/white-sesame-seeds |
-| White Sesame Seeds | 200 g | 169 | 259 | https://www.yasvik.com/product/white-sesame-seeds |
-| White Sesame Seeds | 250 g | 209 | 319 | https://www.yasvik.com/product/white-sesame-seeds |
-| White Sesame Seeds | 500 g | 399 | 599 | https://www.yasvik.com/product/white-sesame-seeds |
-| Whole Green Gram | 1 kg | 129 | 159 | https://www.yasvik.com/product/whole-green-gram |
-| Whole Green Gram | 2 kg | 239 | 299 | https://www.yasvik.com/product/whole-green-gram |
 | Yasvik 12 Superfoods Combo | pack | 899 |  | https://www.yasvik.com/product/yasvik-twelve-superfoods-combo |
 | Yasvik 17 Item Discovery | pack | 999 |  | https://www.yasvik.com/product/yasvik-17-item-discovery-box |
 | Yasvik 2.2kg Family Combo | pack | 1499 |  | https://www.yasvik.com/product/yasvik-family-dry-fruit-seeds-combo |
@@ -564,7 +489,6 @@ Canonical site: https://www.yasvik.com
 | Yasvik 4kg Grand Family Combo | pack | 2999 |  | https://www.yasvik.com/product/yasvik-grand-family-combo |
 | Yasvik 7 Superfoods Combo | pack | 699 |  | https://www.yasvik.com/product/yasvik-seven-superfoods-combo |
 | Yasvik Five Dry Fruits Combo | pack | 899 |  | https://www.yasvik.com/product/yasvik-five-dry-fruits-combo |
-| Yasvik Mini Chikki | pack | 20 |  | https://www.yasvik.com/product/yasvik-mini-chikki |
 
 ## Full machine-readable feed
 - JSON: https://www.yasvik.com/catalog/llm-prices.json
