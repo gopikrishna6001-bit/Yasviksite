@@ -9,9 +9,9 @@ export const PUBLIC_NAV_GROUPS = [
 /** Primary drawer + header destinations for the current retail build. */
 export const DRAWER_PRIMARY_ITEMS = [
   { key: 'shop_all', label: 'Shop', path: '/shop' },
-  { key: 'our_roots', label: 'Our Roots', path: '/our-roots' },
-  { key: 'stories', label: 'Stories', path: '/stories' },
-  { key: 'contact', label: 'Contact', path: '/contact' },
+  { key: 'vethiki', label: 'Vethiki Finds', path: '/#vethiki' },
+  { key: 'our_roots', label: 'Our Story', path: '/our-roots' },
+  { key: 'store', label: 'Visit Store', path: '/store' },
 ];
 
 export const PUBLIC_NAV_ITEMS = [
