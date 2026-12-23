@@ -11,7 +11,7 @@ const mediaBase = 'https://media.yasvik.com';
 
 async function fetchPublishedProducts() {
   const snapshot = await loadPublicSnapshotWithFallback();
-  const products = (snapshot.data?.products || []).filter((row) => row?.is_published);
+  const products = (snapshot.data?.products || []).filter((row) => row?.is_published && row?.sell_online !== false);
   if (!Array.isArray(products) || products.length === 0) return [];
   const imageRows = snapshot.data?.product_images || [];
 
