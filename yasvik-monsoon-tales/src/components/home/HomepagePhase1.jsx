@@ -135,7 +135,7 @@ function FavouriteCard({ product }) {
             unit: pack,
             sku: variant?.sku || product.sku,
           }, variant)}
-          className="mt-auto inline-flex min-h-11 items-center justify-center bg-deep-forest px-4 font-inter text-sm font-bold text-warm-cream disabled:opacity-50"
+          className="mt-auto inline-flex min-h-11 self-start items-center justify-center bg-deep-forest px-4 font-inter text-sm font-bold text-warm-cream disabled:opacity-50"
         >
           Add
         </button>
@@ -204,7 +204,7 @@ function HomeCombos() {
         <div className="mt-4 grid gap-3 md:grid-cols-2">
           {(boxes.length ? boxes : combos).slice(0, 4).map((combo) => {
             const title = combo.title || combo.name || 'Yasvik combo';
-            const price = Number(combo.price);
+            const price = Number(combo.combo_price ?? combo.price);
             return (
               <Link key={combo.id} to={getProductPath(combo)} className="border border-soft-border bg-white p-4">
                 <h3 className="font-cormorant text-xl font-semibold text-deep-forest">{title}</h3>
