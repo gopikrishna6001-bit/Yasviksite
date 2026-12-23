@@ -4,6 +4,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 
 const root = process.cwd();
 
@@ -34,8 +35,18 @@ function resolve(key) {
   return '';
 }
 
-const url = resolve('VITE_SUPABASE_URL') || resolve('SUPABASE_URL');
-const anon = resolve('VITE_SUPABASE_ANON_KEY');
+let url = resolve('VITE_SUPABASE_URL') || resolve('SUPABASE_URL');
+let anon = resolve('VITE_SUPABASE_ANON_KEY');
+if ((!url || !anon) && process.env.CF_PAGES) {
+  const loaded = spawnSync(process.execPath, ['scripts/load-public-build-env.mjs'], {
+    cwd: root,
+    stdio: 'inherit',
+  });
+  if (loaded.status === 0) {
+    url = resolve('VITE_SUPABASE_URL') || resolve('SUPABASE_URL');
+    anon = resolve('VITE_SUPABASE_ANON_KEY');
+  }
+}
 const isCi = Boolean(process.env.CF_PAGES || process.env.CI);
 
 if (!url || !anon) {

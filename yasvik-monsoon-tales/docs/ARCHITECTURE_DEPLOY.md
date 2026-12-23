@@ -8,9 +8,11 @@ Production code lives on `2026-06-16-wu13`. `main` is unrelated legacy history a
 - Worker `yasvik-app-api` is deployed manually with `npm run deploy:worker`.
 - Custom domain `www.yasvik.com` stays on the current Pages project until the owner approves a cutover.
 
-## Proposed Git-integrated Pages project
+## Git-integrated Pages project
 
-Create a new Pages project. Do not reuse `yasvik`.
+`yasvik-git` is the Git-integrated preview project. Do not reuse `yasvik`. `www.yasvik.com` stays on Direct Upload project `yasvik` until the owner approves cutover.
+
+The committed `wrangler.toml` names `yasvik-git` and includes `pages_build_output_dir`, so Pages treats that file as the deploy config. Dashboard build variables are stored on `yasvik-git`, but this Wrangler file is the source of truth and does not inject them into the build. The Cloudflare Pages build therefore loads the public storefront Supabase URL and anon key from the live `yasvik.pages.dev` bundle when those values are missing. Direct Upload still copies `wrangler.pages.toml`, which keeps project name `yasvik`.
 
 | Setting | Value |
 | --- | --- |
@@ -21,7 +23,7 @@ Create a new Pages project. Do not reuse `yasvik`.
 | Build output | `dist` |
 | Build env | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` |
 
-Test only on the new project's `*.pages.dev` URL. Do not attach `www.yasvik.com` until the owner approves cutover.
+Test only on `yasvik-git.pages.dev` and its preview URLs. Do not attach `www.yasvik.com` until the owner approves cutover. Production-branch deployments on `yasvik-git` stay paused until the build fix is on `2026-06-16-wu13`.
 
 ### Cutover and rollback
 
