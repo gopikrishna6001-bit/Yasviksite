@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { Suspense, useState, useMemo, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import SideDrawerNav from './SideDrawerNav';
@@ -42,6 +42,10 @@ export default function AppLayout() {
   };
   const openMenu = () => setNavOpen(true);
 
+  useEffect(() => {
+    setNavOpen(false);
+  }, [location.pathname, location.hash]);
+
   const noFooterRoutes = ['/checkout'];
   const showFooter = !noFooterRoutes.some((path) => location.pathname.startsWith(path));
   const noFloatingCartRoutes = ['/login', '/register', '/checkout', '/profile', '/contact'];
@@ -59,7 +63,9 @@ export default function AppLayout() {
       >
         <AnimatePresence mode="wait">
           <PageTransition key={location.pathname}>
-            <Outlet context={{ openCart, openSearch, openMenu }} />
+            <Suspense fallback={<div className="min-h-[40vh] bg-warm-cream" />}>
+              <Outlet context={{ openCart, openSearch, openMenu }} />
+            </Suspense>
           </PageTransition>
         </AnimatePresence>
       </main>
@@ -83,7 +89,7 @@ export default function AppLayout() {
           <BottomNav onCartOpen={openCart} />
         </div>
       )}
-      {!location.pathname.startsWith('/admin') && <WhatsAppButton />}
+      {!location.pathname.startsWith('/admin') && location.pathname !== '/' && <WhatsAppButton />}
     </div>
   );
 }

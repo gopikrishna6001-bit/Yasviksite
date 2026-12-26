@@ -93,13 +93,6 @@ function productPack(product) {
   return variant?.label || product?.unit || product?.weight || product?.pack_size || '';
 }
 
-function whySelected(product) {
-  const text = String(product?.short_description || product?.category_name || '').trim();
-  if (!text) return '';
-  const sentence = text.split(/(?<=\.)\s/)[0];
-  return sentence.length > 120 ? `${sentence.slice(0, 117).trim()}…` : sentence;
-}
-
 function reviewText(text) {
   return String(text || '')
     .replace('reminded me my childhood', 'reminded me of my childhood')
@@ -125,7 +118,8 @@ function FavouriteCard({ product }) {
   const price = productPrice(product);
   const pack = productPack(product);
   const image = productPrimaryImageUrl(product, variant);
-  const why = whySelected(product);
+  const why = String(product?.category_name || '').trim();
+  const comboPack = formatNetWeightLabel(product?.bundle_net_weight_g);
 
   return (
     <article className="flex h-full flex-col border border-soft-border bg-white">
@@ -149,17 +143,17 @@ function FavouriteCard({ product }) {
           <Link to={getProductPath(product)}>{title}</Link>
         </h3>
         {why ? <p className="mt-1 font-inter text-xs leading-5 text-deep-forest/80 sm:text-sm">{why}</p> : null}
-        {pack ? <p className="mt-2 font-inter text-sm text-deep-forest">{pack}</p> : null}
+        {(pack || comboPack) ? <p className="mt-2 font-inter text-sm text-deep-forest">{pack || comboPack}</p> : null}
         {price != null ? <p className="mt-1 font-inter text-base font-bold text-deep-forest">₹{price}</p> : null}
         <button
           type="button"
-          disabled={storeOffline || !variant}
+          disabled={storeOffline || price == null}
           onClick={() => addItem({
             id: product.id,
             title,
             price: price || 0,
             hero_image: variant?.image_url || product.hero_image || product.featured_image_url || product.image_url,
-            unit: pack,
+            unit: pack || comboPack,
             sku: variant?.sku || product.sku,
           }, variant)}
           className="mt-auto inline-flex min-h-11 w-full items-center justify-center bg-deep-forest px-4 font-inter text-sm font-bold text-warm-cream disabled:opacity-50"
@@ -222,7 +216,7 @@ function HomeCombos() {
             const price = Number(product.price);
             const pack = formatNetWeightLabel(product.bundle_net_weight_g || bundle.total_net_weight_g);
             const contents = bundleContents(bundle);
-            const image = productPrimaryImageUrl(product);
+            const image = productPrimaryImageUrl(product) || productPrimaryImageUrl(bundle.products?.[0] || {});
             const choice = getDefaultOptionChoice(bundle);
             const comboKey = choice ? getComboCartKey(product.id, choice) : null;
             return (
@@ -289,7 +283,7 @@ export default function HomepagePhase1({
           />
         ) : null}
         <div className="absolute inset-0 bg-gradient-to-t from-deep-forest via-deep-forest/55 to-deep-forest/10" />
-        <div className="relative z-10 mx-auto flex min-h-[min(88svh,720px)] max-w-[1400px] flex-col justify-end px-4 pb-8 pt-24 md:min-h-[min(78vh,680px)] md:justify-center md:px-8">
+        <div className="relative z-10 mx-auto flex min-h-[min(88svh,720px)] max-w-[1400px] flex-col justify-end px-4 pb-28 pt-16 md:min-h-[min(78vh,680px)] md:justify-center md:px-8 md:pb-10">
           <p className="font-inter text-xs font-bold uppercase tracking-[0.16em] text-warm-cream">Yasvik · Hyderabad · Vethiki hunt</p>
           <h1 className="mt-3 font-cormorant text-4xl font-semibold leading-[1.05] text-warm-cream md:text-6xl">
             Better Food.
@@ -305,13 +299,6 @@ export default function HomepagePhase1({
             {heroPrice != null ? ` · ₹${heroPrice}` : ''}
             . Collected from Kurmagram, a Vedic village in Srikakulam.
           </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {HERO_CHIPS.map((chip) => (
-              <Link key={chip.href} to={chip.href} className="border border-warm-cream/70 px-3 py-2 font-inter text-xs font-bold text-warm-cream">
-                {chip.label}
-              </Link>
-            ))}
-          </div>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             <a href="#favourites" className="inline-flex min-h-11 items-center justify-center bg-warm-cream px-5 font-inter text-sm font-bold text-deep-forest">
               Shop favourites
@@ -323,6 +310,13 @@ export default function HomepagePhase1({
           <p className="mt-4 max-w-xl font-inter text-sm leading-6 text-warm-cream">
             Chanda Nagar store is open. Kondapur is opening soon. {DELIVERY_OFFER_LINE}. Delivery across Hyderabad.
           </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {HERO_CHIPS.map((chip) => (
+              <Link key={chip.href} to={chip.href} className="border border-warm-cream/70 px-3 py-2 font-inter text-xs font-bold text-warm-cream">
+                {chip.label}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -334,7 +328,6 @@ export default function HomepagePhase1({
             <span className="mt-1 block">{STORE_HOURS}</span>
           </p>
           <p>FSSAI Lic. No. {YASVIK_FSSAI_LICENSE}</p>
-          <p>Google rating and review count: [owner to confirm]</p>
         </div>
       </section>
 
@@ -346,7 +339,7 @@ export default function HomepagePhase1({
             ) : null}
           </div>
           <div>
-            <p className="font-inter text-xs font-bold uppercase tracking-[0.16em] text-deep-forest/70">Vethiki Find No. 1 candidate</p>
+            <p className="font-inter text-xs font-bold uppercase tracking-[0.16em] text-deep-forest/70">Vethiki Find</p>
             <h2 className="mt-2 font-cormorant text-3xl font-semibold text-deep-forest md:text-4xl">{heroTitle}</h2>
             <p className="mt-3 max-w-2xl font-inter text-base leading-7 text-deep-forest">
               Handpound Mysore Mallige rice, collected from Kurmagram, a Vedic village in Srikakulam. The catalogue describes a satisfying, slightly chewy bite after cooking.
@@ -399,7 +392,7 @@ export default function HomepagePhase1({
               ))}
             </div>
           ) : favourites.length ? (
-            <div className="mt-6 grid grid-cols-2 gap-3 pr-14 sm:gap-4 md:pr-0 lg:grid-cols-4">
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
               {favourites.map((product) => <FavouriteCard key={product.id} product={product} />)}
             </div>
           ) : null}

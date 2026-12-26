@@ -225,6 +225,15 @@ export default function SmartSearchSheet({ open, onClose }) {
     return () => { document.body.style.overflow = ''; };
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
   const handleClose = () => onClose();
   const selectSuggestion = (s) => {
     setQuery(s);
@@ -400,7 +409,7 @@ export default function SmartSearchSheet({ open, onClose }) {
                           label={p.title}
                           meta={[getProductTeluguName(p), `₹${p.price}${p.unit ? ` · ${p.unit}` : ''}`].filter(Boolean).join(' · ')}
                           image={p.hero_image}
-                          tag={p.short_description}
+                          tag={/position it as/i.test(p.short_description || '') ? '' : p.short_description}
                           onClose={handleClose}
                         />
                       ))}

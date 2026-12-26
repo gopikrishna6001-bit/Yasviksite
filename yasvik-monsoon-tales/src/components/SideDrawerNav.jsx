@@ -143,7 +143,6 @@ export default function SideDrawerNav({ open, onClose, onCartOpen }) {
                     active={isActivePath(pathname, item.path)}
                   />
                 ))}
-                <DrawerRow to="/wishlist" label="Wishlist" onClose={onClose} active={pathname.startsWith('/wishlist')} />
                 <button
                   type="button"
                   onClick={() => {
