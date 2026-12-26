@@ -1,13 +1,12 @@
 import { lazy, Suspense } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import HomepagePhase1 from '@/components/home/HomepagePhase1';
-import { fetchStableHomeFavourites } from '@/lib/homeBestSellers';
+import { fetchFixedHomeFavourites, fetchHomeHeroProduct } from '@/lib/homeBestSellers';
 import { useAllActiveCategories } from '@/hooks/useStorefrontCategories';
 import { isEditorialStorefrontPublicEnabled } from '@/lib/editorialStorefront';
 import {
   fetchAllAppSettings,
   getCachedSetting,
-  resolveSettingsMap,
   SETTINGS_QUERY_KEYS,
 } from '@/services/settingsService';
 
@@ -25,10 +24,14 @@ function LegacyHome() {
     staleTime: 10 * 60 * 1000,
   });
   const { data: categories = [] } = useAllActiveCategories();
-  const { data: favourites = [] } = useQuery({
-    queryKey: ['home-favourites', resolveSettingsMap(settings).home_best_sellers],
-    queryFn: () => fetchStableHomeFavourites({ settings, limit: 12 }),
-    enabled: settingsFetched,
+  const { data: favourites = [], isFetched: favouritesFetched } = useQuery({
+    queryKey: ['home-favourites-fixed'],
+    queryFn: fetchFixedHomeFavourites,
+    staleTime: 10 * 60 * 1000,
+  });
+  const { data: heroProduct = null, isFetched: heroFetched } = useQuery({
+    queryKey: ['home-hero-mallige'],
+    queryFn: fetchHomeHeroProduct,
     staleTime: 10 * 60 * 1000,
   });
   const categoryNameById = new Map(categories.map((category) => [category.id, category.name || category.emotional_title]));
@@ -37,7 +40,16 @@ function LegacyHome() {
     category_name: product.category_name || categoryNameById.get(product.category_id) || '',
   }));
 
-  return <HomepagePhase1 products={namedFavourites} settings={settings} />;
+  return (
+    <HomepagePhase1
+      products={namedFavourites}
+      favouritesReady={favouritesFetched}
+      heroProduct={heroProduct}
+      heroReady={heroFetched}
+      settings={settings}
+      settingsReady={settingsFetched}
+    />
+  );
 }
 
 /**

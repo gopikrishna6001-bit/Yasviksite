@@ -98,7 +98,7 @@ export default function SiteHeader({ onMenuOpen, onCartOpen, onSearchOpen }) {
     <header className="fixed inset-x-0 top-0 z-50 bg-white shadow-[0_1px_0_rgba(31,61,43,0.06)]">
       <div className="border-b border-deep-forest/10 bg-deep-forest text-warm-cream">
         <p className="mx-auto flex h-8 max-w-[1400px] items-center overflow-x-auto px-4 font-inter text-[11px] font-medium text-warm-cream md:h-9 md:justify-center md:px-6 md:text-xs">
-          Hyderabad · Chanda Nagar · Kondapur opening soon · Free store pickup · Home delivery from ₹499
+          Hyderabad · Chanda Nagar · Kondapur opening soon · Free store pickup · Home delivery from ₹499, charges extra
         </p>
       </div>
 

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, LockKeyhole, PackageSearch, User, X } from 'lucide-react';
@@ -9,6 +9,7 @@ import { useStorefrontCategories } from '@/hooks/useStorefrontCategories';
 import { pageSettings as pageSettingsApi } from '@/services/api';
 import { useAuth } from '@/lib/AuthContext';
 import { getDrawerNavSections } from '@/config/publicNavigation';
+import { YASVIK_WHATSAPP_NUMBER } from '@/lib/storeLocation';
 
 const drawerVariants = {
   hidden: { x: '-100%' },
@@ -64,10 +65,21 @@ function AccountRow({ item, onClose }) {
   );
 }
 
-export default function SideDrawerNav({ open, onClose }) {
+export default function SideDrawerNav({ open, onClose, onCartOpen }) {
   const { isAuthenticated } = useAuth();
   const { pathname } = useLocation();
   const [categoriesOpen, setCategoriesOpen] = useState(false);
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    closeRef.current?.focus();
+    const onKey = (event) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
 
   const { data: categories = [] } = useStorefrontCategories();
 
@@ -110,6 +122,7 @@ export default function SideDrawerNav({ open, onClose }) {
                 <YasvikLogo variant="horizontal" imageClassName="h-8 w-auto" />
               </Link>
               <button
+                ref={closeRef}
                 type="button"
                 onClick={onClose}
                 aria-label="Close menu"
@@ -130,6 +143,26 @@ export default function SideDrawerNav({ open, onClose }) {
                     active={isActivePath(pathname, item.path)}
                   />
                 ))}
+                <DrawerRow to="/wishlist" label="Wishlist" onClose={onClose} active={pathname.startsWith('/wishlist')} />
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onCartOpen?.();
+                  }}
+                  className="flex min-h-[3rem] w-full items-center border-b border-soft-border/70 px-5 text-left font-inter text-[15px] font-semibold text-deep-forest/85"
+                >
+                  Cart
+                </button>
+                <a
+                  href={`https://wa.me/${YASVIK_WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi Yasvik, I want to order. Please help me choose.')}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={onClose}
+                  className="flex min-h-[3rem] items-center border-b border-soft-border/70 px-5 font-inter text-[15px] font-semibold text-deep-forest/85"
+                >
+                  WhatsApp
+                </a>
               </div>
 
               <div className="border-t border-soft-border/80">

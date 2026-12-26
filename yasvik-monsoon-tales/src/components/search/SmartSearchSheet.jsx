@@ -241,7 +241,7 @@ export default function SmartSearchSheet({ open, onClose }) {
   const matchesAnyToken = (value = '') => searchTokens.some((token) => String(value).toLowerCase().includes(token));
 
   // Live results
-  const { data: products = [] } = useQuery({
+  const { data: products = [], isFetching: productsFetching } = useQuery({
     queryKey: ['ss-products', debouncedQuery],
     queryFn: async () => productsApi.listPublished('sort_order', 500),
     enabled,
@@ -374,7 +374,13 @@ export default function SmartSearchSheet({ open, onClose }) {
                   transition={{ duration: 0.2 }}
                   className="overflow-y-auto flex-1 pb-8"
                 >
-                  {!hasResults && (
+                  {!hasResults && productsFetching && (
+                    <div className="px-6 py-16 text-center">
+                      <p className="font-inter text-sm text-deep-forest">Searching…</p>
+                    </div>
+                  )}
+
+                  {!hasResults && !productsFetching && (
                     <div className="py-16 text-center px-6">
                       <p className="font-cormorant text-2xl text-rain-cloud/25 italic font-light">
                         Nothing found for "{debouncedQuery}"

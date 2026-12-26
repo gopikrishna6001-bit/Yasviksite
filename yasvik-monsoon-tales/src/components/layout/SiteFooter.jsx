@@ -13,6 +13,8 @@ import {
   YASVIK_SUPPORT_PHONE_TEL,
   YASVIK_WHATSAPP_NUMBER,
 } from '@/lib/storeLocation';
+import { DELIVERY_OFFER_LINE } from '@/lib/commerceCopy';
+import { YASVIK_FSSAI_LICENSE } from '@/lib/yasvikSeznikLabelLayout';
 import { FOOTER_SEO_DESCRIPTION } from '@/lib/seoEntity';
 
 const FOOTER_COLUMNS = [
@@ -28,7 +30,7 @@ const FOOTER_COLUMNS = [
     title: 'Yasvik',
     links: [
       { label: 'About', path: '/about' },
-      { label: 'Our Roots', path: '/our-roots' },
+      { label: 'Our Story', path: '/our-roots' },
       { label: 'Stories', path: '/stories' },
       { label: 'Contact', path: '/contact' },
     ],
@@ -133,10 +135,14 @@ export default function SiteFooter() {
           <address className="mt-2 not-italic font-inter text-sm leading-6 text-warm-cream/80">
             {YASVIK_STORE_ADDRESS_LINES.map((line) => <span key={line} className="block">{line}</span>)}
           </address>
+          <p className="mt-2 font-inter text-sm text-warm-cream">{store.hoursText || '9:00 AM – 9:00 PM · Open daily'}</p>
+          <p className="mt-1 font-inter text-sm text-warm-cream">FSSAI Lic. No. {YASVIK_FSSAI_LICENSE}</p>
+          <p className="mt-1 font-inter text-sm leading-6 text-warm-cream">{DELIVERY_OFFER_LINE}</p>
           <div className="mt-3 flex flex-wrap gap-4 font-inter text-sm font-bold">
             <a href={`tel:${store.phoneTel || YASVIK_SUPPORT_PHONE_TEL}`} className="underline underline-offset-4">{store.phoneDisplay || YASVIK_SUPPORT_PHONE_DISPLAY}</a>
             <a href={`https://wa.me/${YASVIK_WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" className="underline underline-offset-4">WhatsApp</a>
             <Link to="/store" className="underline underline-offset-4">Store and map</Link>
+            <Link to="/our-roots" className="underline underline-offset-4">Our Story</Link>
             <Link to="/profile#orders" className="underline underline-offset-4">Orders</Link>
           </div>
         </div>
@@ -224,7 +230,7 @@ export default function SiteFooter() {
 
         <div className="mt-8 space-y-2 border-t border-warm-cream/10 pt-6 text-center md:text-left">
           <p className="font-inter text-[10px] tracking-wide text-warm-cream/45 md:text-[11px]">
-            © {new Date().getFullYear()} Yasvik Foods · FSSAI licensed
+            © {new Date().getFullYear()} Yasvik Foods · FSSAI Lic. No. {YASVIK_FSSAI_LICENSE}
           </p>
           <p className="font-inter text-[10px] text-warm-cream/35">{RETAIL.copy.trustFooter}</p>
         </div>

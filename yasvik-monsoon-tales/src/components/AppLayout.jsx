@@ -66,7 +66,7 @@ export default function AppLayout() {
 
       {showFooter && <SiteFooter />}
 
-      <SideDrawerNav open={navOpen} onClose={() => setNavOpen(false)} />
+      <SideDrawerNav open={navOpen} onClose={() => setNavOpen(false)} onCartOpen={openCart} />
 
       {showFloatingCart && (
         <div className="hidden md:block">

@@ -7,6 +7,24 @@ import { fetchAllAppSettings, resolveSetting } from '@/services/settingsService'
 
 export const HOME_BEST_SELLERS_SETTING_KEY = 'home_best_sellers';
 
+/** Fixed homepage favourites. Order does not follow live sales or featured flags. */
+export const HOME_FAVOURITE_SLUGS = [
+  'organic-foxtail-millet',
+  'organic-foxtail-millet-flour',
+  'organic-ragi-flour',
+  'organic-foxtail-millet-flakes',
+  'organic-multi-millet-dosa-mix',
+  'organic-sprouted-ragi-malt',
+  'organic-foxtail-millet-noodles',
+  'organic-kattuyanam-rice',
+  'organic-black-rice',
+  'cow-ghee',
+  'cold-pressed-groundnut-oil',
+  'yasvik-17-item-discovery-box',
+];
+
+export const HOME_HERO_SLUG = 'handpound-dampudu-biyyam';
+
 // Sales ranking only counts as "reliable" when at least this many distinct
 // products sold in the window; otherwise fall back to curated picks.
 export const POPULAR_SALES_MIN_PRODUCTS = 4;
@@ -181,4 +199,26 @@ export async function fetchStableHomeFavourites({ settings = null, limit = 12 } 
 
 export function variantOptionsForProduct(product = {}) {
   return listSellableVariants(product);
+}
+
+async function fetchPublishedProductsBySlugs(slugs = []) {
+  const wanted = [...new Set(slugs.map((slug) => String(slug || '').trim()).filter(Boolean))];
+  if (!wanted.length) return [];
+  const rows = filterOnlineProducts(await appClient.entities.Product.filter(
+    { is_published: true, sell_online: true, slug: wanted },
+    'sort_order',
+    wanted.length,
+  ));
+  const bySlug = new Map(rows.map((row) => [row.slug, row]));
+  return wanted.map((slug) => bySlug.get(slug)).filter(Boolean);
+}
+
+/** Homepage favourites stay the same 12 products, in this order, on every load. */
+export async function fetchFixedHomeFavourites() {
+  return fetchPublishedProductsBySlugs(HOME_FAVOURITE_SLUGS);
+}
+
+export async function fetchHomeHeroProduct() {
+  const [product] = await fetchPublishedProductsBySlugs([HOME_HERO_SLUG]);
+  return product || null;
 }
