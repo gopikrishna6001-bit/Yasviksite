@@ -326,7 +326,7 @@ export default function CartDrawer({ open, onClose }) {
                     <p className="mt-1 font-inter text-[10px] text-deep-forest/70">
                       {totalPrice < MIN_DELIVERY_ORDER_RS
                         ? `Add ₹${Math.ceil(MIN_DELIVERY_ORDER_RS - totalPrice)} more for home delivery · or pick up free at our store`
-                        : 'Home delivery is available. Delivery charges are extra.'}
+                        : 'Home delivery across Hyderabad is available. Delivery charges are extra. Delivery time is confirmed when the order is arranged.'}
                     </p>
                   </div>
                 </div>

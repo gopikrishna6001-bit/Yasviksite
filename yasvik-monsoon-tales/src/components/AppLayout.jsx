@@ -89,7 +89,7 @@ export default function AppLayout() {
           <BottomNav onCartOpen={openCart} />
         </div>
       )}
-      {!location.pathname.startsWith('/admin') && location.pathname !== '/' && <WhatsAppButton />}
+      {!location.pathname.startsWith('/admin') && location.pathname !== '/' && location.pathname !== '/our-roots' && <WhatsAppButton />}
     </div>
   );
 }

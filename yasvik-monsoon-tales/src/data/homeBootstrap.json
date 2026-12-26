@@ -1,0 +1,600 @@
+{
+  "products": [
+    {
+      "id": "130cdfbf-ee5b-4650-bb24-09b17c162cad",
+      "name": "Handpound mysore mallige rice",
+      "slug": "handpound-dampudu-biyyam",
+      "price": 189,
+      "featured_image_url": "https://media.yasvik.com/media-assets/categories/yasvik-rice-millets-and-grains-cover-2.webp",
+      "short_description": "Hand pound (dampudu) rice is highly nutritious because it retains its bran and germ layers. This preserves essential nutrients, including fiber, B-vitamins, and antioxidants.",
+      "category_id": "ce0f3f12-0e1c-4969-a3c8-3f781c7e8d4e",
+      "quick_variants": [
+        {
+          "sku": "__yasvik_pricing__",
+          "label": "__yasvik_pricing__",
+          "notes": "{\"selling_price_per_kg\":\"189\",\"store_selling_price_per_kg\":\"189\",\"purchase_rate_per_kg\":\"140\",\"pricing_band\":\"mid\",\"store_tier\":\"mid\",\"web_tier\":\"mid\",\"use_web_override\":false,\"use_store_override\":false,\"price_inflate_percent\":\"100\",\"store_price_inflate_percent\":\"\",\"small_pack_margin_rs\":\"\",\"pack_charm_mode\":null,\"pack_margins\":{\"1 kg\":\"25\",\"2 kg\":\"25\",\"5 kg\":\"25\"},\"pack_packaging_rs\":{\"1 kg\":\"5\",\"2 kg\":\"5\",\"5 kg\":\"10\"},\"pack_price_overrides\":{},\"benchmark_source\":\"\",\"benchmark_handle\":\"\",\"benchmark_url\":\"\",\"benchmark_synced_at\":\"\",\"benchmark_price_locked\":false}"
+        },
+        {
+          "sku": "YAS-023-1KG",
+          "label": "1 kg",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 189,
+          "stock": 0,
+          "pack_kg": 1,
+          "image_url": "",
+          "image_urls": [],
+          "compare_price": 379
+        },
+        {
+          "sku": "YAS-023-2KG",
+          "label": "2 kg",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 359,
+          "stock": 0,
+          "pack_kg": 2,
+          "image_url": "",
+          "image_urls": [],
+          "compare_price": 719
+        },
+        {
+          "sku": "YAS-023-5KG",
+          "label": "5 kg",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 889,
+          "stock": 0,
+          "pack_kg": 5,
+          "image_url": "",
+          "image_urls": [],
+          "compare_price": 1779
+        }
+      ],
+      "bundle_net_weight_g": null,
+      "storage_note": "Store in a cool, dry place in an airtight container. Protect from moisture and pests.",
+      "sku": "YAS-023",
+      "is_published": true,
+      "sell_online": true,
+      "title": "Handpound mysore mallige rice",
+      "hero_image": "https://media.yasvik.com/media-assets/categories/yasvik-rice-millets-and-grains-cover-2.webp"
+    },
+    {
+      "id": "fc540bb7-c12d-4d70-826a-ce2e2f663407",
+      "name": "Organic Foxtail Millet",
+      "slug": "organic-foxtail-millet",
+      "price": 159,
+      "featured_image_url": "https://media.yasvik.com/media-assets/products/yasvik-organic-foxtail-millet-hero.webp",
+      "short_description": "Organic Foxtail Millet is a whole-grain millet for conscious everyday cooking. It gives Yasvik a clear millet story — practical, rooted and certificate-backed, not just another loose grocery item.",
+      "category_id": "66bdaf7e-79d6-430a-88b9-56b0d0fd6529",
+      "quick_variants": [
+        {
+          "sku": "__yasvik_pricing__",
+          "label": "__yasvik_pricing__",
+          "notes": "{\"purchase_rate_per_kg\":\"90\",\"pricing_band\":\"max\",\"store_tier\":\"max\",\"web_tier\":\"max\",\"selling_price_per_kg\":\"159\",\"store_selling_price_per_kg\":\"159\",\"use_web_override\":false,\"use_store_override\":false,\"price_inflate_percent\":\"50\",\"store_price_inflate_percent\":null,\"small_pack_margin_rs\":null,\"pack_charm_mode\":\"nine\",\"pack_margins\":{\"500 g\":\"50\",\"1 kg\":\"50\"},\"pack_packaging_rs\":{\"500 g\":\"15\",\"1 kg\":\"15\"},\"pack_price_overrides\":null}"
+        },
+        {
+          "sku": "YAS-059-500-G",
+          "label": "500 g",
+          "price": 99,
+          "stock": "",
+          "pack_kg": "0.5",
+          "image_urls": [],
+          "variant_id": "01869578-d5bd-41cd-8b59-e82fa5b0dc85",
+          "compare_price": 149
+        },
+        {
+          "sku": "YAS-059-1KG",
+          "label": "1 kg",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 159,
+          "stock": 0,
+          "pack_kg": "1",
+          "image_url": "",
+          "image_urls": [],
+          "variant_id": "154472e4-95bb-408d-af28-cdbfd94cdb8c",
+          "compare_price": 239
+        }
+      ],
+      "bundle_net_weight_g": null,
+      "storage_note": "",
+      "sku": "YAS-059",
+      "is_published": true,
+      "sell_online": true,
+      "title": "Organic Foxtail Millet",
+      "hero_image": "https://media.yasvik.com/media-assets/products/yasvik-organic-foxtail-millet-hero.webp"
+    },
+    {
+      "id": "6e6486ff-edc7-4028-80f4-8e2fc75843a0",
+      "name": "Organic Foxtail Millet Flour",
+      "slug": "organic-foxtail-millet-flour",
+      "price": 139,
+      "featured_image_url": "https://media.yasvik.com/media-assets/products/yasvik-organic-foxtail-millet-flour-hero.webp",
+      "short_description": "Organic Foxtail Millet Flour is for homes trying to bring millets into daily cooking without making food complicated. Use it for dosas, rotis, millet pancakes and homemade mixes; positioned as a certified organic millet flour, not a generic commodity flour.",
+      "category_id": "8fbce91f-c958-4d87-af3e-619bdffbe2dc",
+      "quick_variants": [
+        {
+          "sku": "__yasvik_pricing__",
+          "label": "__yasvik_pricing__",
+          "notes": "{\"selling_price_per_kg\":\"139\",\"store_selling_price_per_kg\":\"139\",\"purchase_rate_per_kg\":\"98\",\"pricing_band\":\"mid\",\"store_tier\":\"mid\",\"web_tier\":\"mid\",\"use_web_override\":false,\"use_store_override\":false,\"price_inflate_percent\":\"50\",\"store_price_inflate_percent\":\"\",\"small_pack_margin_rs\":\"\",\"pack_charm_mode\":null,\"pack_margins\":{\"500g\":\"45\",\"1kg\":\"40\"},\"pack_packaging_rs\":{\"500g\":\"3\",\"1kg\":\"3\"},\"pack_price_overrides\":{},\"benchmark_source\":\"\",\"benchmark_handle\":\"\",\"benchmark_url\":\"\",\"benchmark_synced_at\":\"\",\"benchmark_price_locked\":false}"
+        },
+        {
+          "sku": "YAS-061-500G",
+          "label": "500 g",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 79,
+          "stock": 0,
+          "pack_kg": 0.5,
+          "image_url": "",
+          "image_urls": [],
+          "variant_id": "3a8fa382-292d-4963-b8c3-db4772909434",
+          "compare_price": 119
+        },
+        {
+          "sku": "YAS-061-1KG",
+          "label": "1 kg",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 139,
+          "stock": 0,
+          "pack_kg": 1,
+          "image_url": "",
+          "image_urls": [],
+          "variant_id": "880a9130-ef60-49e8-94a0-85290e6721e3",
+          "compare_price": 209
+        }
+      ],
+      "bundle_net_weight_g": null,
+      "storage_note": "",
+      "sku": "YAS-061",
+      "is_published": true,
+      "sell_online": true,
+      "title": "Organic Foxtail Millet Flour",
+      "hero_image": "https://media.yasvik.com/media-assets/products/yasvik-organic-foxtail-millet-flour-hero.webp"
+    },
+    {
+      "id": "e2075fc8-fd86-4b1b-91ee-b2be901784ca",
+      "name": "Organic Ragi Millet Flour",
+      "slug": "organic-ragi-flour",
+      "price": 119,
+      "featured_image_url": "https://media.yasvik.com/media-assets/products/yasvik-organic-ragi-flour-hero.webp",
+      "short_description": "Organic Ragi Flour is for homes trying to bring millets into daily cooking without making food complicated. Use it for ragi malt, dosa, roti, porridge and baking experiments; positioned as a certified organic millet flour, not a generic commodity flour.",
+      "category_id": "8fbce91f-c958-4d87-af3e-619bdffbe2dc",
+      "quick_variants": [
+        {
+          "sku": "__yasvik_pricing__",
+          "label": "__yasvik_pricing__",
+          "notes": "{\"selling_price_per_kg\":\"119\",\"store_selling_price_per_kg\":\"119\",\"purchase_rate_per_kg\":\"84\",\"pricing_band\":\"mid\",\"store_tier\":\"mid\",\"web_tier\":\"mid\",\"use_web_override\":false,\"use_store_override\":false,\"price_inflate_percent\":\"48\",\"store_price_inflate_percent\":\"\",\"small_pack_margin_rs\":\"\",\"pack_charm_mode\":null,\"pack_margins\":{\"500g\":\"45\",\"1kg\":\"40\"},\"pack_packaging_rs\":{\"500g\":\"3\",\"1kg\":\"3\"},\"pack_price_overrides\":{},\"benchmark_source\":\"\",\"benchmark_handle\":\"\",\"benchmark_url\":\"\",\"benchmark_synced_at\":\"\",\"benchmark_price_locked\":false}"
+        },
+        {
+          "sku": "YAS-073-500G",
+          "label": "500 g",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 69,
+          "stock": 0,
+          "pack_kg": 0.5,
+          "image_url": "",
+          "image_urls": [],
+          "variant_id": "cf7f5f92-9370-481d-9ccc-7fd173af4c17",
+          "compare_price": 99
+        },
+        {
+          "sku": "YAS-073-1KG",
+          "label": "1 kg",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 119,
+          "stock": 0,
+          "pack_kg": 1,
+          "image_url": "",
+          "image_urls": [],
+          "variant_id": "fcd7229b-7fc7-4736-b7e9-f53af346be19",
+          "compare_price": 179
+        }
+      ],
+      "bundle_net_weight_g": null,
+      "storage_note": "Transfer to an airtight container after opening. Keep away from moisture and strong-smelling items.",
+      "sku": "YAS-073",
+      "is_published": true,
+      "sell_online": true,
+      "title": "Organic Ragi Millet Flour",
+      "hero_image": "https://media.yasvik.com/media-assets/products/yasvik-organic-ragi-flour-hero.webp"
+    },
+    {
+      "id": "c8f7ac6f-bc88-40d5-aa52-d517d79de219",
+      "name": "Organic Foxtail Millet Flakes",
+      "slug": "organic-foxtail-millet-flakes",
+      "price": 49,
+      "featured_image_url": "https://media.yasvik.com/media-assets/products/yasvik-organic-foxtail-millet-flakes-hero.webp",
+      "short_description": "Organic Foxtail Millet Flakes is made for quick everyday cooking — useful for quick breakfast, poha-style recipes and snack mixes while keeping the organic millet story visible and practical.",
+      "category_id": "91a2287f-958c-418d-bf3f-f659b8206fda",
+      "quick_variants": [
+        {
+          "sku": "__yasvik_pricing__",
+          "label": "__yasvik_pricing__",
+          "notes": "{\"purchase_rate_per_kg\":\"126\",\"pricing_band\":\"max\",\"store_tier\":\"max\",\"web_tier\":\"max\",\"selling_price_per_kg\":\"196\",\"store_selling_price_per_kg\":\"196\",\"use_web_override\":false,\"use_store_override\":false,\"price_inflate_percent\":\"50\",\"store_price_inflate_percent\":null,\"small_pack_margin_rs\":null,\"pack_charm_mode\":\"nine\",\"pack_margins\":{\"250 g\":\"45\",\"500 g\":\"45\",\"150 g\":\"45\"},\"pack_packaging_rs\":null,\"pack_price_overrides\":null}"
+        },
+        {
+          "sku": "YAS-060-250-G",
+          "label": "250 g",
+          "price": 49,
+          "stock": "",
+          "pack_kg": "0.25",
+          "image_urls": [],
+          "variant_id": "6d1f5a49-7f99-4e55-b2ae-fbd2dfd3d1bd",
+          "compare_price": 79
+        },
+        {
+          "sku": "YAS-060-500G",
+          "label": "500 g",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 99,
+          "stock": 0,
+          "pack_kg": "0.5",
+          "image_url": "",
+          "image_urls": [],
+          "variant_id": "2c11f767-101b-4671-a030-d6571a3abe5b",
+          "compare_price": 149
+        },
+        {
+          "sku": "",
+          "label": "150 g",
+          "price": 29,
+          "stock": "",
+          "pack_kg": "0.15",
+          "image_urls": [],
+          "compare_price": 49
+        }
+      ],
+      "bundle_net_weight_g": null,
+      "storage_note": "",
+      "sku": "YAS-060",
+      "is_published": true,
+      "sell_online": true,
+      "title": "Organic Foxtail Millet Flakes",
+      "hero_image": "https://media.yasvik.com/media-assets/products/yasvik-organic-foxtail-millet-flakes-hero.webp"
+    },
+    {
+      "id": "74f5e6e1-f00c-448f-b6ed-f15556c65d27",
+      "name": "Organic Multi Millet Dosa Mix",
+      "slug": "organic-multi-millet-dosa-mix",
+      "price": 169,
+      "featured_image_url": "https://media.yasvik.com/media-assets/products/yasvik-organic-multi-millet-dosa-mix-hero.webp",
+      "short_description": "Organic Multi Millet Dosa Mix is a practical shortcut for conscious cooking — useful for quick dosas without starting batter from scratch when you want convenience without losing the millet-first idea.",
+      "category_id": "ef84c9ef-6f54-43be-9517-326dc88a891d",
+      "quick_variants": [
+        {
+          "sku": "__yasvik_pricing__",
+          "label": "__yasvik_pricing__",
+          "notes": "{\"selling_price_per_kg\":\"169\",\"store_selling_price_per_kg\":\"169\",\"purchase_rate_per_kg\":\"118\",\"pricing_band\":\"mid\",\"store_tier\":\"mid\",\"web_tier\":\"mid\",\"use_web_override\":false,\"use_store_override\":false,\"price_inflate_percent\":\"50\",\"store_price_inflate_percent\":\"\",\"small_pack_margin_rs\":\"\",\"pack_charm_mode\":null,\"pack_margins\":{\"250g\":\"50\",\"500g\":\"45\",\"1kg\":\"40\"},\"pack_packaging_rs\":{\"250g\":\"3\",\"500g\":\"3\",\"1kg\":\"3\"},\"pack_price_overrides\":{},\"benchmark_source\":\"\",\"benchmark_handle\":\"\",\"benchmark_url\":\"\",\"benchmark_synced_at\":\"\",\"benchmark_price_locked\":false}"
+        },
+        {
+          "sku": "YAS-094-250-G",
+          "label": "250 g",
+          "price": 49,
+          "stock": "",
+          "pack_kg": 0.25,
+          "image_urls": [],
+          "variant_id": "83963d99-8165-47cc-bebf-9943d09cc895",
+          "compare_price": 79
+        },
+        {
+          "sku": "YAS-094-500G",
+          "label": "500 g",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 89,
+          "stock": 0,
+          "pack_kg": 0.5,
+          "image_url": "",
+          "image_urls": [],
+          "variant_id": "6042cc8b-7b48-4c91-8d94-fd1b7e174b4a",
+          "compare_price": 139
+        },
+        {
+          "sku": "YAS-094-1KG",
+          "label": "1 kg",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 169,
+          "stock": 0,
+          "pack_kg": 1,
+          "image_url": "",
+          "image_urls": [],
+          "variant_id": "dc18b29c-7267-4986-95ce-b023b9c9e600",
+          "compare_price": 259
+        }
+      ],
+      "bundle_net_weight_g": null,
+      "storage_note": "",
+      "sku": "YAS-094",
+      "is_published": true,
+      "sell_online": true,
+      "title": "Organic Multi Millet Dosa Mix",
+      "hero_image": "https://media.yasvik.com/media-assets/products/yasvik-organic-multi-millet-dosa-mix-hero.webp"
+    },
+    {
+      "id": "ff31a890-19fc-438e-a981-672aa89d9dee",
+      "name": "Organic Sprouted Ragi Malt with Dry Fruits",
+      "slug": "organic-sprouted-ragi-malt",
+      "price": 339,
+      "featured_image_url": "https://media.yasvik.com/media-assets/products/yasvik-organic-sprouted-ragi-malt-hero.webp",
+      "short_description": "Organic Sprouted Ragi Malt is a practical shortcut for conscious cooking — useful for ragi malt, porridges and quick breakfast drinks when you want convenience without losing the millet-first idea.",
+      "category_id": "ef84c9ef-6f54-43be-9517-326dc88a891d",
+      "quick_variants": [
+        {
+          "sku": "__yasvik_pricing__",
+          "label": "__yasvik_pricing__",
+          "notes": "{\"purchase_rate_per_kg\":\"250\",\"pricing_band\":\"mid\",\"store_tier\":\"mid\",\"web_tier\":\"mid\",\"selling_price_per_kg\":\"339\",\"store_selling_price_per_kg\":\"339\",\"use_web_override\":false,\"use_store_override\":false,\"price_inflate_percent\":\"50\",\"store_price_inflate_percent\":null,\"small_pack_margin_rs\":null,\"pack_charm_mode\":\"nine\",\"pack_margins\":{\"250 g\":\"25\",\"500 g\":\"25\",\"1 kg\":\"25\"},\"pack_packaging_rs\":{\"250 g\":\"10\",\"500 g\":\"15\",\"1 kg\":\"20\"},\"pack_price_overrides\":null}"
+        },
+        {
+          "sku": "YAS-078-250G",
+          "label": "250 g",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 99,
+          "stock": 0,
+          "pack_kg": "0.25",
+          "image_url": "",
+          "image_urls": [],
+          "compare_price": 149
+        },
+        {
+          "sku": "YAS-078-500G",
+          "label": "500 g",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 179,
+          "stock": 0,
+          "pack_kg": "0.5",
+          "image_url": "",
+          "image_urls": [],
+          "compare_price": 269
+        },
+        {
+          "sku": "YAS-078-1KG",
+          "label": "1 kg",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 339,
+          "stock": 0,
+          "pack_kg": "1",
+          "image_url": "",
+          "image_urls": [],
+          "compare_price": 509
+        }
+      ],
+      "bundle_net_weight_g": null,
+      "storage_note": "",
+      "sku": "YAS-078",
+      "is_published": true,
+      "sell_online": true,
+      "title": "Organic Sprouted Ragi Malt with Dry Fruits",
+      "hero_image": "https://media.yasvik.com/media-assets/products/yasvik-organic-sprouted-ragi-malt-hero.webp"
+    },
+    {
+      "id": "32772cfc-2f7c-4c07-b30b-33f0d23ca3ee",
+      "name": "Organic Foxtail Millet Noodles",
+      "slug": "organic-foxtail-millet-noodles",
+      "price": 89,
+      "featured_image_url": "https://media.yasvik.com/media-assets/products/yasvik-organic-foxtail-millet-noodles-hero.webp",
+      "short_description": "Organic Foxtail Millet Noodles gives customers a familiar pasta/noodle format with a millet base, making it easier to shift from regular refined snacks to a more conscious option for foxtail millet noodle bowls and quick evening meals.",
+      "category_id": "2eef8d13-38d4-4f00-ba4b-7829f0d1a144",
+      "quick_variants": [
+        {
+          "sku": "__yasvik_pricing__",
+          "label": "__yasvik_pricing__",
+          "notes": "{\"selling_price_per_kg\":\"89\",\"store_selling_price_per_kg\":\"89\",\"purchase_rate_per_kg\":\"55\",\"pricing_band\":\"mid\",\"store_tier\":\"mid\",\"web_tier\":\"mid\",\"use_web_override\":false,\"use_store_override\":false,\"price_inflate_percent\":\"50\",\"store_price_inflate_percent\":\"\",\"small_pack_margin_rs\":\"\",\"pack_charm_mode\":null,\"pack_margins\":{\"200g\":\"45\"},\"pack_packaging_rs\":{\"200g\":\"5\"},\"pack_price_overrides\":{},\"benchmark_source\":\"\",\"benchmark_handle\":\"\",\"benchmark_url\":\"\",\"benchmark_synced_at\":\"\",\"benchmark_price_locked\":false}"
+        },
+        {
+          "sku": "YAS-062-200G",
+          "label": "1 pcs",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 89,
+          "stock": 0,
+          "pack_kg": 1,
+          "image_url": "",
+          "image_urls": [],
+          "variant_id": "4f4f2fdd-dec5-4a92-ab72-efac1b3d4fd5",
+          "compare_price": 139
+        }
+      ],
+      "bundle_net_weight_g": null,
+      "storage_note": "",
+      "sku": "YAS-062",
+      "is_published": true,
+      "sell_online": true,
+      "title": "Organic Foxtail Millet Noodles",
+      "hero_image": "https://media.yasvik.com/media-assets/products/yasvik-organic-foxtail-millet-noodles-hero.webp"
+    },
+    {
+      "id": "9153896a-27dd-47b9-a1a1-e608a8ef870a",
+      "name": "Organic Kattuyanam Rice",
+      "slug": "organic-kattuyanam-rice",
+      "price": 179,
+      "featured_image_url": "https://media.yasvik.com/media-assets/products/yasvik-organic-kattuyanam-rice-hero.webp",
+      "short_description": "Organic Kattuyanam (కట్టుయానమ్ బియ్యం), a traditional South Indian red rice variety, less polished so it keeps its red bran. Cooks to a firm, chewy grain.",
+      "category_id": "ce0f3f12-0e1c-4969-a3c8-3f781c7e8d4e",
+      "quick_variants": [
+        {
+          "sku": "__yasvik_pricing__",
+          "label": "__yasvik_pricing__",
+          "notes": "{\"purchase_rate_per_kg\":\"130\",\"pricing_band\":\"mid\",\"store_tier\":\"mid\",\"web_tier\":\"mid\",\"selling_price_per_kg\":\"179\",\"store_selling_price_per_kg\":\"179\",\"use_web_override\":false,\"use_store_override\":false,\"price_inflate_percent\":\"50\",\"store_price_inflate_percent\":null,\"small_pack_margin_rs\":null,\"pack_charm_mode\":\"nine\",\"pack_margins\":{\"1 kg\":\"30\"},\"pack_packaging_rs\":{\"1 kg\":\"5\"},\"pack_price_overrides\":null}"
+        },
+        {
+          "sku": "YAS-085-1KG",
+          "label": "1 kg",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 179,
+          "stock": 0,
+          "pack_kg": "1",
+          "image_url": "",
+          "image_urls": [],
+          "variant_id": "64aa8292-ea4d-4c66-baeb-2b4aa2cf03fd",
+          "compare_price": 269
+        }
+      ],
+      "bundle_net_weight_g": null,
+      "storage_note": "Store in an airtight container in a cool, dry place, away from moisture.",
+      "sku": "YAS-085",
+      "is_published": true,
+      "sell_online": true,
+      "title": "Organic Kattuyanam Rice",
+      "hero_image": "https://media.yasvik.com/media-assets/products/yasvik-organic-kattuyanam-rice-hero.webp"
+    },
+    {
+      "id": "58cf4ed9-6d25-4f1a-9c5c-d4f018b39263",
+      "name": "Organic Black Rice",
+      "slug": "organic-black-rice",
+      "price": 159,
+      "featured_image_url": "https://media.yasvik.com/media-assets/products/yasvik-organic-black-rice-hero.webp",
+      "short_description": "A distinctive heritage rice for special meals, bowls and slow cooking. It fits Yasvik’s organic range as a certificate-backed, story-worthy staple for conscious homes.",
+      "category_id": "ce0f3f12-0e1c-4969-a3c8-3f781c7e8d4e",
+      "quick_variants": [
+        {
+          "sku": "__yasvik_pricing__",
+          "label": "__yasvik_pricing__",
+          "notes": "{\"purchase_rate_per_kg\":\"120\",\"pricing_band\":\"mid\",\"store_tier\":\"mid\",\"web_tier\":\"mid\",\"selling_price_per_kg\":\"159\",\"store_selling_price_per_kg\":\"159\",\"use_web_override\":false,\"use_store_override\":false,\"price_inflate_percent\":\"50\",\"store_price_inflate_percent\":null,\"small_pack_margin_rs\":null,\"pack_charm_mode\":\"nine\",\"pack_margins\":{\"1 kg\":\"25\"},\"pack_packaging_rs\":{\"1 kg\":\"5\"},\"pack_price_overrides\":null}"
+        },
+        {
+          "sku": "YAS-058-1KG",
+          "label": "1 kg",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 159,
+          "stock": 0,
+          "pack_kg": "1",
+          "image_url": "",
+          "image_urls": [],
+          "variant_id": "f8184af3-71fc-4c7a-875f-8cc97d3b3469",
+          "compare_price": 239
+        }
+      ],
+      "bundle_net_weight_g": null,
+      "storage_note": "",
+      "sku": "YAS-058",
+      "is_published": true,
+      "sell_online": true,
+      "title": "Organic Black Rice",
+      "hero_image": "https://media.yasvik.com/media-assets/products/yasvik-organic-black-rice-hero.webp"
+    },
+    {
+      "id": "b8eec39e-1cc2-486d-b923-87acf393490f",
+      "name": "Pure Cow Ghee",
+      "slug": "cow-ghee",
+      "price": 1309,
+      "featured_image_url": "https://media.yasvik.com/media-assets/products/yasvik-asset-6.webp",
+      "short_description": "Pure Cow Ghee is for customers who buy ghee for aroma, cooking and daily food memories — rice, dal, tiffins and sweets. Position it as a trust-led staple, not as a miracle product.",
+      "category_id": "9dd2d9ce-ba94-4b32-b4d5-b0731e6e0f47",
+      "quick_variants": [
+        {
+          "sku": "__yasvik_pricing__",
+          "label": "__yasvik_pricing__",
+          "notes": "{\"purchase_rate_per_kg\":\"950\",\"pricing_band\":\"max\",\"store_tier\":\"max\",\"web_tier\":\"max\",\"selling_price_per_kg\":\"1309\",\"store_selling_price_per_kg\":\"1309\",\"use_web_override\":false,\"use_store_override\":false,\"price_inflate_percent\":\"50\",\"store_price_inflate_percent\":null,\"small_pack_margin_rs\":null,\"pack_charm_mode\":\"nine\",\"pack_margins\":{\"250 g\":\"30\",\"1 kg\":\"30\",\"200 g\":\"30\",\"400 g\":\"30\"},\"pack_packaging_rs\":{\"250 g\":\"20\",\"1 kg\":\"50\",\"200 g\":\"10\",\"400 g\":\"40\"},\"pack_price_overrides\":null}"
+        },
+        {
+          "sku": "YAS-COWBUFFE-250ML",
+          "label": "250 g",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 339,
+          "stock": 0,
+          "pack_kg": "0.25",
+          "image_url": "",
+          "image_urls": [],
+          "variant_id": "03fb05b1-c672-4cf7-bcb7-8ad1603d86b0",
+          "compare_price": 509
+        },
+        {
+          "sku": "",
+          "label": "400 g",
+          "price": 549,
+          "stock": "",
+          "pack_kg": "0.4",
+          "image_urls": [],
+          "compare_price": 829
+        },
+        {
+          "sku": "YAS-COWBUFFE-1000ML",
+          "label": "1 kg",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 1309,
+          "stock": 0,
+          "pack_kg": "1",
+          "image_url": "",
+          "image_urls": [],
+          "variant_id": "957ccc2d-b02f-4a5c-94c9-ca3db2c8dd11",
+          "compare_price": 1969
+        },
+        {
+          "sku": "",
+          "label": "200 g",
+          "price": 269,
+          "stock": "",
+          "pack_kg": "0.2",
+          "image_urls": [],
+          "compare_price": 409
+        }
+      ],
+      "bundle_net_weight_g": null,
+      "storage_note": "",
+      "sku": "YAS-COWBUFFE-H06DC",
+      "is_published": true,
+      "sell_online": true,
+      "title": "Pure Cow Ghee",
+      "hero_image": "https://media.yasvik.com/media-assets/products/yasvik-asset-6.webp"
+    },
+    {
+      "id": "486919f8-f0e7-4911-8b8c-8471e6a6d795",
+      "name": "Cold Pressed Groundnut Oil",
+      "slug": "cold-pressed-groundnut-oil",
+      "price": 439,
+      "featured_image_url": "https://media.yasvik.com/media-assets/products/chatgpt-image-jun-27_-2026_-02_35_32-pm-mqw4xhgp.webp",
+      "short_description": "Cold-pressed groundnut oil (వేరుశెనగ నూనె), pressed slowly and left unrefined so it keeps its natural colour and nutty aroma. Use it for daily tadka, curries, frying and pickles.",
+      "category_id": "ed013329-0d7b-4a89-8074-de168a4812ff",
+      "quick_variants": [
+        {
+          "sku": "__yasvik_pricing__",
+          "label": "__yasvik_pricing__",
+          "notes": "{\"purchase_rate_per_kg\":\"330\",\"pricing_band\":\"mid\",\"store_tier\":\"mid\",\"web_tier\":\"mid\",\"selling_price_per_kg\":\"439\",\"store_selling_price_per_kg\":\"439\",\"use_web_override\":false,\"use_store_override\":false,\"price_inflate_percent\":\"50\",\"store_price_inflate_percent\":null,\"small_pack_margin_rs\":null,\"pack_charm_mode\":\"nine\",\"pack_margins\":{\"500 ml\":\"25\",\"1 l\":\"25\"},\"pack_packaging_rs\":{\"500 ml\":\"15\",\"1 l\":\"20\"},\"pack_price_overrides\":null}"
+        },
+        {
+          "sku": "YAS-038-500ML",
+          "label": "500 ml",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 229,
+          "stock": 0,
+          "pack_kg": 0.5,
+          "image_url": "",
+          "image_urls": [],
+          "variant_id": "94e42b48-bdcd-446e-a6cd-26697d19f2fc",
+          "compare_price": 349
+        },
+        {
+          "sku": "YAS-038-1L",
+          "label": "1 l",
+          "notes": "Shared bulk stock; deduct website stock from bulk inventory.",
+          "price": 439,
+          "stock": 0,
+          "pack_kg": 1,
+          "image_url": "",
+          "image_urls": [],
+          "variant_id": "b4fd173d-a261-4520-8022-f59294beb6a6",
+          "compare_price": 659
+        }
+      ],
+      "bundle_net_weight_g": null,
+      "storage_note": "Keep tightly closed in a cool, dark place away from the stove. Use a dry ladle.",
+      "sku": "YAS-038",
+      "is_published": true,
+      "sell_online": true,
+      "title": "Cold Pressed Groundnut Oil",
+      "hero_image": "https://media.yasvik.com/media-assets/products/chatgpt-image-jun-27_-2026_-02_35_32-pm-mqw4xhgp.webp"
+    },
+    {
+      "id": "a8c20001-b333-4333-8333-000000000002",
+      "name": "Yasvik 17 Item Discovery",
+      "slug": "yasvik-17-item-discovery-box",
+      "price": 999,
+      "featured_image_url": "https://media.yasvik.com/media-assets/combos/yasvik-yasvik-17-item-discovery-box-hero-2.webp",
+      "short_description": "Seventeen dry fruits and seeds in discovery-sized packs.",
+      "category_id": "e7a1c2d3-4b5e-6f70-8192-a3b4c5d6e706",
+      "quick_variants": [],
+      "bundle_net_weight_g": 1600,
+      "storage_note": null,
+      "sku": "YAS-DF-C-17-DISCOVERY",
+      "is_published": true,
+      "sell_online": true,
+      "title": "Yasvik 17 Item Discovery",
+      "hero_image": "https://media.yasvik.com/media-assets/combos/yasvik-yasvik-17-item-discovery-box-hero-2.webp"
+    }
+  ]
+}

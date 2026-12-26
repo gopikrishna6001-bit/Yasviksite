@@ -105,7 +105,7 @@ export default function OurRoots() {
   const founderNoteBody = String(settings.roots_founder_note_body || DEFAULT_FOUNDER_NOTE_BODY);
 
   return (
-    <RetailPageShell>
+    <RetailPageShell className="pb-28">
       <div>
 
         <section id="philosophy" className="scroll-mt-28 md:scroll-mt-44 mx-auto w-full max-w-6xl px-6 pt-14 md:pt-20">

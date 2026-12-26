@@ -78,6 +78,14 @@ function productTitle(product) {
   return formatDisplayTitle(product?.title || product?.name, 'Yasvik product');
 }
 
+function presentableImage(url) {
+  const value = String(url || '');
+  if (!value) return '';
+  if (/chatgpt-image/i.test(value)) return '';
+  if (/yasvik-rice-millets-and-grains-cover/i.test(value)) return '';
+  return value;
+}
+
 function defaultVariant(product) {
   return listSellableVariants(product)[0] || null;
 }
@@ -100,12 +108,18 @@ function reviewText(text) {
 }
 
 function bundleContents(bundle) {
-  const fromProducts = (bundle?.products || [])
+  const items = bundle?.items || [];
+  if (items.length) {
+    return items.map((item) => {
+      const title = formatDisplayTitle(item?.component_title_snapshot || '', '');
+      const qty = Number(item?.quantity_value);
+      const unit = String(item?.quantity_unit || '').trim();
+      if (!title) return '';
+      return Number.isFinite(qty) && qty > 0 ? `${title} ${qty}${unit ? ` ${unit}` : ''}` : title;
+    }).filter(Boolean);
+  }
+  return (bundle?.products || [])
     .map((product) => formatDisplayTitle(product?.title || product?.name, ''))
-    .filter(Boolean);
-  if (fromProducts.length) return fromProducts;
-  return (bundle?.items || [])
-    .map((item) => String(item?.component_title_snapshot || '').trim())
     .filter(Boolean);
 }
 
@@ -117,7 +131,7 @@ function FavouriteCard({ product }) {
   const wishlisted = isWishlisted(product.id);
   const price = productPrice(product);
   const pack = productPack(product);
-  const image = productPrimaryImageUrl(product, variant);
+  const image = presentableImage(productPrimaryImageUrl(product, variant));
   const why = String(product?.category_name || '').trim();
   const comboPack = formatNetWeightLabel(product?.bundle_net_weight_g);
 
@@ -216,7 +230,7 @@ function HomeCombos() {
             const price = Number(product.price);
             const pack = formatNetWeightLabel(product.bundle_net_weight_g || bundle.total_net_weight_g);
             const contents = bundleContents(bundle);
-            const image = productPrimaryImageUrl(product) || productPrimaryImageUrl(bundle.products?.[0] || {});
+            const image = presentableImage(productPrimaryImageUrl(product));
             const choice = getDefaultOptionChoice(bundle);
             const comboKey = choice ? getComboCartKey(product.id, choice) : null;
             return (
@@ -252,29 +266,29 @@ function HomeCombos() {
 
 export default function HomepagePhase1({
   products = [],
-  favouritesReady = false,
   heroProduct = null,
-  heroReady = false,
   settings = [],
   settingsReady = false,
 }) {
   const { addItem, storeOffline } = useCart();
   const favourites = products.filter((product) => product?.id).slice(0, 12);
-  const orderHref = whatsappHref('Hi Yasvik, I want to order. Please help me choose.');
-  const heroImage = productPrimaryImageUrl(heroProduct) || heroProduct?.featured_image_url || '';
-  const heroTitle = heroProduct ? productTitle(heroProduct) : 'Mysore Mallige rice';
-  const heroPack = heroProduct ? productPack(heroProduct) : '';
-  const heroPrice = heroProduct ? productPrice(heroProduct) : null;
-  const heroVariant = heroProduct ? defaultVariant(heroProduct) : null;
+  const heroImage = presentableImage(productPrimaryImageUrl(heroProduct) || heroProduct?.featured_image_url || '');
+  const heroTitle = heroProduct ? productTitle(heroProduct) : 'Handpound Mysore Mallige rice';
+  const heroVariants = heroProduct ? listSellableVariants(heroProduct) : [];
+  const oneKg = heroVariants.find((variant) => /1\s*kg/i.test(variant.label)) || heroVariants[0] || null;
+  const fiveKg = heroVariants.find((variant) => /5\s*kg/i.test(variant.label)) || null;
+  const heroPack = oneKg?.label || (heroProduct ? productPack(heroProduct) : '1 kg');
+  const heroPrice = Number(oneKg?.price ?? heroProduct?.price);
   const findHref = whatsappHref(`Hi Yasvik, I want to order or pre-book ${heroTitle}${heroPack ? ` (${heroPack})` : ''}.`);
+  const storageNote = String(heroProduct?.storage_note || '').trim();
 
   return (
     <div className="bg-warm-cream text-deep-forest">
-      <section className="relative isolate min-h-[min(88svh,720px)] overflow-hidden bg-deep-forest md:min-h-[min(78vh,680px)]">
+      <section className="relative isolate overflow-hidden bg-deep-forest">
         {heroImage ? (
           <img
             src={heroImage}
-            alt="Catalogue image currently used for Handpound Mysore Mallige rice"
+            alt={heroTitle}
             className="absolute inset-0 h-full w-full object-cover"
             width="1200"
             height="900"
@@ -282,8 +296,7 @@ export default function HomepagePhase1({
             decoding="async"
           />
         ) : null}
-        <div className="absolute inset-0 bg-gradient-to-t from-deep-forest via-deep-forest/55 to-deep-forest/10" />
-        <div className="relative z-10 mx-auto flex min-h-[min(88svh,720px)] max-w-[1400px] flex-col justify-end px-4 pb-28 pt-16 md:min-h-[min(78vh,680px)] md:justify-center md:px-8 md:pb-10">
+        <div className="relative z-10 mx-auto flex max-w-[1400px] flex-col px-4 pb-8 pt-8 md:px-8 md:pb-10">
           <p className="font-inter text-xs font-bold uppercase tracking-[0.16em] text-warm-cream">Yasvik · Hyderabad · Vethiki hunt</p>
           <h1 className="mt-3 font-cormorant text-4xl font-semibold leading-[1.05] text-warm-cream md:text-6xl">
             Better Food.
@@ -294,21 +307,54 @@ export default function HomepagePhase1({
             Original regional foods, hunted from homemakers and producers. No packaging drama and no discount drama.
           </p>
           <p className="mt-3 max-w-xl font-inter text-sm leading-6 text-warm-cream">
-            This find: {heroTitle}
-            {heroPack ? ` · ${heroPack}` : ''}
-            {heroPrice != null ? ` · ₹${heroPrice}` : ''}
-            . Collected from Kurmagram, a Vedic village in Srikakulam.
+            {heroTitle}, collected from Kurmagram, a Vedic village in Srikakulam.
+            {Number.isFinite(heroPrice) && heroPrice > 0 ? ` ${heroPack} ₹${heroPrice}.` : ''}
+            {fiveKg?.price ? ` 5 kg ₹${fiveKg.price}.` : ''}
           </p>
+          {!heroImage ? (
+            <p className="mt-2 max-w-xl font-inter text-sm text-warm-cream">A real Mysore Mallige rice photo is still needed.</p>
+          ) : null}
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-            <a href="#favourites" className="inline-flex min-h-11 items-center justify-center bg-warm-cream px-5 font-inter text-sm font-bold text-deep-forest">
-              Shop favourites
-            </a>
-            <a href={orderHref} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center border border-warm-cream px-5 font-inter text-sm font-bold text-warm-cream">
+            {heroProduct && oneKg ? (
+              <button
+                type="button"
+                disabled={storeOffline}
+                onClick={() => addItem({
+                  id: heroProduct.id,
+                  title: heroTitle,
+                  price: Number(oneKg.price) || 0,
+                  hero_image: heroImage,
+                  unit: oneKg.label,
+                  sku: oneKg.sku || heroProduct.sku,
+                }, oneKg)}
+                className="inline-flex min-h-11 items-center justify-center bg-warm-cream px-5 font-inter text-sm font-bold text-deep-forest disabled:opacity-50"
+              >
+                Add {oneKg.label} to cart
+              </button>
+            ) : null}
+            {heroProduct && fiveKg ? (
+              <button
+                type="button"
+                disabled={storeOffline}
+                onClick={() => addItem({
+                  id: heroProduct.id,
+                  title: heroTitle,
+                  price: Number(fiveKg.price) || 0,
+                  hero_image: heroImage,
+                  unit: fiveKg.label,
+                  sku: fiveKg.sku || heroProduct.sku,
+                }, fiveKg)}
+                className="inline-flex min-h-11 items-center justify-center border border-warm-cream px-5 font-inter text-sm font-bold text-warm-cream disabled:opacity-50"
+              >
+                Add 5 kg · ₹{fiveKg.price}
+              </button>
+            ) : null}
+            <a href={findHref} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center border border-warm-cream px-5 font-inter text-sm font-bold text-warm-cream">
               Order on WhatsApp
             </a>
           </div>
-          <p className="mt-4 max-w-xl font-inter text-sm leading-6 text-warm-cream">
-            Chanda Nagar store is open. Kondapur is opening soon. {DELIVERY_OFFER_LINE}. Delivery across Hyderabad.
+          <p className="mt-3 max-w-xl font-inter text-sm leading-6 text-warm-cream">
+            Chanda Nagar open. Kondapur soon. Hyderabad delivery from ₹499, charges extra. Pickup free. Time confirmed with the order.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             {HERO_CHIPS.map((chip) => (
@@ -331,53 +377,19 @@ export default function HomepagePhase1({
         </div>
       </section>
 
-      <section id="vethiki" className="scroll-mt-28 border-b border-soft-border bg-white px-4 py-8 md:px-8">
-        <div className="mx-auto grid max-w-[1400px] gap-6 md:grid-cols-[minmax(0,18rem)_1fr] md:items-center">
-          <div className="aspect-square overflow-hidden bg-raw-oatmeal">
-            {heroImage ? (
-              <img src={heroImage} alt={heroTitle} className="h-full w-full object-cover" width="720" height="720" />
-            ) : null}
-          </div>
-          <div>
-            <p className="font-inter text-xs font-bold uppercase tracking-[0.16em] text-deep-forest/70">Vethiki Find</p>
-            <h2 className="mt-2 font-cormorant text-3xl font-semibold text-deep-forest md:text-4xl">{heroTitle}</h2>
-            <p className="mt-3 max-w-2xl font-inter text-base leading-7 text-deep-forest">
-              Handpound Mysore Mallige rice, collected from Kurmagram, a Vedic village in Srikakulam. The catalogue describes a satisfying, slightly chewy bite after cooking.
-            </p>
-            {heroReady && heroProduct ? (
-              <p className="mt-3 font-inter text-base font-bold text-deep-forest">
-                {heroPack ? `${heroPack} · ` : ''}{heroPrice != null ? `₹${heroPrice}` : 'Price on the product page'}
-              </p>
-            ) : null}
-            <p className="mt-2 font-inter text-sm text-deep-forest/75">Batch size is not confirmed, so this is not shown as a limited drop.</p>
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-              {heroProduct && heroVariant ? (
-                <button
-                  type="button"
-                  disabled={storeOffline}
-                  onClick={() => addItem({
-                    id: heroProduct.id,
-                    title: heroTitle,
-                    price: heroPrice || 0,
-                    hero_image: heroImage,
-                    unit: heroPack,
-                    sku: heroVariant?.sku || heroProduct.sku,
-                  }, heroVariant)}
-                  className="inline-flex min-h-11 items-center justify-center bg-deep-forest px-5 font-inter text-sm font-bold text-warm-cream disabled:opacity-50"
-                >
-                  Add to cart
-                </button>
-              ) : null}
-              <a href={findHref} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center border border-deep-forest px-5 font-inter text-sm font-bold text-deep-forest">
-                Order or pre-book on WhatsApp
-              </a>
-              {heroProduct ? (
-                <Link to={getProductPath(heroProduct)} className="inline-flex min-h-11 items-center font-inter text-sm font-bold underline underline-offset-4">
-                  View rice
-                </Link>
-              ) : null}
-            </div>
-          </div>
+      <section id="vethiki" className="scroll-mt-28 border-b border-soft-border bg-white px-4 py-6 md:px-8">
+        <div className="mx-auto max-w-[1400px]">
+          <p className="font-inter text-xs font-bold uppercase tracking-[0.16em] text-deep-forest/70">Vethiki Find</p>
+          <h2 className="mt-2 font-cormorant text-3xl font-semibold text-deep-forest">{heroTitle}</h2>
+          <p className="mt-3 max-w-2xl font-inter text-base leading-7 text-deep-forest">
+            The catalogue describes a satisfying, slightly chewy bite after cooking.
+            {storageNote ? ` ${storageNote}` : ''}
+          </p>
+          {heroProduct ? (
+            <Link to={getProductPath(heroProduct)} className="mt-3 inline-flex font-inter text-sm font-bold underline underline-offset-4">
+              View rice
+            </Link>
+          ) : null}
         </div>
       </section>
 
@@ -385,13 +397,7 @@ export default function HomepagePhase1({
         <div className="mx-auto max-w-[1400px]">
           <h2 className="font-cormorant text-3xl font-semibold text-deep-forest md:text-4xl">Yasvik favourites</h2>
           <p className="mt-2 font-inter text-base text-deep-forest/80">Twelve foods families reorder. Pack and price are the shop default.</p>
-          {!favouritesReady ? (
-            <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-hidden="true">
-              {Array.from({ length: 12 }).map((_, index) => (
-                <div key={index} className="aspect-[3/4] border border-soft-border bg-white" />
-              ))}
-            </div>
-          ) : favourites.length ? (
+          {favourites.length ? (
             <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
               {favourites.map((product) => <FavouriteCard key={product.id} product={product} />)}
             </div>
