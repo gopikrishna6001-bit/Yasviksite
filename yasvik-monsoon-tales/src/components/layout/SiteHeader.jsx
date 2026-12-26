@@ -1,20 +1,18 @@
 import { useEffect, useMemo } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, Package, MapPin, Search, ShoppingBag, User, Truck } from 'lucide-react';
+import { Heart, Menu, Phone, Search, ShoppingBag } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { useCart } from '@/lib/CartContext';
-import { useAuth } from '@/lib/AuthContext';
 import YasvikLogo from '@/components/brand/YasvikLogo';
-import { STORE_GEOGRAPHY } from '@/brand/monsoonTokens';
-import { DELIVERY_OFFER_LINE } from '@/lib/commerceCopy';
+import { YASVIK_SUPPORT_PHONE_TEL, YASVIK_WHATSAPP_NUMBER } from '@/lib/storeLocation';
 import { fetchAllAppSettings, resolveSettingsMap, SETTINGS_QUERY_KEYS } from '@/services/settingsService';
 
 const NAV_LINKS = [
   { label: 'Shop', path: '/shop' },
-  { label: 'Our Roots', path: '/our-roots' },
-  { label: 'Stories', path: '/stories' },
-  { label: 'Contact', path: '/contact' },
+  { label: 'Vethiki Finds', path: '/#vethiki' },
+  { label: 'Our Story', path: '/our-roots' },
+  { label: 'Visit Store', path: '/store' },
 ];
 
 function clampNumber(value, fallback, min, max) {
@@ -35,7 +33,7 @@ function HeaderIconButton({ as: Component = 'button', children, className = '', 
 }
 
 function syncHeaderHeight() {
-  const utilityPx = window.innerWidth >= 768 ? 36 : 0;
+  const utilityPx = window.innerWidth >= 768 ? 36 : 32;
   const mainPx = window.innerWidth >= 768 ? 80 : 60;
   const total = utilityPx + mainPx;
   const breathing = window.innerWidth >= 768 ? 8 : 8;
@@ -47,8 +45,6 @@ function syncHeaderHeight() {
 
 export default function SiteHeader({ onMenuOpen, onCartOpen, onSearchOpen }) {
   const { totalItems } = useCart();
-  const { isAuthenticated } = useAuth();
-  const accountHref = isAuthenticated ? '/profile' : '/login?next=/profile';
 
   const { data: settings = [] } = useQuery({
     queryKey: SETTINGS_QUERY_KEYS.public,
@@ -100,26 +96,10 @@ export default function SiteHeader({ onMenuOpen, onCartOpen, onSearchOpen }) {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-white shadow-[0_1px_0_rgba(31,61,43,0.06)]">
-      <div className="hidden border-b border-deep-forest/10 bg-deep-forest text-warm-cream md:block">
-        <div className="mx-auto grid h-9 max-w-[1400px] grid-cols-[1fr_auto_1fr] items-center px-6 lg:px-8">
-          <p className="inline-flex items-center gap-1.5 font-inter text-xs font-medium text-warm-cream/90">
-            <MapPin className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
-            Delivering across {STORE_GEOGRAPHY.city}
-          </p>
-          <p className="hidden items-center justify-center gap-1.5 font-inter text-xs font-medium text-warm-cream/90 lg:inline-flex">
-            <Truck className="h-4 w-4" aria-hidden="true" />
-            {DELIVERY_OFFER_LINE}
-          </p>
-          <div className="flex items-center justify-end gap-5 font-inter text-xs font-medium">
-            <Link to="/contact#store" className="inline-flex items-center gap-1 hover:text-neon-paddy">
-              Store locator
-            </Link>
-            <Link to="/profile#orders" className="inline-flex items-center gap-1 hover:text-neon-paddy">
-              <Package className="h-4 w-4" aria-hidden="true" />
-              Track order
-            </Link>
-          </div>
-        </div>
+      <div className="border-b border-deep-forest/10 bg-deep-forest text-warm-cream">
+        <p className="mx-auto flex h-8 max-w-[1400px] items-center overflow-x-auto px-4 font-inter text-[11px] font-medium text-warm-cream md:h-9 md:justify-center md:px-6 md:text-xs">
+          Hyderabad · Chanda Nagar · Kondapur opening soon · Free store pickup · Home delivery from ₹499, charges extra
+        </p>
       </div>
 
       <div className="border-b border-soft-border/80 bg-white">
@@ -134,9 +114,14 @@ export default function SiteHeader({ onMenuOpen, onCartOpen, onSearchOpen }) {
               imageStyle={logoImageStyle(mobileLogoMaxHeight, { fixedHeight: true })}
             />
           </Link>
-          <HeaderIconButton type="button" onClick={onSearchOpen} aria-label="Search">
-            <Search className="h-6 w-6" strokeWidth={1.75} />
-          </HeaderIconButton>
+          <div className="flex items-center">
+            <Link to="/wishlist" aria-label="Wishlist" className="inline-flex h-11 w-11 items-center justify-center rounded-full text-deep-forest">
+              <Heart className="h-5 w-5" strokeWidth={1.75} />
+            </Link>
+            <HeaderIconButton type="button" onClick={onSearchOpen} aria-label="Search">
+              <Search className="h-6 w-6" strokeWidth={1.75} />
+            </HeaderIconButton>
+          </div>
         </div>
 
         {/* Desktop */}
@@ -155,7 +140,7 @@ export default function SiteHeader({ onMenuOpen, onCartOpen, onSearchOpen }) {
                   key={item.path}
                   to={item.path}
                   className={({ isActive }) =>
-                    `rounded-md px-3.5 py-2.5 font-inter text-sm font-bold uppercase tracking-[0.1em] transition-colors ${
+                    `whitespace-nowrap rounded-md px-2.5 py-2.5 font-inter text-sm font-bold transition-colors ${
                       isActive
                         ? 'text-deep-forest underline decoration-deep-forest decoration-2 underline-offset-4'
                         : 'text-deep-forest/65 hover:text-deep-forest'
@@ -181,16 +166,28 @@ export default function SiteHeader({ onMenuOpen, onCartOpen, onSearchOpen }) {
             <HeaderIconButton type="button" onClick={onSearchOpen} aria-label="Search" className="lg:hidden">
               <Search className="h-6 w-6" strokeWidth={1.75} />
             </HeaderIconButton>
-            <Link
-              to={accountHref}
-              className="hidden items-center gap-2 rounded-full px-3 py-2 font-inter text-sm font-semibold text-deep-forest/75 transition-colors hover:bg-deep-forest/5 xl:inline-flex"
+            <a
+              href={`https://wa.me/${YASVIK_WHATSAPP_NUMBER}`}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden rounded-full px-3 py-2 font-inter text-sm font-semibold text-deep-forest/75 hover:bg-deep-forest/5 lg:inline-flex"
             >
-              <User className="h-5 w-5" strokeWidth={1.75} />
-              My account
+              WhatsApp
+            </a>
+            <a
+              href={`tel:${YASVIK_SUPPORT_PHONE_TEL}`}
+              className="hidden items-center gap-1 rounded-full px-3 py-2 font-inter text-sm font-semibold text-deep-forest/75 hover:bg-deep-forest/5 lg:inline-flex"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              Call
+            </a>
+            <Link
+              to="/wishlist"
+              aria-label="Wishlist"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-deep-forest hover:bg-deep-forest/5"
+            >
+              <Heart className="h-5 w-5" strokeWidth={1.75} />
             </Link>
-            <HeaderIconButton as={Link} to={accountHref} aria-label="Account" className="xl:hidden">
-              <User className="h-6 w-6" strokeWidth={1.75} />
-            </HeaderIconButton>
             <button
               type="button"
               onClick={onCartOpen}

@@ -22,7 +22,7 @@ export default function WhatsAppButton() {
       rel="noopener noreferrer"
       onClick={() => trackWhatsAppClick(totalItems > 0 ? 'floating_cart_order' : 'floating_button')}
       className="fixed right-3 z-[45] flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#25D366] shadow-[0_10px_28px_rgba(37,101,55,.35)] transition-transform hover:scale-105 active:scale-95 md:right-5"
-      style={{ bottom: 'calc(var(--yasvik-mobile-bottom-inset, 0px) + 0.75rem)' }}
+      style={{ bottom: 'calc(var(--yasvik-mobile-bottom-inset, 0px) + 4.75rem)' }}
       aria-label={totalItems > 0 ? 'Order cart on WhatsApp' : 'Order on WhatsApp'}
       title={totalItems > 0 ? 'Order cart on WhatsApp' : 'Order on WhatsApp'}
     >

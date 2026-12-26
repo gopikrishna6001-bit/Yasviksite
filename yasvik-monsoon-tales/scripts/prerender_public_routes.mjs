@@ -250,6 +250,9 @@ async function main() {
     try {
       await page.goto(routeUrl, { waitUntil: 'domcontentloaded', timeout: 20000 });
       await page.waitForSelector('h1', { timeout: 12000 });
+      if (routePath === '/') {
+        await page.waitForSelector('text=Organic Foxtail Millet', { timeout: 12000 }).catch(() => {});
+      }
       await page.waitForTimeout(150);
       const hasH1 = await page.locator('h1').count();
       if (!hasH1) {

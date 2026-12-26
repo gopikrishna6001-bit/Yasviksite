@@ -125,7 +125,7 @@ export default function ProductListRow({ product, index = 0 }) {
         </div>
       </div>
 
-      <div className="flex flex-shrink-0 flex-col items-end gap-2">
+      <div className="mr-14 flex flex-shrink-0 flex-col items-end gap-2 md:mr-0">
         <button
           type="button"
           aria-label={wishlisted ? 'Remove from wishlist' : 'Save to wishlist'}

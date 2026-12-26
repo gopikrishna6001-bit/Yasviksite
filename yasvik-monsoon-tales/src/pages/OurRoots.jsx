@@ -105,7 +105,7 @@ export default function OurRoots() {
   const founderNoteBody = String(settings.roots_founder_note_body || DEFAULT_FOUNDER_NOTE_BODY);
 
   return (
-    <RetailPageShell>
+    <RetailPageShell className="pb-28">
       <div>
 
         <section id="philosophy" className="scroll-mt-28 md:scroll-mt-44 mx-auto w-full max-w-6xl px-6 pt-14 md:pt-20">
@@ -123,6 +123,13 @@ export default function OurRoots() {
               Not everything we discover becomes a Yasvik product. Shop online, visit the Ashok Nagar store, or
               order through WhatsApp — with pickup, local delivery and selected courier shipping.
             </p>
+            <div className="mt-8 space-y-4 font-inter text-sm leading-8 text-rain-cloud/70 md:text-base">
+              <p>Yasvik is a Hyderabad food store. The family behind it goes looking for food worth bringing home. That hunt is the Vethiki search: taste, question, and keep only what we can stand behind.</p>
+              <p>One current find is handpound Mysore Mallige rice, collected from Kurmagram, a Vedic village in Srikakulam.</p>
+              <p>We partner with homemakers and producers. If a food is not something we would put on our own table, it does not stay on the shelf.</p>
+              <p>The Chanda Nagar store is open. Kondapur is opening soon.</p>
+            </div>
+            <Link to="/shop" className="mt-6 inline-flex font-inter text-sm font-bold text-deep-forest underline underline-offset-4">Shop Yasvik</Link>
           </div>
         </section>
 

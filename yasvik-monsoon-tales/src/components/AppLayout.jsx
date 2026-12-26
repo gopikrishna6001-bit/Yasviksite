@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { Suspense, useState, useMemo, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import SideDrawerNav from './SideDrawerNav';
@@ -42,6 +42,10 @@ export default function AppLayout() {
   };
   const openMenu = () => setNavOpen(true);
 
+  useEffect(() => {
+    setNavOpen(false);
+  }, [location.pathname, location.hash]);
+
   const noFooterRoutes = ['/checkout'];
   const showFooter = !noFooterRoutes.some((path) => location.pathname.startsWith(path));
   const noFloatingCartRoutes = ['/login', '/register', '/checkout', '/profile', '/contact'];
@@ -55,18 +59,20 @@ export default function AppLayout() {
       <SiteHeader onMenuOpen={openMenu} onCartOpen={openCart} onSearchOpen={openSearch} />
 
       <main
-        className="flex-1 pt-[var(--yasvik-site-header-h,5.75rem)] pb-[var(--yasvik-mobile-bottom-inset,0px)] pr-16 md:pb-0 md:pr-0"
+        className="flex-1 pt-[var(--yasvik-site-header-h,5.75rem)] pb-[calc(var(--yasvik-mobile-bottom-inset,0px)+4.5rem)] md:pb-8"
       >
         <AnimatePresence mode="wait">
           <PageTransition key={location.pathname}>
-            <Outlet context={{ openCart, openSearch, openMenu }} />
+            <Suspense fallback={<div className="min-h-[40vh] bg-warm-cream" />}>
+              <Outlet context={{ openCart, openSearch, openMenu }} />
+            </Suspense>
           </PageTransition>
         </AnimatePresence>
       </main>
 
       {showFooter && <SiteFooter />}
 
-      <SideDrawerNav open={navOpen} onClose={() => setNavOpen(false)} />
+      <SideDrawerNav open={navOpen} onClose={() => setNavOpen(false)} onCartOpen={openCart} />
 
       {showFloatingCart && (
         <div className="hidden md:block">
@@ -83,7 +89,7 @@ export default function AppLayout() {
           <BottomNav onCartOpen={openCart} />
         </div>
       )}
-      {!location.pathname.startsWith('/admin') && <WhatsAppButton />}
+      {!location.pathname.startsWith('/admin') && location.pathname !== '/' && location.pathname !== '/our-roots' && <WhatsAppButton />}
     </div>
   );
 }

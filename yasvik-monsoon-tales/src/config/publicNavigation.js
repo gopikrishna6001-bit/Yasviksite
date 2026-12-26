@@ -9,9 +9,9 @@ export const PUBLIC_NAV_GROUPS = [
 /** Primary drawer + header destinations for the current retail build. */
 export const DRAWER_PRIMARY_ITEMS = [
   { key: 'shop_all', label: 'Shop', path: '/shop' },
-  { key: 'our_roots', label: 'Our Roots', path: '/our-roots' },
-  { key: 'stories', label: 'Stories', path: '/stories' },
-  { key: 'contact', label: 'Contact', path: '/contact' },
+  { key: 'vethiki', label: 'Vethiki Finds', path: '/#vethiki' },
+  { key: 'our_roots', label: 'Our Story', path: '/our-roots' },
+  { key: 'store', label: 'Visit Store', path: '/store' },
 ];
 
 export const PUBLIC_NAV_ITEMS = [
@@ -19,7 +19,8 @@ export const PUBLIC_NAV_ITEMS = [
   { key: 'wishlist', label: 'Wishlist', path: '/wishlist', group: 'shop', sortOrder: 20, configurable: true },
   { key: 'bundles', label: 'Bundles', path: '/shop?category=__bundles__', group: 'shop', sortOrder: 30, configurable: true, defaultVisible: false },
 
-  { key: 'our_roots', label: 'Our Roots', path: '/our-roots', group: 'brand', sortOrder: 10, configurable: true },
+  { key: 'vethiki', label: 'Vethiki Finds', path: '/#vethiki', group: 'brand', sortOrder: 5, configurable: true },
+  { key: 'our_roots', label: 'Our Story', path: '/our-roots', group: 'brand', sortOrder: 10, configurable: true },
   { key: 'stories', label: 'Stories', path: '/stories', group: 'brand', sortOrder: 20, configurable: true },
 
   { key: 'producers', label: 'Our Farmers', path: '/farmers', group: 'legacy', sortOrder: 10, configurable: true, defaultVisible: false },
@@ -29,6 +30,7 @@ export const PUBLIC_NAV_ITEMS = [
   { key: 'orders', label: 'Orders & Addresses', path: '/profile#orders', group: 'account', sortOrder: 20, requiresAuth: true, configurable: true },
   { key: 'login', label: 'Login / Sign Up', path: '/login?next=/profile', group: 'account', sortOrder: 10, guestOnly: true, configurable: false },
 
+  { key: 'store', label: 'Visit Store', path: '/store', group: 'help', sortOrder: 5, configurable: true },
   { key: 'contact', label: 'Contact', path: '/contact', group: 'help', sortOrder: 10, configurable: true },
   { key: 'support', label: 'Support', path: '/contact#support', group: 'help', sortOrder: 20, configurable: true, defaultVisible: false },
   { key: 'privacy', label: 'Privacy', path: '/privacy', group: 'help', sortOrder: 30, configurable: true },
@@ -82,13 +84,12 @@ export function getDrawerNavSections({ pageSettings = [], isAuthenticated = fals
   const visibleKeys = new Set(visible.map((item) => item.key));
 
   const primary = DRAWER_PRIMARY_ITEMS.filter((item) => visibleKeys.has(item.key)).map((item) => {
-    const resolved = visible.find((entry) => entry.key === item.key);
-    return { ...item, label: resolved?.label || item.label, path: resolved?.path || item.path };
+    return { ...item, label: item.label, path: item.path };
   });
 
   const shopExtras = visible.filter((item) => item.group === 'shop' && item.key !== 'shop_all');
   const account = visible.filter((item) => item.group === 'account');
-  const legal = visible.filter((item) => item.group === 'help' && item.key !== 'contact');
+  const legal = visible.filter((item) => item.group === 'help' && item.key !== 'contact' && item.key !== 'store');
 
   return { primary, shopExtras, account, legal };
 }

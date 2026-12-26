@@ -7,6 +7,24 @@ import { fetchAllAppSettings, resolveSetting } from '@/services/settingsService'
 
 export const HOME_BEST_SELLERS_SETTING_KEY = 'home_best_sellers';
 
+/** Fixed homepage favourites. Order does not follow live sales or featured flags. */
+export const HOME_FAVOURITE_SLUGS = [
+  'organic-foxtail-millet',
+  'organic-foxtail-millet-flour',
+  'organic-ragi-flour',
+  'organic-foxtail-millet-flakes',
+  'organic-multi-millet-dosa-mix',
+  'organic-sprouted-ragi-malt',
+  'organic-foxtail-millet-noodles',
+  'organic-kattuyanam-rice',
+  'organic-black-rice',
+  'cow-ghee',
+  'cold-pressed-groundnut-oil',
+  'yasvik-17-item-discovery-box',
+];
+
+export const HOME_HERO_SLUG = 'handpound-dampudu-biyyam';
+
 // Sales ranking only counts as "reliable" when at least this many distinct
 // products sold in the window; otherwise fall back to curated picks.
 export const POPULAR_SALES_MIN_PRODUCTS = 4;
@@ -126,6 +144,81 @@ export async function fetchHomeBestSellerProducts({ settings = null, featuredLim
   return productsApi.listFeatured(featuredLimit);
 }
 
+function sortStableProducts(products = []) {
+  return [...products].sort((a, b) => (
+    (Number(a?.sort_order) || 0) - (Number(b?.sort_order) || 0)
+    || String(a?.id || '').localeCompare(String(b?.id || ''))
+  ));
+}
+
+/**
+ * Homepage favourites stay fixed between loads.
+ * Use the owner-curated home_best_sellers list when it has products.
+ * Otherwise fill from featured products, then published products, by sort order and id.
+ * Live sales ranking is not used here because it changes as orders arrive.
+ * Pack and price always follow the shop default variant.
+ */
+export async function fetchStableHomeFavourites({ settings = null, limit = 12 } = {}) {
+  const rows = settings || await fetchAllAppSettings();
+  const picks = getBestSellerPicksFromSettings(rows);
+  const selected = [];
+  const seen = new Set();
+
+  if (picks.length > 0) {
+    const ids = [...new Set(picks.map((pick) => pick.product_id))];
+    const products = await fetchPublishedProductsByIds(ids, Math.max(ids.length, limit));
+    const byId = new Map(products.map((product) => [product.id, product]));
+    picks.forEach((pick) => {
+      const product = byId.get(pick.product_id);
+      if (!product || seen.has(product.id) || selected.length >= limit) return;
+      seen.add(product.id);
+      selected.push(product);
+    });
+  }
+
+  if (selected.length < limit) {
+    const featured = sortStableProducts(await productsApi.listFeatured(limit * 2));
+    featured.forEach((product) => {
+      if (!product?.id || seen.has(product.id) || selected.length >= limit) return;
+      seen.add(product.id);
+      selected.push(product);
+    });
+  }
+
+  if (selected.length < limit) {
+    const published = sortStableProducts(await productsApi.listPublished('sort_order', 48));
+    published.forEach((product) => {
+      if (!product?.id || seen.has(product.id) || selected.length >= limit) return;
+      seen.add(product.id);
+      selected.push(product);
+    });
+  }
+
+  return selected.slice(0, limit);
+}
+
 export function variantOptionsForProduct(product = {}) {
   return listSellableVariants(product);
+}
+
+async function fetchPublishedProductsBySlugs(slugs = []) {
+  const wanted = [...new Set(slugs.map((slug) => String(slug || '').trim()).filter(Boolean))];
+  if (!wanted.length) return [];
+  const rows = filterOnlineProducts(await appClient.entities.Product.filter(
+    { is_published: true, sell_online: true, slug: wanted },
+    'sort_order',
+    wanted.length,
+  ));
+  const bySlug = new Map(rows.map((row) => [row.slug, row]));
+  return wanted.map((slug) => bySlug.get(slug)).filter(Boolean);
+}
+
+/** Homepage favourites stay the same 12 products, in this order, on every load. */
+export async function fetchFixedHomeFavourites() {
+  return fetchPublishedProductsBySlugs(HOME_FAVOURITE_SLUGS);
+}
+
+export async function fetchHomeHeroProduct() {
+  const [product] = await fetchPublishedProductsBySlugs([HOME_HERO_SLUG]);
+  return product || null;
 }
