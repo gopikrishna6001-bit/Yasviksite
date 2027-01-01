@@ -30,6 +30,15 @@ const GRAINS = Array.from({ length: 26 }, (_, i) => {
   };
 });
 
+/* Skip the intro for visitors who asked their browser to save data. */
+function prefersSavedData() {
+  try {
+    return Boolean(navigator.connection?.saveData);
+  } catch {
+    return false;
+  }
+}
+
 function hasSeenIntro() {
   try {
     return window.sessionStorage.getItem(SESSION_KEY) === '1';
@@ -85,7 +94,7 @@ export default function CinematicIntro() {
   const hasVideo = Boolean(CINEMATIC_INTRO.video || CINEMATIC_INTRO.videoWebm);
 
   useEffect(() => {
-    if (reduceMotion || hasSeenIntro()) {
+    if (reduceMotion || prefersSavedData() || hasSeenIntro()) {
       setPhase('done');
       return undefined;
     }
@@ -116,6 +125,18 @@ export default function CinematicIntro() {
     return () => {
       document.body.style.overflow = previous;
     };
+  }, [phase]);
+
+  useEffect(() => {
+    if (phase !== 'playing') return undefined;
+    const onKey = (event) => {
+      if (event.key === 'Escape') {
+        videoRef.current?.pause?.();
+        setPhase('reveal');
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, [phase]);
 
   const skip = () => {
@@ -192,7 +213,8 @@ export default function CinematicIntro() {
             <button
               type="button"
               onClick={skip}
-              className="absolute bottom-6 right-6 rounded-full border border-[#1F3D2B]/30 bg-white/80 px-5 py-2 font-inter text-sm font-bold text-[#1F3D2B] backdrop-blur transition-colors hover:bg-white"
+              aria-label="Skip intro"
+              className="absolute bottom-6 right-6 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3D2B] border border-[#1F3D2B]/30 bg-white/80 px-5 py-2 font-inter text-sm font-bold text-[#1F3D2B] backdrop-blur transition-colors hover:bg-white"
             >
               Skip
             </button>

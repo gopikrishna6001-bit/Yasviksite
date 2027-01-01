@@ -17,7 +17,8 @@ import OptimizedImage from '@/components/ui/OptimizedImage';
 import { productPrimaryImageUrl } from '@/lib/mediaUrl';
 import { categoryShopPath, canonicalCategoryPublicSlug } from '@/lib/seoEntity';
 import { DELIVERY_OFFER_LINE } from '@/lib/commerceCopy';
-import { whatsappHref } from '@/lib/whatsappOrder';
+import { buildCartWhatsAppMessage, whatsappHref } from '@/lib/whatsappOrder';
+import { useCart } from '@/lib/CartContext';
 import {
   YASVIK_GOOGLE_MAPS_URL,
   YASVIK_STORE_ADDRESS_LINES,
@@ -35,6 +36,9 @@ const CREAM = '#FAF7EF';
 const INK = '#1F3D2B';
 const BROWN = '#4B2D22';
 const GRID_PAGE = 12;
+/* Visible keyboard focus on every control (Stage 4). */
+const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F3D2B]';
+const FOCUS_LIGHT = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 
 /* Floating positions for the 8 hero items, as % of the hero box. */
 const HERO_SLOTS = [
@@ -229,7 +233,7 @@ function CinematicHero({ products, productCount }) {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             to="/shop"
-            className="inline-flex items-center gap-2 rounded-full px-7 py-3 font-inter text-sm font-bold text-white transition-transform hover:-translate-y-0.5"
+            className={`inline-flex items-center gap-2 rounded-full px-7 py-3 font-inter text-sm font-bold text-white transition-transform hover:-translate-y-0.5 ${FOCUS}`}
             style={{ backgroundColor: INK }}
           >
             Shop all <ArrowRight className="h-4 w-4" />
@@ -238,7 +242,7 @@ function CinematicHero({ products, productCount }) {
             href={whatsappHref(WHATSAPP_GENERAL)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border px-7 py-3 font-inter text-sm font-bold transition-transform hover:-translate-y-0.5"
+            className={`inline-flex items-center gap-2 rounded-full border px-7 py-3 font-inter text-sm font-bold transition-transform hover:-translate-y-0.5 ${FOCUS}`}
             style={{ borderColor: INK, color: INK }}
           >
             <MessageCircle className="h-4 w-4" /> Order on WhatsApp
@@ -326,7 +330,7 @@ function ChapterScene({ chapter, products, index, categoryLinks }) {
               <Link
                 key={link.href}
                 to={link.href}
-                className="inline-flex items-center gap-1.5 rounded-full border bg-white/70 px-4 py-2 font-inter text-xs font-bold transition-colors hover:bg-white"
+                className={`inline-flex items-center gap-1.5 rounded-full border bg-white/70 px-4 py-2 font-inter text-xs font-bold transition-colors hover:bg-white ${FOCUS}`}
                 style={{ borderColor: `${chapter.accent}55`, color: chapter.accent }}
               >
                 See all {link.label} <ArrowRight className="h-3.5 w-3.5" />
@@ -397,25 +401,24 @@ function ShopAllGrid({ products, rootCategories, rootIdByProductId }) {
               Shop all
             </h2>
           </div>
-          <Link to={activeCategory ? categoryShopPath(activeCategory) : '/shop'} className="inline-flex items-center gap-2 font-inter text-sm font-bold" style={{ color: INK }}>
+          <Link to={activeCategory ? categoryShopPath(activeCategory) : '/shop'} className={`inline-flex items-center gap-2 font-inter text-sm font-bold ${FOCUS}`} style={{ color: INK }}>
             {activeCategory ? `Open ${activeCategory.name} in the shop` : 'Open the full shop'} <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
-        <div className="hide-scrollbar mt-7 flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Filter by category">
+        <div className="hide-scrollbar mt-7 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Filter products by category">
           {[{ id: 'all', name: 'All' }, ...tabs].map((tab) => {
             const selected = active === tab.id;
             return (
               <button
                 key={tab.id}
                 type="button"
-                role="tab"
-                aria-selected={selected}
+                aria-pressed={selected}
                 onClick={() => {
                   setActive(tab.id);
                   setVisible(GRID_PAGE);
                 }}
-                className="flex-shrink-0 rounded-full border px-4 py-2 font-inter text-sm font-semibold transition-colors"
+                className={`flex-shrink-0 rounded-full border px-4 py-2 font-inter text-sm font-semibold transition-colors ${FOCUS}`}
                 style={selected ? { backgroundColor: INK, borderColor: INK, color: '#FFFFFF' } : { borderColor: '#E8E1D5', color: INK }}
               >
                 {tab.name || tab.emotional_title}
@@ -424,6 +427,7 @@ function ShopAllGrid({ products, rootCategories, rootIdByProductId }) {
           })}
         </div>
 
+        <p className="sr-only" aria-live="polite">{`${filtered.length} products shown`}</p>
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
           {filtered.slice(0, visible).map((product, index) => (
             <ProductCard key={product.id} product={product} index={index} variant="homepage" />
@@ -435,7 +439,7 @@ function ShopAllGrid({ products, rootCategories, rootIdByProductId }) {
             <button
               type="button"
               onClick={() => setVisible((count) => count + GRID_PAGE)}
-              className="rounded-full border px-7 py-3 font-inter text-sm font-bold transition-colors hover:bg-[#FAF7EF]"
+              className={`rounded-full border px-7 py-3 font-inter text-sm font-bold transition-colors hover:bg-[#FAF7EF] ${FOCUS}`}
               style={{ borderColor: INK, color: INK }}
             >
               Show more ({filtered.length - visible} left)
@@ -452,6 +456,9 @@ function ShopAllGrid({ products, rootCategories, rootIdByProductId }) {
 /* ------------------------------------------------------------------ */
 
 function OrderAndVisit() {
+  const { items = [], totalItems = 0, totalPrice = 0 } = useCart() || {};
+  const hasCart = totalItems > 0;
+  const orderHref = hasCart ? whatsappHref(buildCartWhatsAppMessage(items, totalPrice)) : whatsappHref(WHATSAPP_GENERAL);
   return (
     <section className="px-4 py-16 md:px-8 md:py-24" style={{ backgroundColor: INK }} aria-labelledby="order-visit-title">
       <div className="mx-auto grid max-w-[1400px] gap-10 text-white md:grid-cols-2">
@@ -461,15 +468,24 @@ function OrderAndVisit() {
             Order on WhatsApp, or come by the store.
           </h2>
           <p className="mt-5 max-w-md font-inter text-base leading-7 text-white/80">{DELIVERY_OFFER_LINE}</p>
-          <a
-            href={whatsappHref(WHATSAPP_GENERAL)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 font-inter text-sm font-bold transition-transform hover:-translate-y-0.5"
-            style={{ color: INK }}
-          >
-            <MessageCircle className="h-4 w-4" /> Order on WhatsApp
-          </a>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href={orderHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 font-inter text-sm font-bold transition-transform hover:-translate-y-0.5 ${FOCUS_LIGHT}`}
+              style={{ color: INK }}
+            >
+              <MessageCircle className="h-4 w-4" />
+              {hasCart ? `Send my cart on WhatsApp (${totalItems} ${totalItems === 1 ? 'item' : 'items'}, ₹${Math.round(totalPrice)})` : 'Order on WhatsApp'}
+            </a>
+            {hasCart ? (
+              <Link to="/checkout" className={`inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 font-inter text-sm font-bold text-white transition-colors hover:bg-white/10 ${FOCUS_LIGHT}`}>
+                Check out online <ArrowRight className="h-4 w-4" />
+              </Link>
+            ) : null}
+          </div>
+          {hasCart ? <p className="mt-3 font-inter text-xs text-white/60">WhatsApp opens with your cart typed out. You can edit it before sending.</p> : null}
         </div>
         <div className="rounded-[32px] border border-white/15 bg-white/5 p-7 md:p-9">
           <h3 className="font-cormorant text-3xl font-semibold">Chanda Nagar store</h3>
@@ -484,11 +500,11 @@ function OrderAndVisit() {
               href={YASVIK_GOOGLE_MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-2.5 font-inter text-sm font-bold text-white transition-colors hover:bg-white/10"
+              className={`inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-2.5 font-inter text-sm font-bold text-white transition-colors hover:bg-white/10 ${FOCUS_LIGHT}`}
             >
               <MapPin className="h-4 w-4" /> Directions
             </a>
-            <Link to="/store" className="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-2.5 font-inter text-sm font-bold text-white transition-colors hover:bg-white/10">
+            <Link to="/store" className={`inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-2.5 font-inter text-sm font-bold text-white transition-colors hover:bg-white/10 ${FOCUS_LIGHT}`}>
               Store details <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

@@ -126,7 +126,7 @@ export default function CinematicChapterMoment({ chapter, index, images }) {
   }
 
   return (
-    <div ref={ref} className="relative h-[180svh]" style={{ backgroundColor: chapter.tint }}>
+    <div ref={ref} className="relative h-[150svh] md:h-[180svh]" style={{ backgroundColor: chapter.tint }}>
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {video ? <ScrubbedVideo src={video} progress={scrollYProgress} /> : null}
 
