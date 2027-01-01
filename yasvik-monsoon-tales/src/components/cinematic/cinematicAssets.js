@@ -20,7 +20,35 @@ export const CINEMATIC_HERO_INGREDIENTS = [
   { key: 'curry-leaf', label: 'Curry leaf sprig', src: null },
 ];
 
-/** One still per scroll chapter (Stage 3 swaps these for scroll-scrubbed video). */
+/**
+ * Stage 2 intro. `video` is the Higgsfield intro (16:9 MP4, about 6s, the
+ * jute-sack character sneezing a spice cloud), `poster` its first frame and
+ * `cloud` a full-frame still matching its last frame. With no video, the page
+ * plays a short built-in spice-cloud burst instead. Either way it plays once
+ * per browser session and is skipped under prefers-reduced-motion.
+ */
+export const CINEMATIC_INTRO = {
+  video: null, // e.g. '/media/cinematic/intro.mp4'
+  videoWebm: null, // e.g. '/media/cinematic/intro.webm'
+  poster: null, // e.g. '/media/cinematic/intro-poster.webp'
+  cloud: null, // e.g. '/media/cinematic/transition-cloud.webp'
+};
+
+/**
+ * Stage 3 chapter videos. A 4 to 6 second fixed-camera clip per chapter,
+ * scrubbed by scroll (play position follows the scroll). When a clip is set
+ * it replaces the falling product photos for that chapter.
+ */
+export const CINEMATIC_CHAPTER_VIDEOS = {
+  spices: null,
+  grains: null,
+  fats: null,
+  honey: null,
+  home: null,
+  more: null,
+};
+
+/** One still per scroll chapter, shown beside the chapter's products. */
 export const CINEMATIC_CHAPTER_STILLS = {
   spices: null,
   grains: null,
@@ -67,6 +95,7 @@ export const CINEMATIC_CHAPTERS = [
     line: 'Honey, chosen jar by jar.',
     accent: '#B0650F',
     tint: '#F8E9D2',
+    moment: 'drip',
     match: ['honey'],
   },
   {

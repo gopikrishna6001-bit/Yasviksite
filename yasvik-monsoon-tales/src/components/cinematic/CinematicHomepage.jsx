@@ -23,6 +23,8 @@ import {
   YASVIK_STORE_ADDRESS_LINES,
 } from '@/lib/storeLocation';
 import homeBootstrap from '@/data/homeBootstrap.json';
+import CinematicIntro from './CinematicIntro';
+import CinematicChapterMoment from './CinematicChapterMoment';
 import {
   CINEMATIC_CHAPTERS,
   CINEMATIC_CHAPTER_STILLS,
@@ -287,12 +289,15 @@ function ChapterScene({ chapter, products, index, categoryLinks }) {
   const lead = products[0];
   const leadImage = still || productImage(lead || {});
   const links = categoryLinks.slice(0, 3);
+  const momentImages = products.map((product) => productImage(product)).filter(Boolean);
 
   return (
+    <>
+    {momentImages.length ? <CinematicChapterMoment chapter={chapter} index={index} images={momentImages} /> : null}
     <section
       id={`chapter-${chapter.key}`}
       className="relative overflow-hidden px-4 py-16 md:px-8 md:py-24"
-      style={{ backgroundColor: index % 2 ? CREAM : chapter.tint }}
+      style={{ backgroundColor: CREAM }}
       aria-labelledby={`chapter-${chapter.key}-title`}
     >
       <div className="mx-auto grid max-w-[1400px] items-center gap-10 md:grid-cols-[0.9fr_1.1fr]">
@@ -356,6 +361,7 @@ function ChapterScene({ chapter, products, index, categoryLinks }) {
         </div>
       </div>
     </section>
+    </>
   );
 }
 
@@ -499,10 +505,11 @@ function OrderAndVisit() {
 const BOOTSTRAP_PRODUCTS = Array.isArray(homeBootstrap?.products) ? homeBootstrap.products : [];
 
 /**
- * Cinematic homepage, Stage 1: brand system, floating hero with mouse
- * parallax and a gravity fall on scroll, six category chapters with still
- * images, a filterable grid of every published product, and WhatsApp/store
- * ordering. Reuses the storefront's ProductCard, so add-to-cart, variants,
+ * Cinematic homepage. Stage 1: brand system, floating hero with mouse
+ * parallax and a gravity fall on scroll, a filterable grid of every published
+ * product, and WhatsApp/store ordering. Stage 2: intro video (or built-in
+ * spice burst) and cloud-to-hero reveal. Stage 3: a sticky, scroll-driven
+ * moment per category chapter, followed by that chapter's products. Reuses the storefront's ProductCard, so add-to-cart, variants,
  * wishlist and checkout behave exactly as on the current homepage.
  */
 export default function CinematicHomepage() {
@@ -563,6 +570,7 @@ export default function CinematicHomepage() {
 
   return (
     <div className="cinematic-home" style={{ backgroundColor: CREAM }}>
+      <CinematicIntro />
       <CinematicHero products={products} productCount={productCount} />
       {chapters.map((entry, index) => (
         <ChapterScene key={entry.chapter.key} chapter={entry.chapter} products={entry.products} index={index} categoryLinks={entry.categoryLinks} />
