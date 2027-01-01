@@ -38,6 +38,7 @@ const JourneyDetail = lazy(() => import('./pages/JourneyDetail'));
 const Stories = lazy(() => import('./pages/Stories'));
 const StoryDetail = lazy(() => import('./pages/StoryDetail'));
 const BundleDetail = lazy(() => import('./pages/BundleDetail'));
+const CinematicHomepage = lazy(() => import('./components/cinematic/CinematicHomepage'));
 const People = lazy(() => import('./pages/People'));
 const PersonDetail = lazy(() => import('./pages/PersonDetail'));
 const PosScan = lazy(() => import('./pages/PosScan'));
@@ -199,6 +200,8 @@ const AuthenticatedApp = () => {
         {import.meta.env.DEV ? (
           <Route path="/__editorial-preview" element={<EditorialHomepage includeDraftStories showChrome={false} />} />
         ) : null}
+        {/* Cinematic homepage preview (Stage 1). Not linked or indexed; swap into "/" after review. */}
+        <Route path="/home-preview" element={<CinematicHomepage />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/shop/:categorySlug" element={<Shop />} />
         <Route path="/store" element={<Store />} />

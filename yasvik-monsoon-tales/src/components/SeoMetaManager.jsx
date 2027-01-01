@@ -90,7 +90,7 @@ const META_BY_ROUTE = [
     keywords: BRAND_KEYWORDS,
   },
   {
-    match: (pathname) => pathname.startsWith('/checkout') || pathname.startsWith('/cart') || pathname.startsWith('/wishlist') || pathname.startsWith('/profile'),
+    match: (pathname) => pathname.startsWith('/checkout') || pathname.startsWith('/home-preview') || pathname.startsWith('/cart') || pathname.startsWith('/wishlist') || pathname.startsWith('/profile'),
     title: 'Yasvik',
     description: 'Yasvik — Better Food. Found. Hyderabad.',
     robots: 'noindex,nofollow',
