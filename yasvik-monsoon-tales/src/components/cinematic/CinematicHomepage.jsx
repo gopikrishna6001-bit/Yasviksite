@@ -456,7 +456,7 @@ function OrderAndVisit() {
       <div className="mx-auto grid max-w-[1400px] gap-10 text-white md:grid-cols-2">
         <div>
           <p className="font-inter text-[11px] font-bold uppercase tracking-[0.24em] text-white/70">No packaging drama, no discount drama</p>
-          <h2 id="order-visit-title" className="mt-3 font-cormorant text-5xl font-bold leading-[0.95] md:text-6xl">
+          <h2 id="order-visit-title" className="mt-3 font-cormorant text-5xl font-bold leading-[0.95] md:text-6xl" style={{ color: '#FFFFFF' }}>
             Order on WhatsApp, or come by the store.
           </h2>
           <p className="mt-5 max-w-md font-inter text-base leading-7 text-white/80">{DELIVERY_OFFER_LINE}</p>
@@ -480,7 +480,7 @@ function OrderAndVisit() {
           {hasCart ? <p className="mt-3 font-inter text-xs text-white/60">WhatsApp opens with your cart typed out. You can edit it before sending.</p> : null}
         </div>
         <div className="rounded-[32px] border border-white/15 bg-white/5 p-7 md:p-9">
-          <h3 className="font-cormorant text-3xl font-semibold">Chanda Nagar store</h3>
+          <h3 className="font-cormorant text-3xl font-semibold" style={{ color: '#FFFFFF' }}>Chanda Nagar store</h3>
           <address className="mt-4 not-italic font-inter text-sm leading-7 text-white/80">
             {YASVIK_STORE_ADDRESS_LINES.map((line) => (
               <span key={line} className="block">{line}</span>
