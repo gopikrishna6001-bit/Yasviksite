@@ -266,13 +266,13 @@ function CinematicHero({ heroImages, productCount }) {
           />
         ))}
       </div>
-      {/* Phones: fewer, smaller items along the edges so the headline stays readable. */}
+      {/* Phones: two small items in the top corners so the headline and buttons stay clear. */}
       <div className="absolute inset-0 z-[1] sm:hidden" aria-hidden="true">
-        {items.slice(0, 4).map((item, index) => (
+        {items.slice(0, 2).map((item, index) => (
           <FloatingItem
             key={item.key}
             item={item}
-            slot={{ ...[HERO_SLOTS[0], HERO_SLOTS[4], HERO_SLOTS[1], HERO_SLOTS[5]][index], size: 72 }}
+            slot={{ ...[HERO_SLOTS[0], HERO_SLOTS[1]][index], top: 4, size: 72 }}
             index={index}
             pointerX={pointerX}
             pointerY={pointerY}
