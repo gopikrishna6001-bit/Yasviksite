@@ -41,15 +41,16 @@ const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outli
 const FOCUS_LIGHT = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 
 /* Floating positions for the 8 hero items, as % of the hero box. */
+/* Kept to the left and right edges so the headline and buttons stay clear. */
 const HERO_SLOTS = [
-  { left: 6, top: 18, size: 132, depth: 0.9, rotate: -14, duration: 6.2 },
-  { left: 22, top: 66, size: 112, depth: 0.5, rotate: 10, duration: 7.4 },
-  { left: 40, top: 10, size: 92, depth: 0.35, rotate: 6, duration: 5.6 },
-  { left: 58, top: 70, size: 124, depth: 0.7, rotate: -8, duration: 6.8 },
-  { left: 76, top: 14, size: 140, depth: 1, rotate: 12, duration: 7.9 },
-  { left: 86, top: 56, size: 104, depth: 0.45, rotate: -18, duration: 6.1 },
-  { left: 12, top: 44, size: 84, depth: 0.3, rotate: 20, duration: 8.3 },
-  { left: 68, top: 40, size: 80, depth: 0.25, rotate: -4, duration: 5.9 },
+  { left: 2, top: 14, size: 132, depth: 0.9, rotate: -14, duration: 6.2 },
+  { left: 85, top: 10, size: 140, depth: 1, rotate: 12, duration: 7.9 },
+  { left: 9, top: 46, size: 100, depth: 0.5, rotate: 10, duration: 7.4 },
+  { left: 90, top: 44, size: 104, depth: 0.45, rotate: -18, duration: 6.1 },
+  { left: 3, top: 72, size: 120, depth: 0.7, rotate: -8, duration: 6.8 },
+  { left: 83, top: 72, size: 124, depth: 0.7, rotate: 8, duration: 6.6 },
+  { left: 15, top: 28, size: 78, depth: 0.3, rotate: 20, duration: 8.3 },
+  { left: 78, top: 32, size: 78, depth: 0.25, rotate: -4, duration: 5.9 },
 ];
 
 const WHATSAPP_GENERAL = "Hi Yasvik! I'd like to place an order from yasvik.com. Please help me with availability and delivery.";
@@ -169,7 +170,7 @@ function FloatingItem({ item, slot, index, pointerX, pointerY, fall, reduceMotio
   );
 }
 
-function CinematicHero({ products, productCount }) {
+function CinematicHero({ heroImages, productCount }) {
   const heroRef = useRef(null);
   const reduceMotion = useReducedMotion();
   const finePointer = useFinePointer();
@@ -179,14 +180,15 @@ function CinematicHero({ products, productCount }) {
   const headlineOpacity = useTransform(scrollYProgress, [0, 0.45], [1, 0]);
   const headlineY = useTransform(scrollYProgress, [0, 0.45], [0, -40]);
 
-  const items = useMemo(() => {
-    const withPhotos = products.filter((product) => productImage(product));
-    return CINEMATIC_HERO_INGREDIENTS.map((ingredient, index) => ({
-      key: ingredient.key,
-      cutout: ingredient.src,
-      photo: ingredient.src ? null : productImage(withPhotos[index % Math.max(1, withPhotos.length)] || {}),
-    })).filter((item) => item.cutout || item.photo);
-  }, [products]);
+  const items = useMemo(
+    () =>
+      CINEMATIC_HERO_INGREDIENTS.map((ingredient, index) => ({
+        key: ingredient.key,
+        cutout: ingredient.src,
+        photo: ingredient.src ? null : heroImages[index] || null,
+      })).filter((item) => item.cutout || item.photo),
+    [heroImages],
+  );
 
   const handlePointerMove = (event) => {
     if (!finePointer || reduceMotion) return;
@@ -287,84 +289,74 @@ function CinematicHero({ products, productCount }) {
 /* Category chapters                                                   */
 /* ------------------------------------------------------------------ */
 
-function ChapterScene({ chapter, products, index, categoryLinks }) {
+function ChapterScene({ chapter, products, index, categoryLinks, momentImages }) {
   const reduceMotion = useReducedMotion();
   const still = CINEMATIC_CHAPTER_STILLS[chapter.key];
-  const lead = products[0];
-  const leadImage = still || productImage(lead || {});
   const links = categoryLinks.slice(0, 3);
-  const momentImages = products.map((product) => productImage(product)).filter(Boolean);
 
   return (
     <>
-    {momentImages.length ? <CinematicChapterMoment chapter={chapter} index={index} images={momentImages} /> : null}
-    <section
-      id={`chapter-${chapter.key}`}
-      className="relative overflow-hidden px-4 py-16 md:px-8 md:py-24"
-      style={{ backgroundColor: CREAM }}
-      aria-labelledby={`chapter-${chapter.key}-title`}
-    >
-      <div className="mx-auto grid max-w-[1400px] items-center gap-10 md:grid-cols-[0.9fr_1.1fr]">
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 40 }}
-          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
-          className={index % 2 ? 'md:order-2' : ''}
-        >
-          <p className="font-inter text-[11px] font-bold uppercase tracking-[0.24em]" style={{ color: chapter.accent }}>
-            Chapter {index + 1}
-          </p>
-          <h2
-            id={`chapter-${chapter.key}-title`}
-            className="mt-3 font-cormorant text-5xl font-bold leading-[0.95] md:text-7xl"
-            style={{ color: INK }}
+      {momentImages.length ? <CinematicChapterMoment chapter={chapter} index={index} images={momentImages} /> : null}
+      <section
+        id={`chapter-${chapter.key}`}
+        className="relative overflow-hidden px-4 py-14 md:px-8 md:py-20"
+        style={{ backgroundColor: CREAM }}
+        aria-labelledby={`chapter-${chapter.key}-title`}
+      >
+        <div className="mx-auto max-w-[1400px]">
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 30 }}
+            whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
+            className="flex flex-wrap items-end justify-between gap-6"
           >
-            {chapter.title}
-          </h2>
-          <p className="mt-5 max-w-md font-inter text-base leading-7" style={{ color: '#5C6B58' }}>
-            {chapter.line}
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                to={link.href}
-                className={`inline-flex items-center gap-1.5 rounded-full border bg-white/70 px-4 py-2 font-inter text-xs font-bold transition-colors hover:bg-white ${FOCUS}`}
-                style={{ borderColor: `${chapter.accent}55`, color: chapter.accent }}
+            <div className="max-w-2xl">
+              <p className="font-inter text-[11px] font-bold uppercase tracking-[0.24em]" style={{ color: chapter.accent }}>
+                Chapter {index + 1}
+              </p>
+              <h2 id={`chapter-${chapter.key}-title`} className="mt-2 font-cormorant text-4xl font-bold leading-[0.95] md:text-6xl" style={{ color: INK }}>
+                {chapter.title}
+              </h2>
+              <p className="mt-3 font-inter text-base leading-7" style={{ color: '#5C6B58' }}>
+                {chapter.line}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {links.map((link) => (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className={`inline-flex items-center gap-1.5 rounded-full border bg-white/70 px-4 py-2 font-inter text-xs font-bold transition-colors hover:bg-white ${FOCUS}`}
+                  style={{ borderColor: `${chapter.accent}55`, color: chapter.accent }}
+                >
+                  See all {link.label} <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              ))}
+            </div>
+          </motion.div>
+
+          {still ? (
+            <div className="mt-8 aspect-[21/9] w-full overflow-hidden rounded-[32px]">
+              <OptimizedImage src={still} alt={chapter.title} preset="banner" className="h-full w-full object-cover" />
+            </div>
+          ) : null}
+
+          <div className="mt-8 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
+            {products.slice(0, 4).map((product, cardIndex) => (
+              <motion.div
+                key={product.id}
+                initial={reduceMotion ? false : { opacity: 0, y: -60, rotate: cardIndex % 2 ? 4 : -4 }}
+                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, rotate: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ type: 'spring', stiffness: 120, damping: 14, delay: cardIndex * 0.08 }}
               >
-                See all {link.label} <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+                <ProductCard product={product} index={cardIndex} variant="homepage" />
+              </motion.div>
             ))}
           </div>
-          {leadImage ? (
-            <motion.div
-              className="mt-10 hidden aspect-[4/3] w-full max-w-md overflow-hidden rounded-[32px] shadow-[0_24px_60px_rgba(75,45,34,0.14)] md:block"
-              initial={reduceMotion ? false : { scale: 0.92, rotate: index % 2 ? 3 : -3 }}
-              whileInView={reduceMotion ? undefined : { scale: 1, rotate: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 1, ease: [0.2, 0.8, 0.2, 1] }}
-            >
-              <OptimizedImage src={leadImage} alt={still ? chapter.title : lead?.title || chapter.title} preset="card" className="h-full w-full object-cover" />
-            </motion.div>
-          ) : null}
-        </motion.div>
-
-        <div className="grid grid-cols-2 gap-3 md:gap-4">
-          {products.slice(0, 4).map((product, cardIndex) => (
-            <motion.div
-              key={product.id}
-              initial={reduceMotion ? false : { opacity: 0, y: -60, rotate: cardIndex % 2 ? 4 : -4 }}
-              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, rotate: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ type: 'spring', stiffness: 120, damping: 14, delay: cardIndex * 0.08 }}
-            >
-              <ProductCard product={product} index={cardIndex} variant="homepage" />
-            </motion.div>
-          ))}
         </div>
-      </div>
-    </section>
+      </section>
     </>
   );
 }
@@ -566,8 +558,18 @@ export default function CinematicHomepage() {
     return CINEMATIC_CHAPTERS.map((chapter) => {
       const bucket = buckets.get(chapter.key);
       const withPhotos = bucket.products.filter((product) => productImage(product));
+      const seen = new Set();
+      const momentImages = [];
+      withPhotos.forEach((product) => {
+        const url = productImage(product);
+        if (!seen.has(url)) {
+          seen.add(url);
+          momentImages.push(url);
+        }
+      });
       return {
         chapter,
+        momentImages,
         products: [...withPhotos, ...bucket.products.filter((product) => !productImage(product))],
         categoryLinks: [...bucket.categories.values()].map((category) => ({
           href: categoryShopPath(category),
@@ -584,12 +586,24 @@ export default function CinematicHomepage() {
 
   const productCount = Array.isArray(liveProducts) ? liveProducts.length : 0;
 
+  // Hero: one distinct photo per chapter first, then other distinct photos.
+  const heroImages = useMemo(() => {
+    const picked = [];
+    const add = (url) => {
+      if (url && !picked.includes(url)) picked.push(url);
+    };
+    chapters.forEach((entry) => add(entry.momentImages[0]));
+    chapters.forEach((entry) => add(entry.momentImages[1]));
+    products.forEach((product) => add(productImage(product)));
+    return picked.slice(0, CINEMATIC_HERO_INGREDIENTS.length);
+  }, [chapters, products]);
+
   return (
     <div className="cinematic-home" style={{ backgroundColor: CREAM }}>
       <CinematicIntro />
-      <CinematicHero products={products} productCount={productCount} />
+      <CinematicHero heroImages={heroImages} productCount={productCount} />
       {chapters.map((entry, index) => (
-        <ChapterScene key={entry.chapter.key} chapter={entry.chapter} products={entry.products} index={index} categoryLinks={entry.categoryLinks} />
+        <ChapterScene key={entry.chapter.key} chapter={entry.chapter} products={entry.products} index={index} categoryLinks={entry.categoryLinks} momentImages={entry.momentImages} />
       ))}
       <ShopAllGrid products={products} rootCategories={rootCategories} rootIdByProductId={rootIdByProductId} />
       <OrderAndVisit />

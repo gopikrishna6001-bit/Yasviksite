@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import OptimizedImage from '@/components/ui/OptimizedImage';
 import { CINEMATIC_CHAPTER_VIDEOS } from './cinematicAssets';
 
@@ -115,6 +115,21 @@ export default function CinematicChapterMoment({ chapter, index, images }) {
   const video = CINEMATIC_CHAPTER_VIDEOS[chapter.key];
   const items = images.slice(0, REST.length);
 
+  // Pin the stage with a transform instead of CSS sticky: the site layout
+  // sets overflow-x: hidden on an ancestor, which stops sticky from working.
+  const travel = useMotionValue(0);
+  useEffect(() => {
+    const measure = () => {
+      const el = ref.current;
+      if (!el) return;
+      travel.set(Math.max(0, el.offsetHeight - window.innerHeight));
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [travel]);
+  const pinY = useTransform([scrollYProgress, travel], ([p, t]) => p * t);
+
   if (reduceMotion) {
     return (
       <div className="relative flex h-[60svh] items-center justify-center overflow-hidden" style={{ backgroundColor: chapter.tint }}>
@@ -126,8 +141,8 @@ export default function CinematicChapterMoment({ chapter, index, images }) {
   }
 
   return (
-    <div ref={ref} className="relative h-[150svh] md:h-[180svh]" style={{ backgroundColor: chapter.tint }}>
-      <div className="sticky top-0 h-[100svh] overflow-hidden">
+    <div ref={ref} className="relative h-[150vh] overflow-hidden md:h-[180vh]" style={{ backgroundColor: chapter.tint }}>
+      <motion.div className="absolute left-0 top-0 h-screen w-full overflow-hidden will-change-transform" style={{ y: pinY }}>
         {video ? <ScrubbedVideo src={video} progress={scrollYProgress} /> : null}
 
         <motion.div className="absolute inset-0 z-[1] flex items-center justify-center px-4" style={{ opacity: titleOpacity, scale: titleScale }}>
@@ -150,7 +165,7 @@ export default function CinematicChapterMoment({ chapter, index, images }) {
             ))}
           </div>
         ) : null}
-      </div>
+      </motion.div>
     </div>
   );
 }
